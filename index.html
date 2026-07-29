@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BibliStudies — App de Estudos Bíblicos</title>
+<style>
+  :root{
+    --paper:#ece6d6; --surface:#f5efe1; --surface-2:#efe8d7;
+    --ink:#26221a; --muted:#6f6858; --line:#d9d0bd; --line-strong:#c7bca4;
+    --accent:#3a4a7a; --accent-ink:#2b3760; --accent-soft:#dee2ef;
+    --good:#3f7d5a; --good-soft:#dceadf; --bad:#9a3b3b; --bad-soft:#f0dcd7;
+    --warn:#a8781f; --warn-soft:#f0e6cd;
+    --gold:#9a7b2e;
+    --shadow:0 1px 0 rgba(0,0,0,.03), 0 10px 26px -20px rgba(38,34,26,.55);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --paper:#15130d; --surface:#201d15; --surface-2:#26221a;
+    --ink:#ece4d3; --muted:#9a9280; --line:#322d21; --line-strong:#463f2f;
+    --accent:#a6b4e8; --accent-ink:#c3ccf0; --accent-soft:#262a3a;
+    --good:#74c295; --good-soft:#1e2c23; --bad:#dd8c8c; --bad-soft:#2f1f1d;
+    --warn:#dcb75f; --warn-soft:#2c2616; --gold:#d9b45f;
+    --shadow:0 1px 0 rgba(0,0,0,.2), 0 12px 34px -22px rgba(0,0,0,.85);
+  }}
+  :root[data-theme="light"]{
+    --paper:#ece6d6; --surface:#f5efe1; --surface-2:#efe8d7;
+    --ink:#26221a; --muted:#6f6858; --line:#d9d0bd; --line-strong:#c7bca4;
+    --accent:#3a4a7a; --accent-ink:#2b3760; --accent-soft:#dee2ef;
+    --good:#3f7d5a; --good-soft:#dceadf; --bad:#9a3b3b; --bad-soft:#f0dcd7;
+    --warn:#a8781f; --warn-soft:#f0e6cd; --gold:#9a7b2e;
+    --shadow:0 1px 0 rgba(0,0,0,.03), 0 10px 26px -20px rgba(38,34,26,.55);
+  }
+  :root[data-theme="dark"]{
+    --paper:#15130d; --surface:#201d15; --surface-2:#26221a;
+    --ink:#ece4d3; --muted:#9a9280; --line:#322d21; --line-strong:#463f2f;
+    --accent:#a6b4e8; --accent-ink:#c3ccf0; --accent-soft:#262a3a;
+    --good:#74c295; --good-soft:#1e2c23; --bad:#dd8c8c; --bad-soft:#2f1f1d;
+    --warn:#dcb75f; --warn-soft:#2c2616; --gold:#d9b45f;
+    --shadow:0 1px 0 rgba(0,0,0,.2), 0 12px 34px -22px rgba(0,0,0,.85);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.55; font-size:16px}
+  a{color:var(--accent-ink)}
+  h1,h2,h3,h4{font-family:var(--serif); text-wrap:balance; line-height:1.15; margin:0}
+  button{font-family:inherit}
+  .wrap{max-width:820px; margin:0 auto; padding:0 18px}
+  .wide{max-width:1120px}
+
+  /* ---------- Header ---------- */
+  header.top{position:sticky; top:0; z-index:30; border-bottom:1px solid var(--line);
+    background:linear-gradient(var(--surface),color-mix(in srgb,var(--surface) 70%, var(--paper))); backdrop-filter:saturate(1.1) blur(4px)}
+  .top-in{display:flex; align-items:center; gap:12px; padding:11px 18px; max-width:1120px; margin:0 auto}
+  .back{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; width:34px; height:34px; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; flex:none}
+  .back:hover{border-color:var(--line-strong)}
+  .back[hidden]{display:none}
+  .mark{display:flex; align-items:baseline; gap:9px; min-width:0}
+  .mark .glyph{font-family:var(--serif); font-size:22px; color:var(--accent); border:1px solid var(--line-strong); border-radius:6px; padding:1px 8px; background:var(--surface); line-height:1}
+  .mark h1{font-size:17px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mark .tag{font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .theme-btn{font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 11px; cursor:pointer; flex:none}
+  .theme-btn:hover{border-color:var(--line-strong); color:var(--ink)}
+
+  main{padding:22px 0 40px}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; display:flex; align-items:center; gap:10px}
+  .eyebrow::after{content:""; flex:1; height:1px; background:var(--line)}
+
+  /* ---------- Home ---------- */
+  .hero{padding:8px 0 26px}
+  .hero .kicker{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink)}
+  .hero h2{font-size:clamp(28px,5vw,40px); margin:8px 0 0; max-width:16ch}
+  .hero p{color:var(--muted); max-width:58ch; margin:12px 0 0; font-size:15.5px}
+  .mods{display:grid; grid-template-columns:1fr; gap:14px}
+  .modcard{display:block; text-align:left; width:100%; cursor:pointer; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 18px; box-shadow:var(--shadow); transition:transform .15s, border-color .15s; color:inherit}
+  .modcard:hover{transform:translateY(-2px); border-color:var(--line-strong)}
+  .modcard .top-row{display:flex; align-items:flex-start; gap:14px}
+  .modcard .badge{font-family:var(--serif); font-size:24px; width:52px; height:52px; border-radius:13px; display:flex; align-items:center; justify-content:center; background:var(--accent-soft); color:var(--accent-ink); flex:none; border:1px solid color-mix(in srgb,var(--accent) 22%, transparent)}
+  .modcard .ref{font-family:var(--mono); font-size:11px; color:var(--accent-ink)}
+  .modcard h3{font-size:21px; margin:2px 0 4px}
+  .modcard p{margin:0; color:var(--muted); font-size:14px}
+  .modcard .foot{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap}
+  .tagline{font-family:var(--mono); font-size:10.5px; padding:3px 9px; border-radius:999px; border:1px solid var(--line-strong); color:var(--muted); display:inline-flex; gap:6px; align-items:center}
+  .tagline.on{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-soft)}
+  .progress{flex:1; min-width:120px; height:7px; border-radius:999px; background:var(--surface-2); overflow:hidden; border:1px solid var(--line)}
+  .progress i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--gold)); width:0}
+  .pct{font-family:var(--mono); font-size:11px; color:var(--muted); min-width:34px; text-align:right}
+
+  /* ---------- Sub-tabs (Estudo / Julgamento) ---------- */
+  .modhead{margin-bottom:18px}
+  .modhead .ref{font-family:var(--mono); font-size:12px; color:var(--accent-ink)}
+  .modhead h2{font-size:clamp(24px,4vw,32px); margin:4px 0 6px}
+  .modhead p{color:var(--muted); margin:0; font-size:14.5px; max-width:62ch}
+  .tabs{display:flex; gap:6px; margin:18px 0 22px; background:var(--surface-2); padding:5px; border-radius:12px; border:1px solid var(--line); width:max-content; max-width:100%}
+  .tab{border:none; background:none; cursor:pointer; padding:9px 18px; border-radius:9px; font-size:14px; font-weight:600; color:var(--muted); display:flex; align-items:center; gap:8px}
+  .tab[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+  .tab:hover{color:var(--ink)}
+
+  /* ---------- Trilha de estudo ---------- */
+  .plan-bar{display:flex; align-items:center; gap:12px; margin-bottom:16px}
+  .plan-bar .progress{max-width:none}
+  .trilha{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
+  .secrow{display:flex; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer; background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:13px 15px; box-shadow:var(--shadow); color:inherit; transition:border-color .15s}
+  .secrow:hover{border-color:var(--line-strong)}
+  .secrow .num{font-family:var(--mono); font-size:13px; width:30px; height:30px; border-radius:50%; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; color:var(--muted); flex:none; background:var(--paper)}
+  .secrow.done .num{background:var(--good); color:#fff; border-color:var(--good)}
+  .secrow .t{min-width:0; flex:1}
+  .secrow .t .r{font-family:var(--mono); font-size:11px; color:var(--accent-ink)}
+  .secrow .t h4{font-size:16px; margin:1px 0 0}
+  .secrow .t .th{font-size:12.5px; color:var(--muted); margin-top:2px}
+  .secrow .chev{color:var(--muted); font-size:18px}
+
+  /* ---------- Seção de estudo ---------- */
+  .sec-nav{display:flex; align-items:center; justify-content:space-between; font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-bottom:8px}
+  .sec-nav .r{color:var(--accent-ink)}
+  .sec h2{font-size:clamp(23px,4vw,30px); margin:2px 0 4px}
+  .sec .tema{color:var(--muted); font-size:15px; font-style:italic; margin:0 0 18px}
+
+  .scripture{background:linear-gradient(var(--surface),var(--surface-2)); border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:12px; padding:18px 20px; margin:0 0 22px; font-family:var(--serif); box-shadow:var(--shadow)}
+  .scripture .v{display:block; margin:0 0 9px; font-size:17.5px; line-height:1.62; text-indent:0}
+  .scripture .v:last-child{margin-bottom:0}
+  .scripture .vn{font-family:var(--mono); font-size:11px; color:var(--gold); vertical-align:.35em; margin-right:6px; font-weight:600}
+
+  .step{border:1px solid var(--line); border-radius:13px; margin:0 0 13px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
+  .step > .sh{display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line)}
+  .step .ic{width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:15px; flex:none; color:#fff}
+  .step .ic.o{background:#5a6b3a} .step .ic.i{background:var(--accent)} .step .ic.a{background:var(--gold)}
+  .step .sh h4{font-size:15px}
+  .step .sh .lab{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-top:1px}
+  .step .sb{padding:14px 16px; font-size:14.5px; line-height:1.62}
+  .step .sb p{margin:0 0 10px} .step .sb p:last-child{margin:0}
+
+  .original{margin:0 16px 14px; background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 25%, transparent); border-radius:10px; padding:11px 13px}
+  .original .gl{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent-ink)}
+  .original .w{font-family:var(--serif); font-size:18px; margin:3px 0 2px; color:var(--ink)}
+  .original .s{font-size:13px; color:var(--muted)}
+
+  .xrefs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
+  .xrefs li{font-size:13.5px; line-height:1.55}
+  .xrefs .r{font-family:var(--mono); font-size:11px; color:var(--accent-ink); display:block}
+
+  .reflect{background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:13px; padding:16px 17px; margin:16px 0 0; box-shadow:var(--shadow)}
+  .reflect .q{font-family:var(--serif); font-size:17px; margin:0 0 10px}
+  .reflect textarea{width:100%; min-height:96px; resize:vertical; font:inherit; font-size:14px; color:var(--ink); background:var(--paper); border:1px solid var(--line-strong); border-radius:9px; padding:11px 12px; line-height:1.55}
+  .reflect textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+  .reflect .saved{font-family:var(--mono); font-size:11px; color:var(--good); margin-top:6px; height:15px}
+
+  .link-julg{display:flex; align-items:center; gap:11px; margin:14px 0 0; padding:13px 15px; background:var(--bad-soft); border:1px solid color-mix(in srgb,var(--bad) 30%, transparent); border-radius:12px; font-size:13.5px}
+  .link-julg .em{font-size:20px}
+  .link-julg button{margin-left:auto}
+
+  .sec-foot{display:flex; align-items:center; gap:10px; margin:22px 0 0; flex-wrap:wrap}
+  .btn{font-weight:600; cursor:pointer; border-radius:10px; padding:11px 18px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:14.5px}
+  .btn:hover{background:var(--accent-ink); border-color:var(--accent-ink)}
+  .btn.ghost{background:transparent; color:var(--accent-ink); border-color:var(--line-strong)}
+  .btn.ghost:hover{border-color:var(--accent); background:var(--accent-soft)}
+  .btn.done{background:var(--good); border-color:var(--good)}
+  .btn.done:hover{filter:brightness(1.05)}
+  .btn.sm{padding:8px 13px; font-size:13px}
+  .sec-foot .navbtns{margin-left:auto; display:flex; gap:8px}
+
+  /* ---------- Julgamento (motor) ---------- */
+  .bench{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start}
+  @media (max-width:820px){ .bench{grid-template-columns:1fr} }
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden}
+  .panel > .head{padding:13px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .panel > .head h3{font-size:16px}
+  .panel > .head .sub{font-family:var(--mono); font-size:11px; color:var(--muted)}
+  .panel .body{padding:16px}
+  .field{margin-bottom:13px}
+  .field > label{display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:6px}
+  input[type=text]{width:100%; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line-strong); border-radius:8px; padding:9px 11px}
+  input[type=text]:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+  .toggles{display:flex; flex-direction:column; gap:8px}
+  .toggle{display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; user-select:none}
+  .toggle input{width:0; height:0; opacity:0; position:absolute}
+  .switch{width:38px; height:22px; border-radius:999px; background:var(--line-strong); position:relative; transition:background .15s; flex:none}
+  .switch::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--surface); transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .toggle input:checked + .switch{background:var(--accent)}
+  .toggle input:checked + .switch::after{transform:translateX(16px)}
+  .toggle input:focus-visible + .switch{outline:2px solid var(--accent); outline-offset:2px}
+  .toggle .hint{font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+  .palette{display:flex; flex-direction:column; gap:11px}
+  .pal-group > .gl{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:7px}
+  .chips{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{font-size:12.5px; cursor:pointer; border-radius:999px; padding:5px 11px; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); display:inline-flex; align-items:center; gap:6px; transition:all .12s}
+  .chip:hover{border-color:var(--accent)}
+  .chip .dot{width:7px; height:7px; border-radius:50%; background:var(--bad)}
+  .chip.good .dot{background:var(--good)} .chip.int .dot{background:var(--warn)}
+  .registro{margin-top:15px; border-top:1px solid var(--line); padding-top:13px}
+  .registro .rl{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); display:flex; justify-content:space-between; align-items:center}
+  .registro .rl button{font-family:var(--mono); font-size:11px; color:var(--muted); background:none; border:none; cursor:pointer; text-decoration:underline}
+  .log{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; min-height:22px}
+  .log:empty::after{content:"Nenhuma ação registrada — pessoa sem pecado."; color:var(--muted); font-size:13px; font-style:italic}
+  .log li{display:flex; align-items:center; gap:10px; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:13.5px}
+  .log li .mono{font-family:var(--mono); font-size:11px; color:var(--muted)}
+  .log li .x{margin-left:auto; cursor:pointer; border:none; background:none; color:var(--muted); font-size:16px; line-height:1; padding:0 4px}
+  .log li .x:hover{color:var(--bad)}
+  .log li .flag{font-family:var(--mono); font-size:10px; border:1px solid var(--warn); color:var(--warn); border-radius:4px; padding:0 4px}
+  .actions-row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+  .verdict-empty{color:var(--muted); font-size:14px; font-style:italic}
+  .status-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:520px){ .status-grid{grid-template-columns:1fr} }
+  .stat{border:1px solid var(--line); border-radius:10px; padding:11px 12px; background:var(--paper)}
+  .stat .k{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+  .stat .v{font-family:var(--serif); font-size:20px; margin-top:3px}
+  .stat.good{background:var(--good-soft); border-color:color-mix(in srgb,var(--good) 40%, transparent)} .stat.good .v{color:var(--good)}
+  .stat.bad{background:var(--bad-soft); border-color:color-mix(in srgb,var(--bad) 40%, transparent)} .stat.bad .v{color:var(--bad)}
+  .stat.warn{background:var(--warn-soft); border-color:color-mix(in srgb,var(--warn) 40%, transparent)} .stat.warn .v{color:var(--warn)}
+  .stat.neutral .v{color:var(--muted)}
+  .stat .d{font-size:12px; color:var(--muted); margin-top:6px}
+  .report{margin-top:15px; background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:13px 14px; font-family:var(--mono); font-size:12.5px; white-space:pre-wrap; color:var(--ink); line-height:1.7}
+  .cites{margin-top:13px; display:flex; flex-direction:column; gap:8px}
+  .cite{font-size:13px} .cite .ref{font-family:var(--mono); font-size:11px; color:var(--accent-ink); display:block; margin-bottom:1px}
+  .cmp-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px}
+  .cmp{border:1px solid var(--line); border-radius:10px; padding:12px; background:var(--surface)}
+  .cmp .ct{font-family:var(--mono); font-size:11px; color:var(--accent-ink)}
+  .cmp h4{font-size:15px; margin:4px 0 8px}
+  .cmp .row{display:flex; justify-content:space-between; gap:8px; font-size:12.5px; padding:3px 0; border-top:1px dashed var(--line)}
+  .cmp .row b{font-family:var(--mono); font-size:11px; font-weight:600}
+  .v-good{color:var(--good)} .v-bad{color:var(--bad)} .v-warn{color:var(--warn)} .v-mut{color:var(--muted)}
+  .scen{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+  .scen button{text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:11px 14px; cursor:pointer; flex:1 1 220px; box-shadow:var(--shadow)}
+  .scen button:hover{border-color:var(--accent)}
+  .scen .sn{font-family:var(--serif); font-size:15px; display:block}
+  .scen .sd{font-size:12.5px; color:var(--muted); margin-top:2px; display:block}
+  .about-desc{font-size:14.5px; color:var(--ink); margin:0 0 15px; line-height:1.62}
+  .laws-title{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:0 0 6px}
+  .laws{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
+  .laws li{display:flex; gap:11px; font-size:13.5px; padding:8px 0; border-top:1px dashed var(--line); line-height:1.5}
+  .laws li:first-child{border-top:none}
+  .laws li .n{font-family:var(--mono); color:var(--accent-ink); font-size:12px; min-width:1.7em; flex:none}
+  .laws li .int{font-family:var(--mono); font-size:10px; color:var(--warn); border:1px solid var(--warn); border-radius:4px; padding:0 5px; align-self:center; flex:none; height:fit-content}
+
+  /* ---------- Carisma (seminário) ---------- */
+  .sem-card{border-left:4px solid var(--gold)}
+  .sem-card .badge{background:var(--warn-soft); color:var(--gold); border-color:color-mix(in srgb,var(--gold) 32%, transparent)}
+  .sem-card .prof{font-family:var(--mono); font-size:11px; color:var(--gold)}
+  .sem-foot{display:flex; align-items:center; gap:10px; margin-top:13px; flex-wrap:wrap}
+
+  /* ---------- Quiz ---------- */
+  .quiz-intro{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:var(--shadow); text-align:center}
+  .quiz-intro .em{font-size:40px}
+  .quiz-intro h2{font-size:clamp(22px,4vw,28px); margin:8px 0 6px}
+  .quiz-intro .prof{font-family:var(--mono); font-size:12px; color:var(--gold)}
+  .quiz-intro p{color:var(--muted); max-width:56ch; margin:12px auto 0; font-size:14.5px}
+  .quiz-intro .meta{display:flex; gap:10px; justify-content:center; margin:18px 0 20px; flex-wrap:wrap}
+  .quiz-intro .meta span{font-family:var(--mono); font-size:11.5px; border:1px solid var(--line-strong); border-radius:999px; padding:5px 12px; color:var(--muted)}
+
+  .qz-top{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+  .qz-count{font-family:var(--mono); font-size:12px; color:var(--muted); white-space:nowrap}
+  .qz-dots{display:flex; gap:5px; flex:1; flex-wrap:wrap}
+  .qz-dots i{width:9px; height:9px; border-radius:50%; background:var(--surface-2); border:1px solid var(--line-strong)}
+  .qz-dots i.ok{background:var(--good); border-color:var(--good)}
+  .qz-dots i.no{background:var(--bad); border-color:var(--bad)}
+  .qz-dots i.cur{box-shadow:0 0 0 2px var(--accent)}
+
+  .qz-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:var(--shadow)}
+  .qz-q{font-family:var(--serif); font-size:clamp(19px,3.4vw,23px); line-height:1.3; margin:0 0 18px}
+  .qz-opts{display:flex; flex-direction:column; gap:10px}
+  .qz-opt{display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; cursor:pointer; background:var(--paper); border:1px solid var(--line-strong); border-radius:11px; padding:13px 15px; font-size:14.5px; color:var(--ink); transition:border-color .12s, background .12s; line-height:1.45}
+  .qz-opt:hover:not(:disabled){border-color:var(--accent)}
+  .qz-opt .lt{font-family:var(--mono); font-size:12px; font-weight:600; width:24px; height:24px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; flex:none; color:var(--muted)}
+  .qz-opt:disabled{cursor:default}
+  .qz-opt.correct{background:var(--good-soft); border-color:var(--good)}
+  .qz-opt.correct .lt{background:var(--good); color:#fff; border-color:var(--good)}
+  .qz-opt.wrong{background:var(--bad-soft); border-color:var(--bad)}
+  .qz-opt.wrong .lt{background:var(--bad); color:#fff; border-color:var(--bad)}
+  .qz-opt.dim{opacity:.5}
+  .qz-mark{margin-left:auto; font-family:var(--mono); font-size:16px; align-self:center}
+
+  .qz-expl{margin-top:16px; background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:13px 15px; font-size:13.5px; line-height:1.6}
+  .qz-expl .r{font-family:var(--mono); font-size:11px; color:var(--accent-ink); display:block; margin-bottom:3px}
+  .qz-expl.acertou{border-left-color:var(--good)} .qz-expl.acertou .st{color:var(--good); font-weight:600}
+  .qz-expl.errou{border-left-color:var(--bad)} .qz-expl.errou .st{color:var(--bad); font-weight:600}
+  .qz-foot{display:flex; margin-top:18px}
+  .qz-foot .btn{margin-left:auto}
+
+  .qz-result{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:26px 22px; box-shadow:var(--shadow); text-align:center}
+  .score-ring{width:132px; height:132px; border-radius:50%; margin:6px auto 4px; display:flex; align-items:center; justify-content:center; position:relative}
+  .score-ring .in{width:104px; height:104px; border-radius:50%; background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center}
+  .score-ring .pct{font-family:var(--serif); font-size:30px; line-height:1}
+  .score-ring .lbl{font-family:var(--mono); font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+  .qz-result h2{font-size:24px; margin:10px 0 4px}
+  .qz-result .msg{color:var(--muted); font-size:14.5px; max-width:48ch; margin:0 auto}
+  .qz-review{margin-top:22px; text-align:left; display:flex; flex-direction:column; gap:10px}
+  .rev{border:1px solid var(--line); border-radius:11px; padding:12px 14px; background:var(--paper)}
+  .rev .q{font-family:var(--serif); font-size:15px; display:flex; gap:8px}
+  .rev .q .m{flex:none}
+  .rev .a{font-size:12.5px; margin-top:5px; color:var(--muted)}
+  .rev .a b{color:var(--good); font-weight:600}
+  .rev.err .a .sua{color:var(--bad)}
+  .qz-result .acts{display:flex; gap:10px; justify-content:center; margin-top:22px; flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line); margin-top:24px; padding:20px 0 40px; color:var(--muted); font-size:12.5px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; max-width:1120px}
+  footer .mono{font-family:var(--mono); font-size:11px}
+  .soon{opacity:.62}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <button class="back" id="backBtn" hidden aria-label="Voltar">←</button>
+    <div class="mark">
+      <span class="glyph">℣</span>
+      <div>
+        <h1 id="hTitle">BibliStudies</h1>
+        <span class="tag" id="hTag">app de estudos bíblicos</span>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema">◐ tema</button>
+  </div>
+</header>
+
+<main><div class="wrap" id="app"></div></main>
+
+<footer><div class="wrap">
+  <span class="mono">BibliStudies</span>
+  <span>Método indutivo (Observar · Interpretar · Aplicar) · texto Almeida (ACF/ARC).</span>
+  <span class="spacer" style="flex:1"></span>
+  <span class="mono" id="versao">v6 · Ageu · progresso salvo neste navegador</span>
+</div></footer>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   MOTOR DE JULGAMENTO  (portado de Law/Person — BolongTang/Romans)
+   ===================================================================== */
+const ACOES = {
+  outrosDeuses:  {rotulo:'Servir outros deuses',            categoria:'outros-deuses',  interior:false, tom:'mal', grupo:'Atos exteriores'},
+  idolatria:     {rotulo:'Praticar idolatria',              categoria:'idolatria',      interior:false, tom:'mal', grupo:'Atos exteriores'},
+  blasfemia:     {rotulo:'Usar o nome de Deus em vão',      categoria:'blasfemia',      interior:false, tom:'mal', grupo:'Atos exteriores'},
+  profanarSabado:{rotulo:'Profanar o dia de descanso',      categoria:'profanar-sabado',interior:false, tom:'mal', grupo:'Atos exteriores'},
+  desonrarPais:  {rotulo:'Desonrar pai e mãe',              categoria:'desonrar-pais',  interior:false, tom:'mal', grupo:'Atos exteriores'},
+  assassinato:   {rotulo:'Cometer assassinato',             categoria:'assassinato',    interior:false, tom:'mal', grupo:'Atos exteriores'},
+  adulterio:     {rotulo:'Cometer adultério',               categoria:'adulterio',      interior:false, tom:'mal', grupo:'Atos exteriores'},
+  roubo:         {rotulo:'Furtar / roubar',                 categoria:'roubo',          interior:false, tom:'mal', grupo:'Atos exteriores'},
+  falsoTestemunho:{rotulo:'Dar falso testemunho',           categoria:'falso-testemunho',interior:false,tom:'mal', grupo:'Atos exteriores'},
+  cobicaBens:    {rotulo:'Cobiçar os bens do próximo',      categoria:'cobica',         interior:false, tom:'mal', grupo:'Atos exteriores'},
+  ira:           {rotulo:'Irar-se contra o irmão',          categoria:'ira',            interior:true,  tom:'mal', grupo:'Do coração'},
+  insulto:       {rotulo:'Insultar ("racá", "insensato")',  categoria:'insulto',        interior:true,  tom:'mal', grupo:'Do coração'},
+  olharCobicoso: {rotulo:'Olhar para cobiçar',              categoria:'olhar-cobicoso', interior:true,  tom:'mal', grupo:'Do coração'},
+  obraMisericordia:{rotulo:'Socorrer o necessitado',        categoria:'obra-misericordia',interior:false,tom:'bem',grupo:'Fé e obras'},
+  negarAjuda:    {rotulo:'Negar ajuda ao necessitado',      categoria:'negar-ajuda',    interior:false, tom:'mal', grupo:'Fé e obras'},
+  acepcao:       {rotulo:'Favorecer o rico, desprezar o pobre',categoria:'acepcao',     interior:false, tom:'mal', grupo:'Fé e obras'},
+};
+class Pessoa {
+  constructor(nome){ this.nome=nome||'Anônimo'; this.conheceLei=false; this.temFe=false; this.registro=[]; }
+  registrar(chave){ const a=ACOES[chave]; if(!a) return; this.registro.push({momento:'t'+(this.registro.length+1), chave, ...a}); }
+  tem(cat){ return this.registro.some(r=>r.categoria===cat); }
+}
+function violacoes(pessoa, leis, {somenteInterior=null}={}){
+  const out=[];
+  for(const lei of leis){ for(const r of pessoa.registro){
+    if(!lei.viola.includes(r.categoria)) continue;
+    if(somenteInterior===true && !r.interior) continue;
+    if(somenteInterior===false && r.interior) continue;
+    out.push({lei, acao:r});
+  }}
+  return out;
+}
+const DECALOGO = [
+  {n:1,texto:'Não terás outros deuses diante de mim.',viola:['outros-deuses']},
+  {n:2,texto:'Não farás para ti imagem de escultura.',viola:['idolatria']},
+  {n:3,texto:'Não tomarás o nome do Senhor teu Deus em vão.',viola:['blasfemia']},
+  {n:4,texto:'Lembra-te do dia de sábado, para o santificar.',viola:['profanar-sabado']},
+  {n:5,texto:'Honra a teu pai e a tua mãe.',viola:['desonrar-pais']},
+  {n:6,texto:'Não matarás.',viola:['assassinato','ira','insulto']},
+  {n:7,texto:'Não adulterarás.',viola:['adulterio','olhar-cobicoso']},
+  {n:8,texto:'Não furtarás.',viola:['roubo']},
+  {n:9,texto:'Não darás falso testemunho contra o teu próximo.',viola:['falso-testemunho']},
+  {n:10,texto:'Não cobiçarás o que é do teu próximo.',viola:['cobica']},
+];
+
+/* =====================================================================
+   ESTUDO PONTO A PONTO — SERMÃO DO MONTE (Mateus 5–7)
+   Método indutivo: Observar · Interpretar · Aplicar
+   ===================================================================== */
+const SERMAO = {
+  contexto:"Pregado por Jesus a seus discípulos e à multidão, no início de seu ministério na Galileia, o Sermão do Monte (Mt 5–7) é a magna carta do Reino dos céus. Não é uma escada de méritos, mas o retrato do caráter que a graça produz — e o padrão que expõe a insuficiência da justiça meramente exterior.",
+  secoes:[
+    {
+      id:'s01', ref:'Mateus 5:1-2', titulo:'O cenário do Sermão', tema:'Quem sobe ao monte e a quem Ele ensina.',
+      texto:[{n:'5:1',t:'E Jesus, vendo a multidão, subiu a um monte; e, assentando-se, aproximaram-se dele os seus discípulos;'},{n:'5:2',t:'e, abrindo a boca, os ensinava, dizendo:'}],
+      observar:"Jesus sobe ao monte, assenta-se (posição do mestre que ensina com autoridade) e os discípulos se aproximam. A multidão está presente, mas o ensino é dirigido primeiro aos que o seguem.",
+      interpretar:"Como Moisés recebeu a Lei num monte, Jesus, o novo Legislador, ensina de um monte — mas com autoridade própria (“Eu, porém, vos digo”). O Sermão é para discípulos: descreve a vida de quem já entrou no Reino pela graça, não um caminho para merecê-lo.",
+      original:{palavra:'ἐδίδασκεν (edídasken)',sentido:'“os ensinava” — imperfeito, indicando ensino contínuo, não uma fala isolada.'},
+      aplicar:"Antes de ouvir as exigências do Sermão, pergunte de que lado você está: espectador na multidão ou discípulo que se aproxima para aprender e obedecer?",
+      pergunta:"Você se aproxima da Palavra como discípulo disposto a obedecer, ou apenas como ouvinte curioso?",
+      referencias:[{ref:'Êxodo 19:20',t:'O Senhor desceu sobre o monte Sinai... e Moisés subiu.'},{ref:'Mateus 7:28-29',t:'A multidão se admirava da sua doutrina, porque os ensinava como tendo autoridade.'}],
+      julgamento:null
+    },
+    {
+      id:'s02', ref:'Mateus 5:3-12', titulo:'As Bem-aventuranças', tema:'O caráter e a felicidade dos cidadãos do Reino.',
+      texto:[{n:'5:3',t:'Bem-aventurados os pobres de espírito, porque deles é o reino dos céus;'},{n:'5:4',t:'bem-aventurados os que choram, porque eles serão consolados;'},{n:'5:5',t:'bem-aventurados os mansos, porque eles herdarão a terra;'},{n:'5:6',t:'bem-aventurados os que têm fome e sede de justiça, porque eles serão fartos;'},{n:'5:7',t:'bem-aventurados os misericordiosos, porque eles alcançarão misericórdia;'},{n:'5:8',t:'bem-aventurados os limpos de coração, porque eles verão a Deus;'},{n:'5:9',t:'bem-aventurados os pacificadores, porque eles serão chamados filhos de Deus;'},{n:'5:10',t:'bem-aventurados os que sofrem perseguição por causa da justiça, porque deles é o reino dos céus.'}],
+      observar:"São oito declarações de bênção, cada uma com uma condição e uma promessa. Descrevem atitudes interiores (pobreza de espírito, mansidão, sede de justiça) — não realizações externas nem temperamentos naturais.",
+      interpretar:"“Bem-aventurado” não é um sentimento passageiro, mas a felicidade aprovada por Deus. O Reino pertence aos que reconhecem sua falência espiritual (“pobres de espírito”). As bem-aventuranças invertem os valores do mundo: os aparentemente derrotados são os verdadeiramente abençoados.",
+      original:{palavra:'μακάριος (makários)',sentido:'“bem-aventurado, feliz” — o florescer aprovado por Deus, não a mera emoção de felicidade.'},
+      aplicar:"Confronte seus critérios de sucesso com os de Jesus. Você busca ser rico de espírito e admirado, ou pobre de espírito e faminto de justiça?",
+      pergunta:"Qual bem-aventurança está mais distante da sua vida hoje — e o que isso revela sobre o seu coração?",
+      referencias:[{ref:'Isaías 61:1-2',t:'Ungiu-me para pregar boas-novas aos mansos... consolar os que choram.'},{ref:'Lucas 6:20-23',t:'Bem-aventurados vós, os pobres, porque vosso é o reino de Deus.'}],
+      julgamento:null
+    },
+    {
+      id:'s03', ref:'Mateus 5:13-16', titulo:'Sal da terra e luz do mundo', tema:'A influência visível do discípulo.',
+      texto:[{n:'5:13',t:'Vós sois o sal da terra; e, se o sal for insípido, com que se há de salgar? ... lançado fora, e pisado pelos homens.'},{n:'5:14',t:'Vós sois a luz do mundo; não se pode esconder uma cidade edificada sobre um monte;'},{n:'5:16',t:'assim resplandeça a vossa luz diante dos homens, para que vejam as vossas boas obras e glorifiquem a vosso Pai, que está nos céus.'}],
+      observar:"Duas metáforas: sal (que preserva e dá sabor) e luz (que dissipa as trevas). O discípulo não deve perder sua distinção (“sal insípido”) nem esconder sua luz.",
+      interpretar:"O caráter das bem-aventuranças produz influência: preservar a sociedade da corrupção e iluminar com boas obras. Mas o alvo não é a glória do discípulo, e sim a glória do Pai (v.16). A santidade é pública em seus efeitos, ainda que interior em sua origem.",
+      original:{palavra:'φῶς (phôs)',sentido:'“luz” — o discípulo reflete a luz de Cristo, a verdadeira Luz do mundo (Jo 8:12).'},
+      aplicar:"Se sua fé não deixa nenhum “sabor” diferente no ambiente onde você vive, examine se o sal não se tornou insípido.",
+      pergunta:"Onde suas boas obras estão levando pessoas a glorificar a Deus — e onde sua luz está escondida?",
+      referencias:[{ref:'Filipenses 2:15',t:'Para que sejais... resplandecendo como astros no mundo.'},{ref:'1 Pedro 2:12',t:'Tendo o vosso viver honesto entre os gentios... glorifiquem a Deus.'}],
+      julgamento:null
+    },
+    {
+      id:'s04', ref:'Mateus 5:17-20', titulo:'Cristo e a Lei', tema:'Não revogar, mas cumprir — e uma justiça que excede.',
+      texto:[{n:'5:17',t:'Não cuideis que vim destruir a lei ou os profetas; não vim ab-rogar, mas cumprir.'},{n:'5:18',t:'Em verdade vos digo que, até que o céu e a terra passem, nem um jota ou um til se omitirá da lei, sem que tudo seja cumprido.'},{n:'5:20',t:'porque vos digo que, se a vossa justiça não exceder a dos escribas e fariseus, de modo nenhum entrareis no reino dos céus.'}],
+      observar:"Jesus afirma que não veio revogar a Lei, mas cumpri-la. E estabelece o padrão: a justiça do discípulo deve exceder a dos escribas e fariseus — os mais rigorosos observantes da época.",
+      interpretar:"A justiça dos fariseus era exterior e minuciosa, mas não alcançava o coração (Mt 23:27-28). Jesus não pede mais regras, e sim uma justiça de outra natureza — interior, do coração. Este versículo é a chave que abre as seis antíteses seguintes.",
+      original:{palavra:'πληρῶσαι (plerôsai)',sentido:'“cumprir, encher plenamente” — Jesus realiza o sentido pleno da Lei, não a anula.'},
+      aplicar:"Cuidado com a religião que apara as arestas visíveis mas deixa o coração intocado. A pergunta de Jesus não é “o que os outros veem?”, mas “o que há no coração?”.",
+      pergunta:"Sua justiça se parece mais com a dos fariseus (exterior) ou com a do coração que Jesus exige?",
+      referencias:[{ref:'Romanos 8:3-4',t:'Para que a justiça da lei se cumprisse em nós, que não andamos segundo a carne, mas segundo o Espírito.'},{ref:'Mateus 23:27-28',t:'Por fora pareceis justos aos homens, mas por dentro estais cheios de hipocrisia.'}],
+      julgamento:null
+    },
+    {
+      id:'s05', ref:'Mateus 5:21-26', titulo:'1ª Antítese — A ira e o homicídio', tema:'O assassinato começa no coração.',
+      texto:[{n:'5:21',t:'Ouvistes que foi dito aos antigos: Não matarás; ... será réu de juízo.'},{n:'5:22',t:'Eu, porém, vos digo que qualquer que, sem motivo, se encolerizar contra seu irmão, será réu de juízo; e qualquer que chamar a seu irmão de tolo será réu do fogo do inferno.'},{n:'5:24',t:'deixa ali diante do altar a tua oferta... reconcilia-te primeiro com teu irmão.'}],
+      observar:"Jesus cita o sexto mandamento e vai à raiz: a ira e o insulto (“racá”, “tolo”) já incorrem em juízo. Ordena buscar reconciliação antes mesmo de oferecer culto.",
+      interpretar:"O homicídio é o fruto; a ira é a raiz. A Lei condena o ato; Jesus condena a disposição do coração que o gera. Assim, o irado é culpado diante de Deus, ainda que nunca levante a mão. A reconciliação com o irmão precede a adoração aceitável.",
+      original:{palavra:'ῥακά (rhaká)',sentido:'“racá” — insulto aramaico de desprezo, “vazio, imprestável”; palavra que despreza a dignidade do outro.'},
+      aplicar:"Guardar rancor, desprezar alguém ou explodir em ira não é “menos grave” que a violência — é a mesma raiz. Reconcilie-se antes que a raiz dê fruto.",
+      pergunta:"Há alguém com quem você precisa se reconciliar antes de continuar sua adoração?",
+      referencias:[{ref:'1 João 3:15',t:'Qualquer que aborrece a seu irmão é homicida.'},{ref:'Efésios 4:26-27',t:'Irai-vos e não pequeis; não se ponha o sol sobre a vossa ira.'}],
+      julgamento:{acao:'ira', nota:'Registre uma pessoa que se “ira contra o irmão” e julgue-a segundo o Sermão — verá que, íntegra por fora, ela transgride no coração (Mt 5:22).'}
+    },
+    {
+      id:'s06', ref:'Mateus 5:27-30', titulo:'2ª Antítese — O adultério e o olhar', tema:'A pureza começa nos olhos e no coração.',
+      texto:[{n:'5:27',t:'Ouvistes que foi dito aos antigos: Não adulterarás.'},{n:'5:28',t:'Eu, porém, vos digo que qualquer que atentar numa mulher para a cobiçar, já em seu coração cometeu adultério com ela.'},{n:'5:29',t:'Se o teu olho direito te escandaliza, arranca-o e atira-o para longe de ti...'}],
+      observar:"Jesus estende o sétimo mandamento ao olhar cobiçoso: o desejo intencional já é adultério do coração. A linguagem do v.29 (“arranca o olho”) é hipérbole que exige medidas radicais contra o pecado.",
+      interpretar:"Não se trata do primeiro olhar involuntário, mas do olhar que “atenta para cobiçar” — a intenção deliberada. A pureza que Jesus exige alcança a imaginação. E o remédio é radical: melhor perder o que causa a queda do que perder a alma.",
+      original:{palavra:'ἐπιθυμῆσαι (epithymêsai)',sentido:'“cobiçar, desejar intensamente” — o mesmo verbo do décimo mandamento; é o desejo cultivado, não a mera tentação.'},
+      aplicar:"A batalha pela pureza se vence antes do ato — no que você escolhe olhar, alimentar e imaginar. Tome medidas radicais contra as portas de entrada.",
+      pergunta:"Que “olho direito” — hábito, tela, relação — você precisa cortar radicalmente para guardar o coração?",
+      referencias:[{ref:'Jó 31:1',t:'Fiz aliança com os meus olhos; como, pois, os fixaria numa virgem?'},{ref:'Tiago 1:14-15',t:'Cada um é tentado, quando atraído e engodado pela sua própria concupiscência.'}],
+      julgamento:{acao:'olharCobicoso', nota:'Registre “olhar para cobiçar” e julgue segundo o Sermão: sem cometer adultério externo, a pessoa já adulterou no coração (Mt 5:28).'}
+    },
+    {
+      id:'s07', ref:'Mateus 5:31-32', titulo:'3ª Antítese — O divórcio', tema:'A fidelidade e a santidade do pacto.',
+      texto:[{n:'5:31',t:'Também foi dito: Qualquer que deixar sua mulher, dê-lhe carta de desquite.'},{n:'5:32',t:'Eu, porém, vos digo que qualquer que repudiar sua mulher, a não ser por causa de prostituição, faz que ela cometa adultério...'}],
+      observar:"Os fariseus usavam a “carta de desquite” (Dt 24) para legitimar divórcios por qualquer motivo. Jesus restringe drasticamente essa prática, apontando a exceção grave da infidelidade sexual.",
+      interpretar:"A concessão de Moisés era pela dureza dos corações (Mt 19:8), não o ideal de Deus. Jesus resgata a intenção original do casamento — “uma só carne” — contra o uso da Lei como brecha para o egoísmo. A fidelidade do pacto reflete a fidelidade de Deus.",
+      original:{palavra:'πορνεία (porneía)',sentido:'“prostituição, imoralidade sexual” — a exceção que Jesus reconhece.'},
+      aplicar:"A tendência do coração humano é usar regras para justificar o que já quer fazer. Zele pelos seus pactos com a fidelidade com que Deus zela pelos dele.",
+      pergunta:"Em que áreas você busca “brechas legais” para justificar o que sabe que contraria a vontade de Deus?",
+      referencias:[{ref:'Gênesis 2:24',t:'Serão ambos uma só carne.'},{ref:'Malaquias 2:16',t:'Porque o Senhor... diz que aborrece o repúdio.'}],
+      julgamento:null
+    },
+    {
+      id:'s08', ref:'Mateus 5:33-37', titulo:'4ª Antítese — Os juramentos', tema:'A integridade absoluta da palavra.',
+      texto:[{n:'5:34',t:'Eu, porém, vos digo que de maneira nenhuma jureis...'},{n:'5:37',t:'Seja, porém, o vosso falar: Sim, sim; Não, não; porque o que passa disto é de procedência maligna.'}],
+      observar:"Os judeus criaram uma casuística de juramentos (jurar “pelo céu”, “pela terra”) para escapar de compromissos. Jesus corta o sistema pela raiz: que o simples “sim” valha por si mesmo.",
+      interpretar:"Onde há integridade, o juramento é desnecessário; onde não há, ele é inútil. O discípulo deve ser tão veraz que sua palavra pura baste. Multiplicar juramentos é, na verdade, admitir que se está acostumado a mentir.",
+      original:{palavra:'ὅρκος (hórkos)',sentido:'“juramento” — invocado para reforçar promessas que, sem ele, seriam quebradas.'},
+      aplicar:"Sua palavra vale sem que você precise reforçá-la (“juro”, “por Deus”)? A veracidade constante torna os juramentos supérfluos.",
+      pergunta:"As pessoas confiam no seu simples “sim” — ou você precisa reforçar suas promessas para ser levado a sério?",
+      referencias:[{ref:'Tiago 5:12',t:'Não jureis... seja, porém, o vosso sim, sim, e o vosso não, não.'},{ref:'Salmos 15:4',t:'O que jura com dano seu e não muda.'}],
+      julgamento:null
+    },
+    {
+      id:'s09', ref:'Mateus 5:38-42', titulo:'5ª Antítese — Não resistir ao mal', tema:'Renunciar à vingança e vencer com o bem.',
+      texto:[{n:'5:38',t:'Ouvistes que foi dito: Olho por olho, e dente por dente.'},{n:'5:39',t:'Eu, porém, vos digo que não resistais ao mal; mas, se qualquer te bater na face direita, oferece-lhe também a outra;'},{n:'5:41',t:'e, se qualquer te obrigar a caminhar mil passos, vai com ele dois mil.'}],
+      observar:"A lei do talião (“olho por olho”) limitava a vingança à proporção do dano. Jesus vai além: renunciar à retaliação pessoal e responder ao mal com generosidade excessiva (a “segunda milha”).",
+      interpretar:"O talião era princípio de justiça para o tribunal, não licença para vingança pessoal. Jesus não anula a justiça pública, mas proíbe a represália no coração do discípulo. A “outra face” e a “segunda milha” quebram o ciclo do mal com amor.",
+      original:{palavra:'ἀντιστῆναι (antistênai)',sentido:'“resistir, revidar” — não a defesa legítima, mas a retaliação vingativa.'},
+      aplicar:"Quando ferido, o instinto é revidar “na mesma moeda”. O discípulo interrompe esse ciclo, respondendo com um bem que o ofensor não merece — como Cristo fez conosco.",
+      pergunta:"Contra quem você guarda o direito de “revidar” — e como seria oferecer a outra face nessa situação?",
+      referencias:[{ref:'Romanos 12:19-21',t:'Não vos vingueis a vós mesmos... vence o mal com o bem.'},{ref:'1 Pedro 2:23',t:'Sendo injuriado, não injuriava... entregava-se àquele que julga justamente.'}],
+      julgamento:null
+    },
+    {
+      id:'s10', ref:'Mateus 5:43-48', titulo:'6ª Antítese — Amar os inimigos', tema:'O amor que imita o Pai celestial.',
+      texto:[{n:'5:44',t:'Eu, porém, vos digo: Amai a vossos inimigos, bendizei os que vos maldizem... e orai pelos que vos... perseguem;'},{n:'5:45',t:'para que sejais filhos do vosso Pai que está nos céus; porque faz que o seu sol se levante sobre maus e bons...'},{n:'5:48',t:'Sede vós, pois, perfeitos, como é perfeito o vosso Pai celestial.'}],
+      observar:"Contra o ditado “amarás o teu próximo e odiarás o teu inimigo”, Jesus manda amar os inimigos e orar pelos perseguidores. A motivação: parecer-se com o Pai, que faz o sol nascer sobre bons e maus.",
+      interpretar:"O amor cristão não depende do merecimento do outro — é amor de graça, como o de Deus. Amar quem nos ama qualquer um faz; amar o inimigo é a marca do filho de Deus. “Perfeitos” (v.48) aponta à maturidade completa do amor, não à ausência de falhas.",
+      original:{palavra:'τέλειος (téleios)',sentido:'“perfeito, completo, maduro” — íntegro no amor, sem as exceções que fazemos.'},
+      aplicar:"O termômetro do amor cristão não é como você trata os amigos, mas como trata quem lhe faz mal. Comece orando, hoje, por alguém que o feriu.",
+      pergunta:"Por qual “inimigo” você pode começar a orar — pedindo o bem dele, e não sua queda?",
+      referencias:[{ref:'Lucas 23:34',t:'Pai, perdoa-lhes, porque não sabem o que fazem.'},{ref:'Romanos 5:8',t:'Cristo morreu por nós, sendo nós ainda pecadores.'}],
+      julgamento:null
+    },
+    {
+      id:'s11', ref:'Mateus 6:1-4', titulo:'A esmola em secreto', tema:'Fazer o bem para Deus, não para a plateia.',
+      texto:[{n:'6:1',t:'Guardai-vos de fazer a vossa esmola diante dos homens, para serdes vistos por eles...'},{n:'6:3',t:'Mas, quando tu deres esmola, não saiba a tua mão esquerda o que faz a direita,'},{n:'6:4',t:'para que a tua esmola seja dada ocultamente; e teu Pai, que vê em secreto, ele mesmo te recompensará.'}],
+      observar:"Começa a segunda parte do Sermão: a prática da religião (esmola, oração, jejum). O alerta é sobre o motivo — fazer o bem “para ser visto” já recebeu sua recompensa: os aplausos.",
+      interpretar:"Jesus não condena a esmola, mas o teatro religioso. A verdadeira piedade busca a aprovação do Pai que vê em secreto, não a dos homens. O motivo oculto do coração é o que Deus pesa, não o tamanho visível do gesto.",
+      original:{palavra:'ὑποκριτής (hypokritês)',sentido:'“hipócrita” — originalmente o ator que representa um papel no palco; a religião como espetáculo.'},
+      aplicar:"Examine por que você faz o bem. Se o gesto perde a graça quando ninguém vê, ele era para a plateia, não para Deus.",
+      pergunta:"Qual boa obra sua perderia o sentido se ninguém ficasse sabendo?",
+      referencias:[{ref:'Mateus 23:5',t:'Fazem todas as obras a fim de serem vistos pelos homens.'},{ref:'Colossenses 3:23',t:'Fazei-o de coração, como ao Senhor, e não aos homens.'}],
+      julgamento:null
+    },
+    {
+      id:'s12', ref:'Mateus 6:5-15', titulo:'A oração e o Pai Nosso', tema:'Como orar ao Pai que vê em secreto.',
+      texto:[{n:'6:6',t:'Mas tu, quando orares, entra no teu aposento e, fechando a tua porta, ora a teu Pai que está em secreto...'},{n:'6:9',t:'Portanto, vós orareis assim: Pai nosso, que estás nos céus, santificado seja o teu nome;'},{n:'6:10',t:'venha o teu reino, seja feita a tua vontade, assim na terra como no céu;'},{n:'6:12',t:'e perdoa-nos as nossas dívidas, assim como nós perdoamos aos nossos devedores;'}],
+      observar:"Jesus corrige duas distorções: orar para ser visto (v.5) e a “vã repetição” (v.7). Depois oferece um modelo: adoração ao Pai, prioridade do Reino, dependência diária (“pão nosso de cada dia”) e perdão.",
+      interpretar:"O Pai Nosso é padrão, não fórmula mágica. Começa com Deus (nome, reino, vontade) antes das nossas necessidades — a ordem correta do coração. O perdão recebido e o perdão concedido estão amarrados (v.14-15): quem não perdoa mostra não ter compreendido a graça.",
+      original:{palavra:'Πάτερ (Páter)',sentido:'“Pai” — a intimidade filial (cf. “Abba”) que define a oração cristã; oramos como filhos, não como súditos distantes.'},
+      aplicar:"Reordene sua oração: comece pelo que Deus é e quer, antes de trazer seus pedidos. E examine se há alguém a quem você se recusa a perdoar.",
+      pergunta:"Sua oração começa com Deus e o Reino dele, ou apenas com a sua lista de pedidos?",
+      referencias:[{ref:'Lucas 11:1-4',t:'Senhor, ensina-nos a orar.'},{ref:'Mateus 6:14-15',t:'Se perdoardes aos homens... também vosso Pai vos perdoará.'}],
+      julgamento:null
+    },
+    {
+      id:'s13', ref:'Mateus 6:16-18', titulo:'O jejum', tema:'A devoção que não faz alarde.',
+      texto:[{n:'6:16',t:'E, quando jejuardes, não vos mostreis contristados como os hipócritas...'},{n:'6:17',t:'Tu, porém, quando jejuares, unge a tua cabeça e lava o teu rosto,'},{n:'6:18',t:'para não pareceres aos homens que jejuas, mas a teu Pai, que está em secreto...'}],
+      observar:"Terceiro exemplo de piedade. Os hipócritas desfiguravam o rosto para exibir o jejum. Jesus manda o contrário: aparência normal, para que o jejum seja visto só por Deus.",
+      interpretar:"O mesmo princípio das três práticas: o secreto é onde a piedade é genuína. Jesus pressupõe que os discípulos jejuarão (“quando”, não “se”), mas como ato de fome por Deus, não de exibição espiritual.",
+      original:{palavra:'νηστεύω (nēsteúō)',sentido:'“jejuar” — abster-se de alimento por motivo espiritual; expressão de dependência e busca de Deus.'},
+      aplicar:"A verdadeira devoção não precisa de testemunhas. O que você faz em secreto revela quem você realmente é diante de Deus.",
+      pergunta:"Que disciplina espiritual você mantém quando absolutamente ninguém está observando?",
+      referencias:[{ref:'Isaías 58:6',t:'Não é este o jejum que escolhi: que soltes as ligaduras da impiedade?'},{ref:'Joel 2:13',t:'Rasgai o vosso coração, e não as vossas vestes.'}],
+      julgamento:null
+    },
+    {
+      id:'s14', ref:'Mateus 6:19-24', titulo:'Tesouros no céu', tema:'Onde está o teu tesouro, aí estará o teu coração.',
+      texto:[{n:'6:19',t:'Não ajunteis tesouros na terra, onde a traça e a ferrugem tudo consomem...'},{n:'6:20',t:'mas ajuntai tesouros no céu...'},{n:'6:21',t:'porque, onde estiver o vosso tesouro, aí estará também o vosso coração.'},{n:'6:24',t:'Ninguém pode servir a dois senhores... Não podeis servir a Deus e a Mamom.'}],
+      observar:"Contraste entre tesouros terrenos (perecíveis) e celestiais (permanentes). O coração segue o tesouro (v.21). E a conclusão: é impossível servir simultaneamente a Deus e às riquezas (“Mamom”).",
+      interpretar:"Não é o dinheiro em si, mas a servidão a ele. Onde investimos nosso tesouro, para lá migra nosso afeto. A questão é de senhorio: Deus e Mamom disputam o trono do coração, e não há como dividir a lealdade.",
+      original:{palavra:'μαμωνᾶς (mamōnâs)',sentido:'“Mamom” — a riqueza personificada como um senhor rival que exige adoração.'},
+      aplicar:"Seu extrato bancário e sua agenda revelam onde está seu tesouro. Invista no que dura para a eternidade.",
+      pergunta:"Se seu coração segue seu tesouro, para onde o seu coração está indo?",
+      referencias:[{ref:'Lucas 12:33-34',t:'Fazei para vós... um tesouro nos céus que jamais acabe.'},{ref:'1 Timóteo 6:17-19',t:'Que ponham a esperança não na incerteza das riquezas, mas em Deus.'}],
+      julgamento:null
+    },
+    {
+      id:'s15', ref:'Mateus 6:25-34', titulo:'A ansiedade e o Reino', tema:'Buscar primeiro o Reino e confiar no Pai.',
+      texto:[{n:'6:25',t:'Por isso vos digo: Não andeis cuidadosos quanto à vossa vida...'},{n:'6:26',t:'Olhai para as aves do céu... e vosso Pai celestial as alimenta. Não valeis vós muito mais do que elas?'},{n:'6:33',t:'Mas buscai primeiro o reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.'},{n:'6:34',t:'Não vos inquieteis, pois, pelo dia de amanhã...'}],
+      observar:"Jesus proíbe a ansiedade por comida, bebida e roupa, argumentando pela providência do Pai (aves, lírios). A ordem prioritária: buscar primeiro o Reino; o resto é “acrescentado”.",
+      interpretar:"A ansiedade nasce quando as coisas secundárias tomam o lugar do primário. A cura não é indiferença, mas confiança no Pai e reordenação das prioridades. Quem busca o Reino em primeiro lugar descobre que Deus cuida do restante.",
+      original:{palavra:'μεριμνάω (merimnáō)',sentido:'“andar ansioso, dividir a mente” — a preocupação que fragmenta e paralisa a alma.'},
+      aplicar:"Nomeie a ansiedade que domina seus pensamentos e coloque o Reino de volta no primeiro lugar. O Pai que veste os lírios conhece as suas necessidades.",
+      pergunta:"Qual preocupação está roubando o lugar que só o Reino de Deus deveria ocupar?",
+      referencias:[{ref:'Filipenses 4:6-7',t:'Não estejais inquietos por coisa alguma... apresentai a Deus as vossas petições.'},{ref:'1 Pedro 5:7',t:'Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.'}],
+      julgamento:null
+    },
+    {
+      id:'s16', ref:'Mateus 7:1-6', titulo:'Não julgar — o cisco e a trave', tema:'Julgar a si mesmo antes de julgar o irmão.',
+      texto:[{n:'7:1',t:'Não julgueis, para que não sejais julgados.'},{n:'7:3',t:'E por que reparas tu no argueiro que está no olho do teu irmão e não vês a trave que está no teu olho?'},{n:'7:5',t:'Hipócrita, tira primeiro a trave do teu olho e, então, cuidarás em tirar o argueiro do olho do teu irmão.'}],
+      observar:"Jesus proíbe o julgamento hipócrita: reparar no “cisco” (pequena falha) do irmão ignorando a “trave” (grande falha) no próprio olho. A ordem é: tirar primeiro a própria trave.",
+      interpretar:"Não é proibição de todo discernimento (o v.6 exige discernir!), mas do julgamento condenatório e cego às próprias faltas. É o mesmo princípio de Romanos 2:1 — quem julga o outro se condena, pois faz o mesmo. O autoexame precede a correção do próximo.",
+      original:{palavra:'κρίνω (krínō)',sentido:'“julgar, condenar” — aqui, o veredito de condenação, não o simples discernir.'},
+      aplicar:"Antes de apontar a falha alheia, examine a sua. Quem tirou a própria trave enxerga com clareza — e ajuda com humildade, não com condenação.",
+      pergunta:"Que “trave” no seu olho você tem ignorado enquanto aponta o “cisco” dos outros?",
+      referencias:[{ref:'Romanos 2:1',t:'No que julgas a outro, a ti mesmo te condenas; porque tu, que julgas, fazes as mesmas coisas.'},{ref:'Gálatas 6:1',t:'Corrigi-o com espírito de mansidão, olhando por ti mesmo.'}],
+      julgamento:{acao:'ira', nota:'Conecta-se a Romanos 2: use o Julgamento para ver como quem condena o outro é medido pela mesma Lei que aplica.'}
+    },
+    {
+      id:'s17', ref:'Mateus 7:7-12', titulo:'Pedi, buscai, batei — e a Regra de Ouro', tema:'O Pai que dá boas coisas e o resumo da Lei.',
+      texto:[{n:'7:7',t:'Pedi, e dar-se-vos-á; buscai, e encontrareis; batei, e abrir-se-vos-á.'},{n:'7:11',t:'...quanto mais vosso Pai, que está nos céus, dará bens aos que lhos pedirem?'},{n:'7:12',t:'Portanto, tudo o que vós quereis que os homens vos façam, fazei-lho também vós; porque esta é a lei e os profetas.'}],
+      observar:"Três imperativos crescentes (pedi, buscai, batei) com a promessa da resposta do Pai bondoso. O v.12 (Regra de Ouro) resume toda a Lei e os Profetas na forma positiva: faça ao outro o que quer para si.",
+      interpretar:"A oração persistente se apoia na bondade do Pai, que dá “boas coisas” (melhor que qualquer pai terreno). E a ética do Reino se condensa na Regra de Ouro — não apenas “não faça o mal”, mas ativamente “faça o bem” que gostaria de receber.",
+      original:{palavra:'αἰτεῖτε (aiteîte)',sentido:'“pedi” — presente imperativo, ação contínua: “continuai pedindo”; a oração persistente.'},
+      aplicar:"Persista em oração, confiando na bondade do Pai. E transforme a Regra de Ouro em iniciativa: hoje, faça a alguém o bem que você gostaria de receber.",
+      pergunta:"A quem você pode fazer, hoje, exatamente aquilo que gostaria que fizessem por você?",
+      referencias:[{ref:'Lucas 11:9-13',t:'Quanto mais dará o Pai celestial o Espírito Santo àqueles que lho pedirem?'},{ref:'Romanos 13:8-10',t:'O amor é o cumprimento da lei.'}],
+      julgamento:null
+    },
+    {
+      id:'s18', ref:'Mateus 7:13-14', titulo:'A porta estreita', tema:'Dois caminhos, dois destinos.',
+      texto:[{n:'7:13',t:'Entrai pela porta estreita; porque larga é a porta, e espaçoso, o caminho que conduz à perdição, e muitos são os que entram por ela;'},{n:'7:14',t:'e porque estreita é a porta, e apertado, o caminho que conduz à vida, e poucos há que a encontrem.'}],
+      observar:"Começa a conclusão do Sermão com uma série de contrastes. O primeiro: duas portas e dois caminhos — o largo (muitos, perdição) e o estreito (poucos, vida).",
+      interpretar:"Jesus desfaz a ilusão de que basta ir com a maioria. O caminho da vida é estreito e exige decisão deliberada de entrar por ele — Cristo é a porta (Jo 10:9). A popularidade de um caminho não atesta sua verdade; muitos seguem o que conduz à perdição.",
+      original:{palavra:'στενή (stenê)',sentido:'“estreita, apertada” — o caminho que exige renúncia e decisão, contra a facilidade do largo.'},
+      aplicar:"Não meça a verdade pela quantidade de pessoas que a seguem. Entre deliberadamente pela porta estreita, mesmo quando a maioria vai pelo caminho largo.",
+      pergunta:"Em que áreas você segue “a porta larga” apenas porque muitos vão por ela?",
+      referencias:[{ref:'João 10:9',t:'Eu sou a porta; se alguém entrar por mim, salvar-se-á.'},{ref:'Lucas 13:24',t:'Porfiai por entrar pela porta estreita.'}],
+      julgamento:null
+    },
+    {
+      id:'s19', ref:'Mateus 7:15-23', titulo:'Pelos frutos os conhecereis', tema:'A prova não é a confissão, mas o fruto.',
+      texto:[{n:'7:16',t:'Por seus frutos os conhecereis. Porventura, colhem-se uvas dos espinheiros ou figos dos abrolhos?'},{n:'7:20',t:'Portanto, pelos seus frutos os conhecereis.'},{n:'7:21',t:'Nem todo o que me diz: Senhor, Senhor! entrará no reino dos céus, mas aquele que faz a vontade de meu Pai...'},{n:'7:23',t:'E, então, lhes direi abertamente: Nunca vos conheci; apartai-vos de mim, vós que praticais a iniquidade.'}],
+      observar:"Duplo alerta: falsos profetas se reconhecem pelos frutos (não pela aparência de “ovelha”), e falsos discípulos dizem “Senhor, Senhor” e até profetizam, mas não fazem a vontade do Pai.",
+      interpretar:"O teste do discipulado verdadeiro não é a linguagem religiosa nem os dons espetaculares, mas a obediência que produz fruto. É o eco de Tiago 2: a fé genuína se prova pelas obras. A confissão sem obediência é rejeitada por Cristo (“nunca vos conheci”).",
+      original:{palavra:'καρπός (karpós)',sentido:'“fruto” — a evidência visível e verificável do que uma árvore (ou pessoa) realmente é.'},
+      aplicar:"Não confunda atividade religiosa com obediência. Pergunte não “o que eu digo?”, mas “que fruto a minha vida produz?”.",
+      pergunta:"Sua fé se prova por frutos concretos de obediência, ou apenas por palavras de “Senhor, Senhor”?",
+      referencias:[{ref:'Tiago 2:17',t:'A fé, se não tiver as obras, é morta em si mesma.'},{ref:'Gálatas 5:22-23',t:'Mas o fruto do Espírito é: amor, gozo, paz...'}],
+      julgamento:{acao:'obraMisericordia', nota:'Ligue ao módulo Tiago 2: registre (ou não) obras de misericórdia e veja a fé ser julgada “viva” ou “morta” pelos frutos.'}
+    },
+    {
+      id:'s20', ref:'Mateus 7:24-29', titulo:'As duas casas — a rocha e a areia', tema:'Ouvir e praticar, ou ouvir e cair.',
+      texto:[{n:'7:24',t:'Todo aquele, pois, que escuta estas minhas palavras e as pratica, assemelhá-lo-ei ao homem prudente que edificou a sua casa sobre a rocha;'},{n:'7:26',t:'E aquele que ouve estas minhas palavras e não as pratica será comparado ao homem insensato que edificou a sua casa sobre a areia;'},{n:'7:27',t:'...e foi grande a sua queda.'},{n:'7:28-29',t:'a multidão se admirava... porque os ensinava como tendo autoridade, e não como os escribas.'}],
+      observar:"A parábola final: dois construtores, a mesma tempestade, resultados opostos. A diferença não é ouvir (ambos ouviram), mas praticar. Encerra com a autoridade única do Mestre (v.29).",
+      interpretar:"Todo o Sermão desemboca aqui: ouvir sem praticar é edificar sobre areia. A prova das palavras de Jesus vem na tempestade — e só a obediência sustenta. A autoridade com que Ele ensina (“Eu, porém, vos digo”) reivindica a resposta de toda a vida.",
+      original:{palavra:'ποιέω (poiéō)',sentido:'“fazer, praticar” — o verbo que separa o prudente do insensato; não basta ouvir, é preciso fazer.'},
+      aplicar:"O Sermão só é bênção para quem o pratica. Escolha um ponto estudado e ponha-o em prática hoje — construa sobre a rocha antes que venha a tempestade.",
+      pergunta:"Qual ensino deste Sermão você tem ouvido mas ainda não pratica?",
+      referencias:[{ref:'Tiago 1:22',t:'Sede cumpridores da palavra e não somente ouvintes, enganando-vos a vós mesmos.'},{ref:'Lucas 6:46',t:'Por que me chamais Senhor, Senhor, e não fazeis o que eu digo?'}],
+      julgamento:null
+    },
+  ]
+};
+
+/* =====================================================================
+   ESTUDO PONTO A PONTO — AGEU (2 capítulos)
+   ===================================================================== */
+const AGEU = {
+  contexto:"Ageu profetizou em 520 a.C., no segundo ano do rei Dário, cerca de 16 anos após o retorno do exílio babilônico. O povo havia recomeçado a reconstrução do templo, mas parou, desanimado pela oposição e ocupado com as próprias casas. Em quatro mensagens datadas com precisão, Deus, por Ageu, desperta o povo a priorizar a sua casa — com a promessa central que atravessa o livro: “Eu sou convosco”.",
+  secoes:[
+    {
+      id:'a01', ref:'Ageu 1:1', titulo:'O profeta e a hora de Deus', tema:'Quando, por quem e a quem veio a palavra.',
+      texto:[{n:'1:1',t:'No segundo ano do rei Dario, no sexto mês, no primeiro dia do mês, veio a palavra do Senhor, por intermédio do profeta Ageu, a Zorobabel, filho de Sealtiel, governador de Judá, e a Josué, filho de Jozadaque, o sumo sacerdote, dizendo:'}],
+      observar:"A palavra vem com data exata e endereço certo: ao líder civil (Zorobabel, governador) e ao líder religioso (Josué, sumo sacerdote). Ageu é o “intermediário”, o mensageiro.",
+      interpretar:"Deus age dentro da história concreta — não num tempo mítico, mas no “segundo ano de Dario”. Ao falar primeiro aos líderes, Ele deixa claro que a restauração começa pela liderança. O nome Ageu (“festivo”) já aponta para a alegria que a obediência trará.",
+      original:{palavra:'חַגַּי (Chaggai)',sentido:'“Ageu” — ligado a chag (“festa”); “festivo, meu festival”, prenúncio da alegria da casa restaurada.'},
+      aplicar:"Deus fala em tempos e circunstâncias reais da sua vida. Pergunte-se se, como aqueles líderes, você tem ouvido a palavra que chega à sua responsabilidade concreta hoje.",
+      pergunta:"Em que área da sua vida Deus tem falado, e você tem adiado a resposta?",
+      referencias:[{ref:'Esdras 5:1-2',t:'E Ageu, o profeta... profetizou... e levantaram-se Zorobabel e Josué, e começaram a edificar a casa de Deus.'},{ref:'Gálatas 4:4',t:'Vindo a plenitude dos tempos, Deus enviou seu Filho.'}],
+      julgamento:null
+    },
+    {
+      id:'a02', ref:'Ageu 1:2-4', titulo:'“Não é tempo” — a desculpa do adiamento', tema:'Casas apaineladas enquanto a casa de Deus fica deserta.',
+      texto:[{n:'1:2',t:'Assim fala o Senhor dos Exércitos, dizendo: Este povo diz: Não veio ainda o tempo, o tempo de edificar a casa do Senhor.'},{n:'1:4',t:'Porventura, é tempo de habitardes vós nas vossas casas apaineladas, e esta casa fica deserta?'}],
+      observar:"O povo diz: “não é tempo”. Deus responde com uma pergunta cortante: é tempo de morar em casas “apaineladas” (revestidas, acabadas com luxo) enquanto a dele fica em ruínas?",
+      interpretar:"“Não é tempo” é a máscara religiosa do adiamento: soa espiritual, mas esconde prioridades invertidas. O contraste é gritante — o conforto próprio pronto, a casa de Deus abandonada. O problema não era falta de tempo, mas de coração.",
+      original:{palavra:'סְפוּנִים (sefunim)',sentido:'“apaineladas / revestidas” — casas acabadas e confortáveis, em contraste direto com o templo “deserto” (charev).'},
+      aplicar:"Cuidado com o “ainda não é hora” que sempre sobra para as coisas de Deus e nunca falta para as suas. Onde você investe acabamento e cuidado revela a sua real prioridade.",
+      pergunta:"O que na sua vida está “apainelado” e acabado, enquanto o que é de Deus fica adiado?",
+      referencias:[{ref:'Mateus 6:33',t:'Buscai primeiro o reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.'},{ref:'2 Samuel 7:2',t:'Eu moro em casa de cedros, e a arca de Deus mora dentro de cortinas.'}],
+      julgamento:null
+    },
+    {
+      id:'a03', ref:'Ageu 1:5-6', titulo:'“Considerai os vossos caminhos” (I)', tema:'Muito esforço, pouco resultado — o saquitel furado.',
+      texto:[{n:'1:5',t:'Ora, pois, assim diz o Senhor dos Exércitos: Considerai os vossos caminhos.'},{n:'1:6',t:'Tendes semeado muito e recolhido pouco; comeis, mas não vos fartais; bebeis, mas não vos saciais; vestis-vos, mas ninguém se aquece; e o que recebe salário, recebe-o num saquitel furado.'}],
+      observar:"Deus manda o povo “considerar” — pôr o coração sobre — os seus caminhos. E descreve uma vida de esforço frustrado: semear muito e colher pouco, ganhar e ver o dinheiro escorrer como por um saco furado.",
+      interpretar:"A frustração não era acaso econômico, mas um chamado de Deus à reflexão. Quando o centro é invertido, nada satisfaz — a bênção “vaza”. O convite não é ao desespero, mas ao exame: “por que tanto esforço rende tão pouco?”.",
+      original:{palavra:'שִׂימוּ לְבַבְכֶם (simu levavchem)',sentido:'literalmente “ponde o vosso coração sobre os vossos caminhos” — não um pensar superficial, mas ponderar com o coração.'},
+      aplicar:"Se a vida parece um “saquitel furado” — muito correr e pouca satisfação — talvez seja convite de Deus para examinar prioridades, não apenas para trabalhar mais.",
+      pergunta:"Onde você tem “semeado muito e colhido pouco”? O que isso pode estar dizendo?",
+      referencias:[{ref:'Provérbios 4:23',t:'Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as saídas da vida.'},{ref:'Eclesiastes 5:10',t:'O que amar o dinheiro nunca se fartará de dinheiro.'}],
+      julgamento:null
+    },
+    {
+      id:'a04', ref:'Ageu 1:7-11', titulo:'“Considerai os vossos caminhos” (II)', tema:'Subi, edificai — e entendei a razão da seca.',
+      texto:[{n:'1:7',t:'Assim diz o Senhor dos Exércitos: Considerai os vossos caminhos.'},{n:'1:8',t:'Subi ao monte, e trazei madeira, e edificai a casa; e dela me agradarei e serei glorificado, diz o Senhor.'},{n:'1:9',t:'Esperastes o muito, e eis que veio a ser pouco... Por quê? Por causa da minha casa, que está deserta, enquanto correis, cada um, à sua própria casa.'},{n:'1:10-11',t:'Por isso, os céus sobre vós retêm o orvalho, e a terra, os seus frutos. E fiz vir a seca sobre a terra, e sobre os montes, e sobre o trigo...'}],
+      observar:"À reflexão segue a ordem prática: subir, trazer madeira, edificar. Deus então explica a escassez: a casa dele deserta, cada um correndo para a sua. A seca é apresentada como disciplina, não azar.",
+      interpretar:"A obediência é concreta — “trazei madeira, edificai”. Deus vincula o bem-estar do povo à prioridade dada à sua glória: “dela me agradarei e serei glorificado”. A providência e a disciplina de Deus buscam reorientar o coração do povo, não puni-lo por punir.",
+      original:{palavra:'חָרֵב (charev)',sentido:'“deserta / em ruínas” — a mesma raiz descreve a casa de Deus e, ironicamente, a seca (chorev) que veio sobre a terra.'},
+      aplicar:"A ordem é clara: pare de analisar e comece a edificar. A bênção acompanha a obediência que coloca a glória de Deus à frente do próprio conforto.",
+      pergunta:"Qual é a “madeira” que Deus está pedindo que você vá buscar e traga — o passo concreto de obediência?",
+      referencias:[{ref:'Hebreus 12:6',t:'Porque o Senhor corrige o que ama e açoita a qualquer que recebe por filho.'},{ref:'Malaquias 3:10',t:'Trazei todos os dízimos à casa do tesouro... e provai-me nisto.'}],
+      julgamento:null
+    },
+    {
+      id:'a05', ref:'Ageu 1:12-15', titulo:'A obediência do povo e “Eu sou convosco”', tema:'Deus desperta o espírito de quem obedece.',
+      texto:[{n:'1:12',t:'Então, Zorobabel... e Josué... e todo o resto do povo obedeceram à voz do Senhor, seu Deus... e temeu o povo diante do Senhor.'},{n:'1:13',t:'Então, Ageu, o mensageiro do Senhor, falou ao povo, conforme a mensagem do Senhor, dizendo: Eu sou convosco, diz o Senhor.'},{n:'1:14',t:'E o Senhor despertou o espírito de Zorobabel... e o espírito de todo o resto do povo; e vieram e trabalharam na casa do Senhor dos Exércitos, seu Deus.'}],
+      observar:"O povo obedece e teme ao Senhor — em apenas 23 dias (v.15). A resposta de Deus é imediata: “Eu sou convosco”. E é Ele quem “desperta o espírito” dos líderes e do povo para a obra.",
+      interpretar:"A promessa central do livro chega na obediência: “Eu sou convosco”. Note a ordem da graça — eles obedecem, e então Deus desperta neles a disposição de trabalhar. A obediência abre espaço para Deus operar tanto o querer quanto o realizar.",
+      original:{palavra:'אֲנִי אִתְּכֶם (ani itchem)',sentido:'“Eu sou convosco” — a promessa da presença, refrão que sustenta toda a mensagem de Ageu (cf. 2:4).'},
+      aplicar:"O maior encorajamento não é a ausência de dificuldade, mas a presença de Deus com quem obedece. Dê o primeiro passo, e verá Deus despertar em você a força para continuar.",
+      pergunta:"Você espera sentir vontade para então obedecer — ou obedece confiando que Deus desperta o querer?",
+      referencias:[{ref:'Filipenses 2:13',t:'Deus é que opera em vós tanto o querer como o efetuar, segundo a sua boa vontade.'},{ref:'Mateus 28:20',t:'Eis que estou convosco todos os dias, até à consumação dos séculos.'}],
+      julgamento:null
+    },
+    {
+      id:'a06', ref:'Ageu 2:1-5', titulo:'A glória que parece “nada” aos olhos', tema:'Esforça-te e trabalha, porque eu sou convosco.',
+      texto:[{n:'2:3',t:'Quem há entre vós que, tendo ficado, viu esta casa na sua primeira glória? E como a vedes agora? Não é como nada aos vossos olhos, comparada com aquela?'},{n:'2:4',t:'Ora, pois, esforça-te, Zorobabel, e esforça-te, Josué... e esforça-te, todo o povo da terra, e trabalhai; porque eu sou convosco, diz o Senhor dos Exércitos.'},{n:'2:5',t:'Segundo a palavra do concerto que fiz convosco... o meu Espírito habita no meio de vós; não temais.'}],
+      observar:"Os mais velhos, que lembravam o templo de Salomão, viam a nova obra como “nada”. Deus não nega o contraste, mas repete três vezes: “esforça-te” — e reafirma: “eu sou convosco... o meu Espírito habita no meio de vós; não temais”.",
+      interpretar:"O desânimo vinha da comparação com um passado glorioso. A resposta de Deus não é negar a pequenez presente, mas apontar para a sua presença e o seu Espírito como razão da coragem. A obra não depende dos recursos deles, mas de Deus estar no meio deles.",
+      original:{palavra:'חֲזַק (chazaq)',sentido:'“esforça-te / sê forte” — o mesmo verbo dito a Josué em Js 1; a força vem da presença, não das circunstâncias.'},
+      aplicar:"Não deixe a comparação com “glórias do passado” paralisar a obra do presente. O que parece pequeno aos seus olhos, feito com Deus no meio, tem valor eterno.",
+      pergunta:"Que obra sua parece “nada” diante do passado — e como a presença de Deus muda esse olhar?",
+      referencias:[{ref:'Zacarias 4:10',t:'Quem despreza o dia das coisas pequenas?'},{ref:'Josué 1:9',t:'Esforça-te e tem bom ânimo... porque o Senhor, teu Deus, é contigo.'}],
+      julgamento:null
+    },
+    {
+      id:'a07', ref:'Ageu 2:6-9', titulo:'“O Desejado das nações” e a glória maior', tema:'A prata e o ouro são de Deus; a paz virá.',
+      texto:[{n:'2:6',t:'Porque assim diz o Senhor dos Exércitos: Ainda uma vez, daqui a pouco, farei tremer os céus, e a terra, e o mar, e a terra seca.'},{n:'2:7',t:'E farei tremer todas as nações, e virá o Desejado de todas as nações, e encherei esta casa de glória, diz o Senhor dos Exércitos.'},{n:'2:8',t:'Minha é a prata, e meu é o ouro, diz o Senhor dos Exércitos.'},{n:'2:9',t:'A glória desta última casa será maior do que a da primeira... e neste lugar darei a paz, diz o Senhor dos Exércitos.'}],
+      observar:"Deus promete “fazer tremer” os céus, a terra e as nações, e trazer “o Desejado de todas as nações”. A escassez de recursos não é problema: “minha é a prata, meu é o ouro”. A glória futura excederá a anterior, com o dom da paz.",
+      interpretar:"A promessa aponta além do templo de pedra: à vinda de Cristo — o verdadeiro Desejado — que encheria a casa de glória maior. O texto é citado em Hebreus 12 sobre o abalo final. A “paz” (shalom) prometida se cumpre em Jesus, o Príncipe da Paz.",
+      original:{palavra:'חֶמְדַּת (chemdat)',sentido:'“o Desejado / o tesouro precioso das nações” — tradicionalmente lido como referência ao Messias, o desejo de todos os povos.'},
+      aplicar:"A obra de Deus nunca depende dos seus recursos — o ouro e a prata já são dele. Contribua com o que tem, confiando que a glória e a paz vêm dele.",
+      pergunta:"Você trava a obra de Deus por “falta de recursos”, esquecendo de quem é a prata e o ouro?",
+      referencias:[{ref:'Hebreus 12:26-27',t:'Ainda uma vez comoverei não só a terra, mas também o céu.'},{ref:'João 14:27',t:'Deixo-vos a paz, a minha paz vos dou.'}],
+      julgamento:null
+    },
+    {
+      id:'a08', ref:'Ageu 2:10-14', titulo:'Santidade e contaminação', tema:'A impureza se transmite; a santidade, não.',
+      texto:[{n:'2:12',t:'Se alguém levar carne santa na orla das suas vestes e com ela tocar no pão, ou na comida... porventura, ficará isto santificado? E os sacerdotes responderam: Não.'},{n:'2:13',t:'E disse Ageu: Se algum imundo por causa de um corpo tocar nalguma destas coisas, ficará imunda? E os sacerdotes responderam: Ficará imunda.'},{n:'2:14',t:'Assim é este povo, e assim é esta nação diante de mim, diz o Senhor; e assim é toda a obra das suas mãos; e o que ali oferecem imundo é.'}],
+      observar:"Deus faz o povo consultar os sacerdotes sobre a lei: a carne santa não santifica o que toca, mas o imundo contamina tudo. Conclusão: as ofertas do povo, com o coração ainda desviado, eram “imundas”.",
+      interpretar:"A lição é solene: a santidade não passa por contágio automático — não basta estar perto do templo. Mas o pecado contamina facilmente. Enquanto o coração e a prioridade estavam errados, até o culto ficava manchado. Deus quer obediência que vem do interior, não ritual externo.",
+      original:{palavra:'קֹדֶשׁ / טָמֵא (qodesh / tamê)',sentido:'“santo” e “impuro” — a lei mostrava que a impureza se propaga com facilidade, mas a santidade exige consagração real, não mera proximidade.'},
+      aplicar:"Estar perto das coisas sagradas (igreja, ministério) não santifica automaticamente. Cuide do coração, pois o pecado não tratado contamina até o que você oferece a Deus.",
+      pergunta:"Existe algo “imundo” não tratado que está contaminando o que você oferece a Deus?",
+      referencias:[{ref:'Isaías 64:6',t:'Todas as nossas justiças são como trapo da imundícia.'},{ref:'Tito 1:15',t:'Aos contaminados e infiéis nada é limpo; até o seu entendimento está contaminado.'}],
+      julgamento:null
+    },
+    {
+      id:'a09', ref:'Ageu 2:15-19', titulo:'“Desde este dia vos abençoarei”', tema:'A virada: da praga à bênção, na obediência.',
+      texto:[{n:'2:16-17',t:'...eu vos feri com queimadura, e com ferrugem, e com saraiva, em toda a obra das vossas mãos; e não houve entre vós quem voltasse para mim, diz o Senhor.'},{n:'2:18',t:'Considerai, pois, desde este dia em diante, desde o vigésimo quarto dia do nono mês, desde o dia em que se fundou o templo do Senhor.'},{n:'2:19',t:'Acaso, há ainda semente no celeiro? ... mas desde este dia vos abençoarei.'}],
+      observar:"Deus recorda as pragas passadas (queimadura, ferrugem, saraiva) e o fato de o povo não ter voltado. Mas marca uma data — o dia em que retomaram o fundamento — e anuncia: “desde este dia vos abençoarei”.",
+      interpretar:"Há um antes e um depois da obediência. Antes: pragas e frustração, porque não voltavam. A partir do dia em que priorizaram a casa de Deus, a promessa muda de tom: bênção. Deus não abençoa o mérito, mas responde com graça ao coração que se volta para ele.",
+      original:{palavra:'בָּרַךְ (barak)',sentido:'“abençoar” — a partir do dia da obediência, a palavra dominante deixa de ser praga e passa a ser bênção.'},
+      aplicar:"Marque um “desde este dia”: o ponto em que você reordena suas prioridades para Deus. A bênção não está em olhar para o celeiro vazio, mas em voltar-se para ele hoje.",
+      pergunta:"Que “desde este dia” você precisa declarar diante de Deus a partir de agora?",
+      referencias:[{ref:'Oséias 6:1',t:'Vinde, e tornemos para o Senhor... ele nos sarará.'},{ref:'2 Coríntios 6:2',t:'Eis aqui agora o tempo aceitável, eis aqui agora o dia da salvação.'}],
+      julgamento:null
+    },
+    {
+      id:'a10', ref:'Ageu 2:20-23', titulo:'Zorobabel, o anel de selar', tema:'A esperança messiânica em meio ao abalo das nações.',
+      texto:[{n:'2:21-22',t:'...Eu farei tremer os céus e a terra; e transtornarei o trono dos reinos... e destruirei a força dos reinos das nações.'},{n:'2:23',t:'Naquele dia, diz o Senhor dos Exércitos, tomar-te-ei, ó Zorobabel, filho de Sealtiel, servo meu, e te farei como um anel de selar; porque te escolhi, diz o Senhor dos Exércitos.'}],
+      observar:"A última mensagem, no mesmo dia da anterior, dirige-se a Zorobabel: Deus abalará tronos e reinos, mas fará de Zorobabel “um anel de selar”, porque o escolheu.",
+      interpretar:"O anel de selar era o sinete da autoridade real, usado para assinar decretos — algo precioso, guardado junto ao corpo. Zorobabel, descendente de Davi, torna-se sinal da linhagem messiânica: a promessa a Davi seguirá viva através dele até Cristo (que aparece em sua genealogia). Enquanto impérios caem, o plano de Deus permanece.",
+      original:{palavra:'חוֹתָם (chotam)',sentido:'“anel de selar / sinete” — símbolo de autoridade, valor e escolha; reverte o juízo de Jr 22:24 sobre Jeconias.'},
+      aplicar:"Reinos e sistemas humanos são abalados e passam; a escolha e o propósito de Deus permanecem. Ancore sua segurança no plano eterno de Deus, não nas estruturas que tremem.",
+      pergunta:"Onde você tem buscado segurança em “tronos” que tremem, em vez de no propósito eterno de Deus?",
+      referencias:[{ref:'Jeremias 22:24',t:'Ainda que Conias... fosse o anel de selar na minha mão direita, contudo eu dali te arrancaria.'},{ref:'Mateus 1:12',t:'...Salatiel gerou a Zorobabel... (na genealogia de Jesus).'}],
+      julgamento:null
+    },
+  ]
+};
+
+/* =====================================================================
+   MÓDULOS (texto → estudo? + julgamento)
+   ===================================================================== */
+const MODULOS = {
+  mateus5_7:{
+    id:'mateus5_7', badge:'✦', titulo:'Sermão do Monte', referencia:'Mateus 5–7',
+    resumo:'A magna carta do Reino: a justiça do coração que excede a dos fariseus, ponto a ponto.',
+    estudo:SERMAO,
+    tituloJulg:'Sermão do Monte — A Justiça do Coração',
+    epigrafe:{texto:'Se a vossa justiça não exceder a dos escribas e fariseus, de modo nenhum entrareis no reino dos céus.', ref:'Mt 5:20'},
+    descricao:'No Sermão do Monte, Jesus interioriza a Lei. A ira já é o assassinato do coração (Mt 5:21-22) e o olhar cobiçoso já é adultério (Mt 5:27-28). Por isso, a justiça exterior — guardar apenas o ato visível — não basta: ela precisa exceder a dos escribas e fariseus (Mt 5:20), alcançando o coração. O julgamento abaixo aplica essa Lei interiorizada: uma pessoa pode ser íntegra por fora e, ainda assim, transgressora por dentro.',
+    leis:[
+      {n:6, texto:'Não matarás — e quem se irar contra o irmão, ou o insultar, já é réu de juízo (Mt 5:21-22).', interior:true},
+      {n:7, texto:'Não adulterarás — e quem olha para uma mulher a fim de cobiçá-la já adulterou no coração (Mt 5:27-28).', interior:true},
+      {n:9, texto:'Não jurarás falso — seja o vosso falar: sim, sim; não, não (Mt 5:33-37).'},
+    ],
+    parametros:[{chave:'justoExterior',nome:'Justo por fora'},{chave:'justoCoracao',nome:'Justo no coração'},{chave:'excede',nome:'Excede os fariseus'}],
+    avaliar(p){
+      const vExt=violacoes(p,DECALOGO,{somenteInterior:false});
+      const vInt=violacoes(p,DECALOGO,{somenteInterior:true});
+      const justoExterior=vExt.length===0;
+      const justoCoracao=vExt.length===0&&vInt.length===0;
+      const excede=justoCoracao;
+      const status=[
+        {chave:'justoExterior',rotulo:'Justiça exterior',valor:justoExterior?'Íntegro':'Transgressor',classe:justoExterior?'good':'bad',detalhe:justoExterior?'Nas obras visíveis, não transgride.':'Transgride a Lei também nas obras.'},
+        {chave:'justoCoracao',rotulo:'Justiça do coração',valor:justoCoracao?'Íntegro':'Transgressor',classe:justoCoracao?'good':'warn',detalhe:justoCoracao?'Reto por dentro e por fora (Mt 5:8).':'A ira ou a cobiça do coração já transgridem a Lei (Mt 5:22,28).'},
+        {chave:'excede',rotulo:'Excede os fariseus?',valor:excede?'Excede':'Não excede',classe:excede?'good':'bad',detalhe:excede?'A justiça alcança o interior (Mt 5:20).':'Justiça apenas exterior — como a dos fariseus (Mt 5:20).'},
+      ];
+      let relatorio=`Segundo o Sermão do Monte, ${p.nome}`;
+      const todas=[...vExt,...vInt];
+      if(todas.length){ relatorio+=' transgrediu:'; const vis=new Set();
+        for(const {lei,acao} of todas){ const k=lei.n+acao.categoria; if(vis.has(k))continue; vis.add(k);
+          relatorio+=`\n  ${lei.n}. ${lei.texto}  ← ${acao.rotulo.toLowerCase()}${acao.interior?' (no coração)':''}`; }
+      } else relatorio+=' guardou a Lei por dentro e por fora.';
+      relatorio+=`\n\n→ Justo por fora: ${justoExterior?'sim':'não'} · no coração: ${justoCoracao?'sim':'não'} · excede os fariseus: ${excede?'sim':'não'}`;
+      const citacoes=[{ref:'Mt 5:20',texto:'Se a vossa justiça não exceder a dos escribas e fariseus, de modo nenhum entrareis no reino dos céus.'}];
+      if(p.tem('ira')||p.tem('insulto')) citacoes.push({ref:'Mt 5:21-22',texto:'Qualquer que se irar contra seu irmão será réu de juízo.'});
+      if(p.tem('olhar-cobicoso')) citacoes.push({ref:'Mt 5:27-28',texto:'Qualquer que atentar numa mulher para a cobiçar, já em seu coração cometeu adultério com ela.'});
+      if(justoCoracao) citacoes.push({ref:'Mt 5:8',texto:'Bem-aventurados os limpos de coração, porque eles verão a Deus.'});
+      return {status,relatorio,citacoes};
+    },
+    cenarios:[
+      {nome:'Justo por fora, iroso por dentro',desc:'Nada faz externamente, mas se ira → transgride no coração.',nomePessoa:'Simão',conheceLei:true,temFe:false,acoes:['ira']},
+      {nome:'O olhar cobiçoso',desc:'Não adultera, mas olha para cobiçar → adulterou no coração.',nomePessoa:'Herodes',conheceLei:true,temFe:false,acoes:['olharCobicoso']},
+      {nome:'Limpo de coração',desc:'Reto por dentro e por fora → excede os fariseus.',nomePessoa:'Estêvão',conheceLei:true,temFe:false,acoes:[]},
+    ],
+  },
+
+  romanos2:{
+    id:'romanos2', badge:'✠', titulo:'Romanos 2', referencia:'Romanos 2:1-29',
+    resumo:'O juízo justo de Deus: a Lei mede a justiça, e quem a conhece e transgride é hipócrita.',
+    estudo:null,
+    tituloJulg:'Romanos 2 — O Juízo Justo de Deus',
+    epigrafe:{texto:'No que julgas a outro, a ti mesmo te condenas; porque tu, que julgas, fazes as mesmas coisas.', ref:'Rm 2:1'},
+    descricao:'Esta é a tipologia central do projeto. A Lei — os Dez Mandamentos — mede a justiça pelas obras: "os que praticam a lei hão de ser justificados" (Rm 2:13). Quem conhece a Lei e mesmo assim a transgride é hipócrita: "tu, que dizes que não se deve adulterar, adulteras?" (Rm 2:22). E há um caso-limite importante: sem a Lei não há hipocrisia, pois falta a referência interna contra a qual ela se forma (Rm 2:14-15). Construa uma pessoa abaixo e veja como esses três parâmetros — justiça, conhecimento e hipocrisia — se combinam.',
+    leis: DECALOGO,
+    parametros:[{chave:'justo',nome:'Justo'},{chave:'hipocrita',nome:'Hipócrita'},{chave:'conhecimento',nome:'Conhece a Lei'}],
+    avaliar(p){
+      const leisExt=DECALOGO.map(l=>({...l,viola:l.viola.filter(c=>{const k=Object.values(ACOES).find(a=>a.categoria===c);return k&&!k.interior;})}));
+      const vs=violacoes(p,leisExt,{somenteInterior:false});
+      const justo=vs.length===0;
+      const hipocrita=p.conheceLei&&!justo;
+      const status=[
+        {chave:'justo',rotulo:'Justiça',valor:justo?'Justo':'Injusto',classe:justo?'good':'bad',detalhe:justo?'Nenhuma transgressão nas obras (Rm 2:13).':'Transgride a Lei pelas obras (Rm 2:6,12).'},
+        {chave:'hipocrita',rotulo:'Hipocrisia',valor:hipocrita?'Hipócrita':(justo?'—':'Sem a Lei'),classe:hipocrita?'warn':'neutral',detalhe:hipocrita?'Conhece a Lei e mesmo assim a transgride (Rm 2:21-23).':(justo?'Justo: não há contradição entre saber e fazer.':'Transgride, mas não conhece a Lei (Rm 2:14-15).')},
+        {chave:'conhecimento',rotulo:'Conhecimento',valor:p.conheceLei?'Conhece a Lei':'Sem a Lei',classe:'neutral',detalhe:p.conheceLei?'Ouvinte/possuidor da Lei (Rm 2:17-18).':'Gentio sem a Lei escrita (Rm 2:14).'},
+      ];
+      let relatorio=`Segundo a Lei (Romanos 2), ${p.nome}`;
+      if(vs.length){ relatorio+=' transgrediu:'; const vis=new Set();
+        for(const {lei,acao} of vs){ const k=lei.n+acao.categoria; if(vis.has(k))continue; vis.add(k);
+          relatorio+=`\n  ${lei.n}. ${lei.texto}  ← ${acao.rotulo.toLowerCase()}`; }
+      } else relatorio+=' não transgrediu nenhum mandamento nas obras.';
+      relatorio+=`\n\n→ Justo: ${justo?'sim':'não'} · Hipócrita: ${hipocrita?'sim':'não'}`;
+      const citacoes=[{ref:'Rm 2:1',texto:'No que julgas a outro, a ti mesmo te condenas; porque tu, que julgas, fazes as mesmas coisas.'},{ref:'Rm 2:13',texto:'Os que ouvem a lei não são justos diante de Deus, mas os que praticam a lei hão de ser justificados.'}];
+      if(hipocrita) citacoes.push({ref:'Rm 2:21-23',texto:'Tu, que te glorias na lei, desonras a Deus pela transgressão da lei?'});
+      if(!p.conheceLei) citacoes.push({ref:'Rm 2:14-15',texto:'Os gentios... mostram a obra da lei escrita em seus corações.'});
+      return {status,relatorio,citacoes};
+    },
+    cenarios:[
+      {nome:'Jack, o hipócrita',desc:'Assassinou e conhece a Lei → injusto e hipócrita.',nomePessoa:'Jack',conheceLei:true,temFe:false,acoes:['assassinato']},
+      {nome:'O gentio sem a Lei',desc:'Transgride, mas não conhece a Lei → injusto, não hipócrita.',nomePessoa:'Caio',conheceLei:false,temFe:false,acoes:['roubo']},
+      {nome:'O justo observante',desc:'Conhece a Lei e nada transgride → justo.',nomePessoa:'Natanael',conheceLei:true,temFe:false,acoes:[]},
+    ],
+  },
+
+  tiago2:{
+    id:'tiago2', badge:'✟', titulo:'Tiago 2', referencia:'Tiago 2:1-26',
+    resumo:'Fé e obras: a fé sem obras é morta, e a acepção de pessoas é transgressão.',
+    estudo:null,
+    tituloJulg:'Tiago 2 — Fé e Obras',
+    epigrafe:{texto:'Assim também a fé, se não tiver as obras, é morta em si mesma.', ref:'Tg 2:17'},
+    descricao:'Tiago 2 desenvolve o parâmetro que o modelo original de Romanos deixou pendente: a obediência, isto é, as obras. A fé que não se traduz em obras é morta em si mesma (Tg 2:17); "mostra-me a tua fé sem as obras, e eu te mostrarei a minha fé pelas obras" (Tg 2:18). Além disso, a acepção de pessoas — honrar o rico e desprezar o pobre — é pecado (Tg 2:9), e quem tropeça num só ponto da Lei é culpado de todos (Tg 2:10). Ative "Professa fé" ao construir a pessoa e observe se a fé é declarada viva ou morta.',
+    leis:[
+      {n:1, texto:'Não tenhais a fé de nosso Senhor Jesus Cristo com acepção de pessoas (Tg 2:1).'},
+      {n:2, texto:'A fé sem obras é morta — socorra o irmão nu e necessitado de alimento (Tg 2:15-17).'},
+      {n:3, texto:'Quem guarda toda a lei mas tropeça em um só ponto é culpado de todos (Tg 2:10).'},
+    ],
+    parametros:[{chave:'fe',nome:'Professa fé'},{chave:'obras',nome:'Tem obras'},{chave:'feViva',nome:'Fé viva'},{chave:'acepcao',nome:'Acepção'}],
+    avaliar(p){
+      const temObras=p.tem('obra-misericordia');
+      const negou=p.tem('negar-ajuda');
+      const acepcao=p.tem('acepcao');
+      const feViva=p.temFe&&temObras&&!negou;
+      const feMorta=p.temFe&&!feViva;
+      const status=[
+        {chave:'fe',rotulo:'Fé professada',valor:p.temFe?'Sim':'Não',classe:'neutral',detalhe:p.temFe?'Diz que tem fé (Tg 2:14).':'Não professa fé.'},
+        {chave:'obras',rotulo:'Obras',valor:temObras?(negou?'Mistas':'Sim'):'Não',classe:temObras&&!negou?'good':(negou?'warn':'bad'),detalhe:temObras?'Socorre o necessitado (Tg 2:15-16).':'Sem obras de misericórdia.'},
+        {chave:'feViva',rotulo:'Estado da fé',valor:!p.temFe?'—':(feViva?'Viva':'Morta'),classe:!p.temFe?'neutral':(feViva?'good':'bad'),detalhe:!p.temFe?'Sem fé professada para avaliar.':(feViva?'Fé demonstrada pelas obras (Tg 2:18,22).':'Fé sem obras — morta (Tg 2:17).')},
+        {chave:'acepcao',rotulo:'Acepção de pessoas',valor:acepcao?'Comete':'Não',classe:acepcao?'bad':'good',detalhe:acepcao?'Honra o rico e despreza o pobre (Tg 2:9).':'Sem acepção de pessoas.'},
+      ];
+      let relatorio=`Segundo Tiago 2, ${p.nome}`;
+      if(!p.temFe&&!temObras) relatorio+=' não professa fé nem apresenta obras.';
+      else{ relatorio+=`:\n  fé professada: ${p.temFe?'sim':'não'}\n  obras de misericórdia: ${temObras?'sim':'não'}${negou?' (mas negou ajuda antes)':''}`;
+        if(p.temFe) relatorio+=`\n  → a fé é ${feViva?'VIVA (comprovada pelas obras)':'MORTA (sem obras)'}`;
+        if(acepcao) relatorio+='\n  acepção de pessoas: comete (Tg 2:9)'; }
+      const citacoes=[{ref:'Tg 2:17-18',texto:'A fé, se não tiver as obras, é morta... mostra-me a tua fé sem as obras, e eu te mostrarei a minha fé pelas obras.'}];
+      if(acepcao) citacoes.push({ref:'Tg 2:9',texto:'Se fazeis acepção de pessoas, cometeis pecado, sendo por isso arguidos como transgressores.'});
+      if(feMorta) citacoes.push({ref:'Tg 2:26',texto:'Assim como o corpo sem o espírito está morto, assim também a fé sem obras é morta.'});
+      if(feViva) citacoes.push({ref:'Tg 2:22',texto:'A fé cooperou com as suas obras, e pela fé a obra foi aperfeiçoada.'});
+      return {status,relatorio,citacoes};
+    },
+    cenarios:[
+      {nome:'A fé morta',desc:'Professa fé, mas sem obras → fé morta.',nomePessoa:'Demas',conheceLei:true,temFe:true,acoes:['negarAjuda']},
+      {nome:'A fé viva',desc:'Professa fé e socorre o necessitado → fé viva.',nomePessoa:'Dorcas',conheceLei:true,temFe:true,acoes:['obraMisericordia']},
+      {nome:'Acepção de pessoas',desc:'Favorece o rico e despreza o pobre → transgressor (Tg 2:9).',nomePessoa:'Anônimo',conheceLei:true,temFe:true,acoes:['acepcao','obraMisericordia']},
+    ],
+  },
+
+  ageu:{
+    id:'ageu', badge:'⌂', titulo:'Ageu', referencia:'Ageu 1–2',
+    resumo:'Um livro inteiro, ponto a ponto: “Considerai os vossos caminhos” e a promessa “Eu sou convosco”.',
+    tipo:'livro',
+    estudo:AGEU,
+    tituloJulg:'Ageu — Considerai os Vossos Caminhos',
+    epigrafe:{texto:'Subi ao monte, e trazei madeira, e edificai a casa; e dela me agradarei e serei glorificado, diz o Senhor.', ref:'Ag 1:8'},
+    // Livro apenas de estudo — sem módulo de Julgamento (sem avaliar()).
+  },
+};
+
+/* =====================================================================
+   CARISMA — Quizzes das aulas do seminário (baseados nas apostilas PDF)
+   ===================================================================== */
+const CARISMA = {
+  autoridade:{
+    id:'autoridade', emoji:'🔑', titulo:'Autoridade do Crente', professor:'Prof. Túlio Ramos',
+    referencia:'Apostila Carisma', resumo:'Chaves, Reino, a autoridade de Jesus e a autoridade delegada à igreja triunfante.',
+    contexto:'Muitos cristãos usam a autoridade do nome de Jesus sem entender o que fazem. Esta aula estrutura o tema em quatro partes — Introdução (as chaves), Reino, Autoridade de Jesus e Autoridade da Igreja — para exercermos a autoridade cristã com entendimento.',
+    perguntas:[
+      {q:'No ensino sobre autoridade, o que as "chaves" representam (Lc 8:10; Mt 16:19)?', opcoes:['Autoridade e poder — o direito de entrar e sair, de governar','Riqueza material','Conhecimento secreto reservado aos pastores','Os dons espirituais'], correta:0, ref:'Mt 16:19', explicacao:'Chaves falam de autoridade: quem tem a chave tem o poder de entrar e sair. O segredo não é possuir chaves, mas saber para que servem e como usá-las.'},
+      {q:'Segundo a apostila, qual foi a PRIMEIRA forma de governo introduzida por Deus?', opcoes:['A democracia','O Reino (monarquia)','O sacerdócio','A república'], correta:1, ref:'Sl 145:13', explicacao:'O conceito de reino não foi inventado por homens — reino foi a primeira forma de governo introduzida pelo Senhor. O governo é a solução de Deus para a desordem (Gn 1:2-3).'},
+      {q:'Qual a diferença central entre "Reino" e "Império" (Cl 1:13)?', opcoes:['Não há diferença, são sinônimos','O império é maior que o reino','No Reino só há um Rei e um Deus (sem sincretismo); o império permite servir a qualquer deus desde que se submeta ao imperador','O reino é político e o império é espiritual'], correta:2, ref:'Cl 1:13', explicacao:'O rei governa seu próprio povo; o imperador domina outros povos conquistados. No Reino não há espaço para ecumenismo ou sincretismo: o Deus do Rei é o Deus do povo. Satanás iniciou seu império usurpando a autoridade dada ao homem (Gn 3).'},
+      {q:'Sobre o que — ou sobre quem — é a autoridade do cristão (Ef 6:10-12)?', opcoes:['Sobre outras pessoas','Sobre governos e nações','É uma autoridade espiritual, sobre principados e potestades — não sobre pessoas','Sobre a natureza e o clima'], correta:2, ref:'Ef 6:10-12', explicacao:'Nossa autoridade não é humana nem sobre pessoas; é espiritual — sobre principados, potestades e hostes espirituais da maldade.'},
+      {q:'Como o crente exerce a autoridade que lhe foi delegada (Mc 16; Fp 2:9-11)?', opcoes:['Por meio de jejuns e orações longas','Pelo NOME de Jesus','Pela força e pela consagração pessoal','Invocando nomes de grandes homens de Deus'], correta:1, ref:'Fp 2:9-11', explicacao:'A autoridade é por meio do NOME de Jesus. O poder não está no jejum, na consagração ou em orações longas, mas no simples Nome de Jesus de Nazaré. Somos representantes legais, com uma "procuração celestial".'},
+      {q:'O que é necessário para "andar em autoridade", segundo Atos 1?', opcoes:['Anos de estudo teológico','Ser ordenado pastor','O revestimento de poder pelo Espírito Santo','Ter uma grande igreja'], correta:2, ref:'Atos 1:8', explicacao:'Andar em autoridade requer o revestimento pelo Espírito Santo. Autoridade é responsabilidade; poder é habilidade — a habilidade (poder) capacita para exercer a autoridade.'},
+      {q:'Quem pode receber essa autoridade (Mt 10:32)?', opcoes:['Apenas os apóstolos','Somente líderes eclesiásticos','Qualquer pessoa que confessar Jesus diante dos homens','Apenas quem tem dons de cura'], correta:2, ref:'Mt 10:32', explicacao:'A mesma autoridade dada aos discípulos é dada a qualquer pessoa que confessar Jesus diante dos homens, tornando-se filho de Deus.'},
+      {q:'Em Cristo, os crentes são chamados de "embaixadores" (2Co 5:20). O que isso implica?', opcoes:['Que devem viver como quiserem','Que são representantes legais de outra pátria e não se envolvem com as coisas deste mundo','Que têm imunidade para pecar','Que só servem dentro da igreja'], correta:1, ref:'2Co 5:20', explicacao:'Embaixador é um representante legal que saiu de sua terra para representar seu país. Somos também soldados de Cristo (2Tm 2:3-4): um bom soldado não se envolve com as coisas deste mundo.'},
+      {q:'O que caracteriza a "igreja triunfante" (Cl 2:15)?', opcoes:['Uma igreja que ainda luta para derrotar o diabo','Uma igreja que evita o confronto espiritual','Cristo já venceu; nossa luta é manter o inimigo paralisado, não aniquilá-lo','Uma igreja perfeita e sem falhas'], correta:2, ref:'Cl 2:15', explicacao:'Cristo triunfou na cruz, despojou os principados e potestades. A autoridade delegada a nós é em triunfo: não lutamos para aniquilar o diabo (Jesus já o fez), mas para mantê-lo paralisado.'},
+    ],
+    tamanhoRodada:8,
+    bancoFatos:[
+      {v:'As chaves, na Bíblia, falam de autoridade — o poder de entrar e sair de um lugar.', f:'As chaves, na Bíblia, representam riqueza e prosperidade material.', ref:'Mt 16:19'},
+      {v:'O Reino foi a primeira forma de governo introduzida por Deus.', f:'A democracia foi a primeira forma de governo introduzida por Deus.', ref:'Sl 145:13'},
+      {v:'O governo é a solução de Deus para a desordem.', f:'A desordem é o método de Deus para promover a liberdade.', ref:'Gn 1:2-3'},
+      {v:'No Reino de Deus há um só Rei e um só Deus, sem espaço para sincretismo.', f:'No Reino de Deus pode-se servir a vários deuses, desde que se honre o Rei.', ref:'Cl 1:13'},
+      {v:'A autoridade do cristão é espiritual, sobre principados e potestades — não sobre pessoas.', f:'A autoridade do cristão é humana, exercida sobre outras pessoas.', ref:'Ef 6:12'},
+      {v:'A autoridade é exercida por meio do Nome de Jesus.', f:'A autoridade é exercida por meio de jejuns longos e consagração pessoal.', ref:'Mc 16:17'},
+      {v:'Andar em autoridade requer o revestimento de poder pelo Espírito Santo.', f:'Andar em autoridade depende de anos de estudo teológico formal.', ref:'At 1:8'},
+      {v:'Qualquer pessoa que confessa Jesus diante dos homens recebe autoridade como filho de Deus.', f:'Somente apóstolos e pastores ordenados podem receber autoridade.', ref:'Mt 10:32'},
+      {v:'O crente é embaixador de Cristo, representante legal de outra pátria.', f:'O crente é um cidadão comum deste mundo, sem representação oficial.', ref:'2Co 5:20'},
+      {v:'A igreja é triunfante porque Cristo já venceu; nossa luta é manter o inimigo paralisado.', f:'A igreja ainda precisa derrotar o diabo, que permanece invencível.', ref:'Cl 2:15'},
+    ],
+  },
+  alianca:{
+    id:'alianca', emoji:'🩸', titulo:'Aliança de Sangue', professor:'Profª Priscila Borba',
+    referencia:'Apostila Carisma', resumo:'O significado bíblico de uma aliança de sangue — Palavra, Sangue e Selo — culminando na Nova Aliança em Cristo.',
+    contexto:'Segundo J.I. Packer, "a Palavra de Deus não é propriamente entendida até que seja vista dentro de uma moldura de aliança". Esta aula estuda o que é uma aliança de sangue, seu ritual entre os povos antigos e como toda a Bíblia aponta para a Nova Aliança ratificada no sangue de Cristo.',
+    perguntas:[
+      {q:'Em essência, o que é uma aliança bíblica?', opcoes:['Um contrato comercial que pode ser desfeito','Um pacto de sangue — isto é, um pacto de vida ou morte','Um acordo verbal informal','Uma promessa temporária'], correta:1, ref:'Gn 15', explicacao:'Aliança é um pacto de sangue, isto é, um pacto de vida ou morte. No hebraico, "fazer uma aliança" (berith) significa literalmente "cortar uma aliança" — cortar com derramamento de sangue.'},
+      {q:'Qual é o propósito de uma aliança?', opcoes:['Gerar lucro para as partes','Assegurar a fidelidade e o compromisso, apelando ao caráter dos que a firmam','Estabelecer hierarquia entre as partes','Registrar uma dívida'], correta:1, ref:'—', explicacao:'O propósito da aliança é assegurar a fidelidade e o compromisso. Ela sempre apela para o caráter daqueles que a estabelecem.'},
+      {q:'Complete a sequência da aula: "relacionamento gera intimidade, intimidade gera vulnerabilidade, vulnerabilidade gera instabilidade — o que mantém um relacionamento é ___".', opcoes:['o sentimento','a Aliança','a rotina','a atração'], correta:1, ref:'—', explicacao:'O que sustenta um relacionamento diante dos desafios é o compromisso com a aliança feita — pois a aliança apela ao caráter dos que a firmaram.'},
+      {q:'Na Bíblia, o que o sangue simboliza (Levítico 17:11)?', opcoes:['A morte apenas','O pecado','A vida — "a vida da carne está no sangue"','A punição divina'], correta:2, ref:'Lv 17:11', explicacao:'"Porque a vida da carne está no sangue... é o sangue que faz expiação, porque é a vida." O sangue simboliza a VIDA; por isso entrar numa aliança de sangue é comprometer toda a própria vida.'},
+      {q:'Quando Deus faz aliança com o homem, por que Ele assume ambas as partes?', opcoes:['Porque o homem não merece participar','Porque o homem caído não tem condição de cumprir sua parte e falharia miseravelmente','Porque Deus quer excluir o homem','Porque o homem não tem interesse'], correta:1, ref:'—', explicacao:'A aliança apela ao caráter dos que a firmam. Soberanamente, Deus sabe que o homem caído falharia; por isso Ele mesmo assume ambas as partes, administrando todos os termos.'},
+      {q:'Quais são os TRÊS elementos que constituem toda Aliança de Sangue?', opcoes:['Fé, esperança e amor','Palavra, Sangue e Selo','Pão, vinho e óleo','Passado, presente e futuro'], correta:1, ref:'—', explicacao:'Toda Aliança de Sangue carrega Palavra, Sangue e Selo. Na Nova Aliança: o Pai declara os termos (Palavra), o Filho a ratifica com seu sangue (Sangue) e o Espírito a sela em nós (Selo).'},
+      {q:'Na Nova Aliança, a quem corresponde cada elemento?', opcoes:['Palavra=Espírito, Sangue=Pai, Selo=Filho','Palavra=Pai, Sangue=Filho, Selo=Espírito','Palavra=Filho, Sangue=Espírito, Selo=Pai','Todos correspondem ao Filho'], correta:1, ref:'Hb 8:6', explicacao:'O Pai declara os termos e estabelece a aliança; o Filho a ratifica com seu sangue; o Espírito sela, confirmando a aliança em nós.'},
+      {q:'Qual aliança tem como texto central Gênesis 3:15 (a promessa do descendente que venceria o pecado)?', opcoes:['Aliança Edênica / da Criação','Aliança Adâmica / da Redenção','Aliança Noaica / da Preservação','Aliança Davídica / do Reino'], correta:1, ref:'Gn 3:15', explicacao:'Após a quebra da Aliança da Criação, Deus propôs a Aliança da Redenção (Adâmica), prometendo um descendente que traria solução definitiva ao pecado — Jesus Cristo.'},
+      {q:'Segundo O.P. Robertson, a morte de Cristo deve ser entendida como:', opcoes:['Uma disposição testamentária (herança)','Um sacrifício substitutivo (vicário) — Ele morreu como substituto do infrator da aliança','Um acidente histórico','Um exemplo moral apenas'], correta:1, ref:'Hb 9:12', explicacao:'A morte de Cristo foi um sacrifício substitutivo: Ele sofreu a morte que Adão e seus descendentes mereciam, tomando sobre si as maldições da aliança quebrada.'},
+      {q:'Dos quatro cálices da Páscoa (Êxodo 6:6-7), qual é o central, ligado ao Cordeiro Pascal e ao qual Jesus deu novo significado (Lc 22:20)?', opcoes:['1º — "Eu os tirarei"','2º — "Eu os livrarei"','3º — "Eu os remirei" (cálice da redenção)','4º — "Eu os tomarei"'], correta:2, ref:'Lc 22:20', explicacao:'O 3º cálice, "Eu os remirei", é o mais importante da ceia, tomado após a refeição do cordeiro. Jesus lhe deu novo significado: "Este cálice é a nova aliança no meu sangue".'},
+      {q:'O que pode desfazer a Nova Aliança em Cristo?', opcoes:['O pecado do crente','A falta de fé','Nada — ela é eterna e nada nos separa do amor de Deus','O tempo'], correta:2, ref:'Rm 8:38-39', explicacao:'"Está consumado!" A Nova Aliança é eterna, ratificada com sangue, selada pelo Espírito. Nada pode nos separar do amor de Deus que está em Cristo Jesus (Rm 8:38-39).'},
+    ],
+    tamanhoRodada:8,
+    bancoFatos:[
+      {v:'Aliança é um pacto de sangue — um pacto de vida ou morte.', f:'Aliança é um contrato comercial que pode ser desfeito a qualquer tempo.', ref:'Gn 15'},
+      {v:'O propósito da aliança é assegurar a fidelidade e o compromisso, apelando ao caráter.', f:'O propósito da aliança é gerar lucro para as partes envolvidas.', ref:'—'},
+      {v:'Na Bíblia, o sangue simboliza a vida — "a vida da carne está no sangue".', f:'Na Bíblia, o sangue simboliza apenas a morte e a punição.', ref:'Lv 17:11'},
+      {v:'"Berith", no hebraico, significa cortar uma aliança com derramamento de sangue.', f:'"Berith", no hebraico, significa um acordo verbal e temporário.', ref:'—'},
+      {v:'Quando Deus faz aliança com o homem, Ele assume ambas as partes, pois o homem caído falharia.', f:'Quando Deus faz aliança com o homem, cada parte cumpre rigorosamente a sua.', ref:'—'},
+      {v:'Toda Aliança de Sangue carrega três elementos: Palavra, Sangue e Selo.', f:'Toda Aliança de Sangue carrega três elementos: fé, esperança e amor.', ref:'—'},
+      {v:'Na Nova Aliança, o Pai declara a Palavra, o Filho ratifica com o Sangue e o Espírito é o Selo.', f:'Na Nova Aliança, o Filho declara a Palavra e o Pai derrama o sangue.', ref:'Hb 8:6'},
+      {v:'A morte de Cristo foi um sacrifício substitutivo (vicário).', f:'A morte de Cristo foi apenas uma disposição testamentária de herança.', ref:'Hb 9:12'},
+      {v:'O 3º cálice da Páscoa, "Eu os remirei", é o central, ligado ao Cordeiro Pascal.', f:'O 1º cálice da Páscoa, "Eu os tirarei", é o central, ligado ao Cordeiro Pascal.', ref:'Lc 22:20'},
+      {v:'Nada pode desfazer a Nova Aliança — ela é eterna.', f:'O pecado do crente desfaz automaticamente a Nova Aliança.', ref:'Rm 8:38-39'},
+    ],
+  },
+  direcao:{
+    id:'direcao', emoji:'🧭', titulo:'Direção Espiritual', professor:'Carisma Global',
+    referencia:'Apostila Carisma', resumo:'Como Deus guia seus filhos: Jesus como modelo, o homem como espírito eterno e as maneiras de sermos guiados.',
+    contexto:'Os que são guiados pelo Espírito de Deus, esses são filhos de Deus (Rm 8:14). Esta aula trata de Jesus como nosso modelo, da constituição do homem (espírito, alma e corpo) e das maneiras pelas quais Deus nos guia — principalmente pelo testemunho interior.',
+    perguntas:[
+      {q:'Quem é o modelo perfeito de como andar como filho de Deus na terra (Rm 8:14)?', opcoes:['Os apóstolos','Jesus','Os profetas do Antigo Testamento','Os pastores'], correta:1, ref:'Rm 8:14', explicacao:'Jesus é nosso modelo perfeito: "Ele se fez semelhante a nós para que nós fôssemos semelhantes a Ele". Todos os que são guiados pelo Espírito de Deus são filhos de Deus.'},
+      {q:'Segundo a matéria, como o ser humano é constituído (Gn 1:26-27; 1Ts 5:23)?', opcoes:['Apenas corpo e mente','Sou um espírito, possuo uma alma e habito em um corpo','Somente alma imortal','Corpo e alma, sem espírito'], correta:1, ref:'1Ts 5:23', explicacao:'Somos, em essência, seres espirituais feitos à imagem de Deus (que é espírito, Jo 4:24): sou espírito, possuo uma alma e habito em um corpo. O espírito é o "carro-chefe" da nossa vida.'},
+      {q:'O que é a "lâmpada do Senhor" em Provérbios 20:27?', opcoes:['A Bíblia','A igreja','O espírito do homem','A consciência coletiva'], correta:2, ref:'Pv 20:27', explicacao:'"O espírito do homem é a lâmpada do Senhor, que esquadrinha todo o interior." É iluminando o nosso espírito que Deus quer iluminar todo o nosso ser.'},
+      {q:'Qual é a forma PRIMÁRIA pela qual Deus guia seus filhos?', opcoes:['Por sinais nos sentidos físicos','Pelo testemunho interior (no íntimo do espírito)','Por vozes audíveis','Por circunstâncias externas'], correta:1, ref:'Rm 8:16', explicacao:'A forma primária de Deus guiar é pelo TESTEMUNHO: "O mesmo Espírito testifica com o nosso espírito que somos filhos de Deus". Quanto mais seguimos esse testemunho, mais conscientes e seguros ficamos.'},
+      {q:'Segundo Kenneth Hagin, qual é o "modo número dois" de Deus nos guiar?', opcoes:['Os sonhos','A voz interior — a consciência ("voz tranquila e suave")','Os anjos','Os líderes da igreja'], correta:1, ref:'Rm 9:1', explicacao:'O modo número um é o testemunho interior; o número dois é a voz interior. O homem espiritual tem uma voz — chamamos essa voz de consciência, a voz tranquila e suave.'},
+      {q:'Deus se comunica diretamente com a nossa MENTE?', opcoes:['Sim, Ele está na nossa mente','Não — Ele está no nosso espírito e por meio dele alcança e influencia a mente','Sim, por meio dos pensamentos','Só com pessoas muito espirituais'], correta:1, ref:'2Co 6:16', explicacao:'"Ele não está na sua mente, está no seu espírito. Ele se comunica com você por meio do seu espírito, que alcança e influencia a sua mente" (Kenneth Hagin). Seu espírito sabe coisas que sua mente não sabe.'},
+      {q:'Segundo Hebreus 4:12, o que só a Palavra de Deus é capaz de discernir?', opcoes:['O futuro','A diferença entre a alma e o espírito e suas funções','Os pecados dos outros','O valor das ofertas'], correta:1, ref:'Hb 4:12', explicacao:'Só a Palavra de Deus, "mais cortante que espada de dois gumes", penetra até dividir alma e espírito — sendo o "norte" da bússola de Deus para discernir suas funções.'},
+      {q:'Como podemos julgar se algo vem de Deus?', opcoes:['Pela emoção mais forte','Pela paz de Deus no coração (Cl 3:15) e pela Palavra (Jo 10:27), examinando tudo','Pela opinião da maioria','Pelo que dá certo financeiramente'], correta:1, ref:'Cl 3:15; 1Ts 5:21', explicacao:'A paz de Deus julga se algo é de Deus ou não (Cl 3:15). Reconhecemos a voz do Senhor na sua Palavra (Jo 10:27) e devemos examinar tudo, retendo o que é bom (1Ts 5:21).'},
+      {q:'Qual destas NÃO é uma das maneiras de treinar o espírito humano ensinadas na aula?', opcoes:['Meditar na Palavra (Js 1:8)','Dar o primeiro lugar à Palavra (Pv 4:20-22)','Acumular bens materiais','Praticar a Palavra (Tg 1:22) e obedecer à voz do espírito (Pv 20:27)'], correta:2, ref:'Js 1:8', explicacao:'Treina-se o espírito meditando na Palavra, dando-lhe o primeiro lugar, praticando-a e obedecendo à voz do próprio espírito. Acumular bens não faz parte desse treino.'},
+      {q:'Qual exercício espiritual mantém o espírito em contato direto com o Pai (1Co 14:14-15)?', opcoes:['Orar em línguas (orar no espírito) diariamente','Ler apenas comentários','Jejuar sem orar','Frequentar muitos cultos'], correta:0, ref:'1Co 14:14-15', explicacao:'"Um dos melhores exercícios espirituais é orar em línguas todos os dias" (Kenneth Hagin): "se eu orar em outra língua, o meu espírito ora"; assim o espírito fica em contato direto com o Pai.'},
+    ],
+    tamanhoRodada:8,
+    bancoFatos:[
+      {v:'Jesus é o modelo perfeito de como andar como filho de Deus.', f:'Os profetas do Antigo Testamento são o modelo perfeito de filiação.', ref:'Rm 8:14'},
+      {v:'O ser humano é espírito, possui uma alma e habita em um corpo.', f:'O ser humano é apenas corpo e mente, sem espírito.', ref:'1Ts 5:23'},
+      {v:'O espírito do homem é a lâmpada do Senhor.', f:'A mente do homem é a lâmpada do Senhor.', ref:'Pv 20:27'},
+      {v:'A forma primária de Deus guiar seus filhos é pelo testemunho interior.', f:'A forma primária de Deus guiar seus filhos é por sinais nos sentidos físicos.', ref:'Rm 8:16'},
+      {v:'O "modo número dois" de Deus nos guiar é a voz interior (a consciência).', f:'O "modo número dois" de Deus nos guiar é por meio de vozes audíveis externas.', ref:'Rm 9:1'},
+      {v:'Deus não está na nossa mente, mas no nosso espírito, e por ele influencia a mente.', f:'Deus se comunica diretamente com a nossa mente e pensamentos.', ref:'2Co 6:16'},
+      {v:'Só a Palavra de Deus é capaz de discernir a diferença entre alma e espírito.', f:'Só a experiência pessoal discerne a diferença entre alma e espírito.', ref:'Hb 4:12'},
+      {v:'A paz de Deus no coração ajuda a julgar se algo vem de Deus.', f:'A intensidade da emoção é o critério para julgar se algo vem de Deus.', ref:'Cl 3:15'},
+      {v:'Treina-se o espírito meditando, priorizando, praticando e obedecendo à Palavra.', f:'Treina-se o espírito acumulando bens e conquistas materiais.', ref:'Js 1:8'},
+      {v:'Orar em línguas mantém o espírito em contato direto com o Pai.', f:'Jejuar sem orar mantém o espírito em contato direto com o Pai.', ref:'1Co 14:14-15'},
+    ],
+  },
+};
+
+/* =====================================================================
+   ARMAZENAMENTO (progresso + notas)
+   ===================================================================== */
+const store = {
+  done(mod,sec){ try{return localStorage.getItem(`bs.done.${mod}.${sec}`)==='1'}catch(e){return false} },
+  setDone(mod,sec,v){ try{v?localStorage.setItem(`bs.done.${mod}.${sec}`,'1'):localStorage.removeItem(`bs.done.${mod}.${sec}`)}catch(e){} },
+  nota(mod,sec){ try{return localStorage.getItem(`bs.nota.${mod}.${sec}`)||''}catch(e){return''} },
+  setNota(mod,sec,v){ try{localStorage.setItem(`bs.nota.${mod}.${sec}`,v)}catch(e){} },
+  progresso(mod){ const m=MODULOS[mod]; if(!m.estudo)return{done:0,total:0,pct:0};
+    const total=m.estudo.secoes.length; let d=0; m.estudo.secoes.forEach(s=>{if(this.done(mod,s.id))d++});
+    return {done:d,total,pct: total?Math.round(d/total*100):0}; },
+  quizBest(mod){ try{return parseInt(localStorage.getItem('bs.quiz.'+mod)||'0',10)||0}catch(e){return 0} },
+  setQuizBest(mod,v){ try{ if(v>this.quizBest(mod)) localStorage.setItem('bs.quiz.'+mod,String(v)); }catch(e){} }
+};
+
+/* =====================================================================
+   NAVEGAÇÃO / RENDER
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t); if(c)e.className=c; if(txt!=null)e.textContent=txt; return e;};
+let view={name:'home'};
+let pessoa=new Pessoa('Jack'); pessoa.conheceLei=true;
+
+function go(v){ view=v; render(); window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'}); }
+
+function setHeader(title, tag, back){
+  $('#hTitle').textContent=title; $('#hTag').textContent=tag;
+  $('#backBtn').hidden=!back;
+}
+
+function render(){
+  const app=$('#app'); app.innerHTML='';
+  const main=app.parentElement;
+  main.classList.toggle('wide', view.name==='julgamento');
+  if(view.name==='home') return renderHome(app);
+  if(view.name==='modulo') return renderModulo(app, view.modId, view.tab||(MODULOS[view.modId].estudo?'estudo':'julgamento'));
+  if(view.name==='secao') return renderSecao(app, view.modId, view.secId);
+  if(view.name==='quiz') return renderQuiz(app, view.modId);
+}
+
+/* ---------- Home ---------- */
+function renderHome(app){
+  setHeader('BibliStudies','app de estudos bíblicos',false);
+  const hero=el('div','hero');
+  hero.append(el('div','kicker','Estude a Palavra · ponto a ponto · v6'));
+  hero.append(el('h2','','Um app de estudos bíblicos com dois modos: estudar e julgar.'));
+  hero.append(el('p','','Cada texto é um módulo. Abra o modo Estudo para percorrer a passagem verso a verso pelo método indutivo — Observar, Interpretar, Aplicar — ou o modo Julgamento, que modela a passagem como uma estrutura de decisão.'));
+  app.append(hero);
+
+  app.append(el('p','eyebrow','Módulos'));
+  const mods=el('div','mods');
+  for(const id in MODULOS){
+    const m=MODULOS[id];
+    const card=el('button','modcard'); card.type='button';
+    const row=el('div','top-row');
+    row.append(el('div','badge',m.badge));
+    const info=el('div','',''); info.style.flex='1'; info.style.minWidth='0';
+    info.append(el('div','ref',m.referencia));
+    info.append(el('h3','',m.titulo));
+    info.append(el('p','',m.resumo));
+    row.append(info); card.append(row);
+    const foot=el('div','foot');
+    if(m.estudo){
+      foot.append(tagEl(m.tipo==='livro'?'📖 Livro · estudo completo':'📖 Estudo',true));
+      const pr=store.progresso(id);
+      const bar=el('div','progress'); const i=el('i'); i.style.width=pr.pct+'%'; bar.append(i);
+      foot.append(bar); foot.append(el('span','pct',pr.pct+'%'));
+    } else {
+      foot.append(tagEl('📖 Estudo em breve',false,true));
+    }
+    if(m.avaliar) foot.append(tagEl('⚖ Julgamento',true));
+    card.append(foot);
+    card.onclick=()=>go({name:'modulo',modId:id,tab:m.estudo?'estudo':'julgamento'});
+    mods.append(card);
+  }
+  app.append(mods);
+
+  // ---- Seção Carisma (seminário) ----
+  const eb=el('p','eyebrow','Carisma · Seminário Teológico'); eb.style.marginTop='30px'; app.append(eb);
+  const sub=el('p',null,'Quizzes das aulas do seminário, com base nas apostilas dos professores. Responda e revise o conteúdo aplicado em sala.');
+  sub.style.cssText='color:var(--muted); font-size:14px; margin:-4px 0 14px; max-width:60ch'; app.append(sub);
+  const sems=el('div','mods');
+  for(const id in CARISMA){
+    const c=CARISMA[id];
+    const card=el('button','modcard sem-card'); card.type='button';
+    const row=el('div','top-row');
+    row.append(el('div','badge',c.emoji));
+    const info=el('div',''); info.style.flex='1'; info.style.minWidth='0';
+    info.append(el('div','prof',c.professor));
+    info.append(el('h3','',c.titulo));
+    info.append(el('p','',c.resumo));
+    row.append(info); card.append(row);
+    const foot=el('div','sem-foot');
+    foot.append(tagEl('🎲 '+tamanhoRodada(id)+' por rodada · '+poolTotal(id)+' no banco',true));
+    const best=store.quizBest(id);
+    if(best>0) foot.append(tagEl('★ melhor: '+best+'%',true));
+    else foot.append(tagEl('Quiz de fixação',false));
+    card.append(foot);
+    card.onclick=()=>abrirQuiz(id);
+    sems.append(card);
+  }
+  app.append(sems);
+}
+function tagEl(txt,on,soon){ const s=el('span','tagline'+(on?' on':'')+(soon?' soon':''),txt); return s; }
+
+/* ---------- Módulo (abas Estudo / Julgamento) ---------- */
+function renderModulo(app, modId, tab){
+  const m=MODULOS[modId];
+  setHeader(m.titulo, m.referencia, true);
+  const head=el('div','modhead');
+  head.append(el('div','ref',m.referencia));
+  head.append(el('h2','',m.tituloJulg||m.titulo));
+  const epi=el('p','',null);
+  epi.innerHTML='“'+m.epigrafe.texto+'” <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">'+m.epigrafe.ref+'</span>';
+  head.append(epi);
+  app.append(head);
+
+  // abas — o Julgamento só existe se o módulo tiver motor (avaliar); livros são só-estudo
+  const temEstudo=!!m.estudo, temJulg=!!m.avaliar;
+  if(tab==='julgamento' && !temJulg) tab='estudo';
+  if(tab==='estudo' && !temEstudo) tab='julgamento';
+
+  if(temEstudo && temJulg){
+    const tabs=el('div','tabs');
+    const tEst=el('button','tab'); tEst.type='button'; tEst.textContent='📖 Estudo'; tEst.setAttribute('aria-selected', tab==='estudo'); tEst.onclick=()=>go({name:'modulo',modId,tab:'estudo'});
+    const tJul=el('button','tab'); tJul.type='button'; tJul.textContent='⚖ Julgamento'; tJul.setAttribute('aria-selected', tab==='julgamento'); tJul.onclick=()=>go({name:'modulo',modId,tab:'julgamento'});
+    tabs.append(tEst,tJul); app.append(tabs);
+  } else if(temEstudo){
+    const badge=el('div','tabs'); const t=el('button','tab'); t.type='button'; t.textContent='📖 Estudo do livro'; t.setAttribute('aria-selected','true'); t.disabled=true; t.style.cursor='default'; badge.append(t); app.append(badge);
+  }
+
+  if(tab==='estudo' && temEstudo) return renderTrilha(app, modId);
+  return renderJulgamento(app, modId);
+}
+
+/* ---------- Trilha de estudo ---------- */
+function renderTrilha(app, modId){
+  const m=MODULOS[modId], est=m.estudo;
+  const ctx=el('div','panel'); ctx.style.marginBottom='18px';
+  const cb=el('div','body'); cb.style.fontSize='14px'; cb.style.color='var(--muted)'; cb.textContent=est.contexto;
+  ctx.append(cb); app.append(ctx);
+
+  const pr=store.progresso(modId);
+  const bar=el('div','plan-bar');
+  bar.append(el('span','pct','Progresso'));
+  const pg=el('div','progress'); const pi=el('i'); pi.style.width=pr.pct+'%'; pg.append(pi); bar.append(pg);
+  bar.append(el('span','pct',pr.done+'/'+pr.total));
+  app.append(bar);
+
+  const ul=el('ul','trilha');
+  est.secoes.forEach((s,idx)=>{
+    const done=store.done(modId,s.id);
+    const row=el('button','secrow'+(done?' done':'')); row.type='button';
+    row.append(el('div','num', done?'✓':String(idx+1)));
+    const t=el('div','t');
+    t.append(el('div','r',s.ref));
+    t.append(el('h4','',s.titulo));
+    t.append(el('div','th',s.tema));
+    row.append(t);
+    row.append(el('div','chev','›'));
+    row.onclick=()=>go({name:'secao',modId,secId:s.id});
+    ul.append(row);
+  });
+  app.append(ul);
+}
+
+/* ---------- Seção de estudo ---------- */
+function renderSecao(app, modId, secId){
+  const m=MODULOS[modId], est=m.estudo;
+  const idx=est.secoes.findIndex(s=>s.id===secId);
+  const s=est.secoes[idx];
+  setHeader(m.titulo, s.ref, true);
+
+  const nav=el('div','sec-nav');
+  nav.append(el('span','','Seção '+(idx+1)+' de '+est.secoes.length));
+  nav.append(el('span','r',s.ref));
+  app.append(nav);
+
+  const sec=el('div','sec');
+  sec.append(el('h2','',s.titulo));
+  sec.append(el('p','tema',s.tema));
+
+  // escritura
+  const sc=el('div','scripture');
+  s.texto.forEach(v=>{ const p=el('span','v'); p.innerHTML='<span class="vn">'+v.n+'</span>'+v.t; sc.append(p); });
+  sec.append(sc);
+
+  // passos indutivos
+  sec.append(stepEl('o','Observar','O que o texto diz?',s.observar));
+  const inter=stepEl('i','Interpretar','O que significa?',s.interpretar);
+  if(s.original){ const o=el('div','original'); o.append(el('div','gl','No original (grego)')); o.append(el('div','w',s.original.palavra)); o.append(el('div','s',s.original.sentido)); inter.append(o); }
+  sec.append(inter);
+  sec.append(stepEl('a','Aplicar','O que muda na minha vida?',s.aplicar));
+
+  // referências cruzadas
+  if(s.referencias&&s.referencias.length){
+    const step=el('div','step');
+    const sh=el('div','sh'); const ic=el('div','ic i'); ic.textContent='✚'; sh.append(ic);
+    const h=el('div',''); h.append(el('div','lab','Referências cruzadas')); h.append(el('h4','','Compare com a Escritura')); sh.append(h);
+    step.append(sh);
+    const sb=el('div','sb'); const ul=el('ul','xrefs');
+    s.referencias.forEach(r=>{ const li=el('li'); li.append(el('span','r',r.ref)); li.append(document.createTextNode('“'+r.t+'”')); ul.append(li); });
+    sb.append(ul); step.append(sb); sec.append(step);
+  }
+
+  // ligação com o julgamento
+  if(s.julgamento){
+    const lj=el('div','link-julg');
+    lj.append(el('span','em','⚖'));
+    lj.append(document.createTextNode(s.julgamento.nota));
+    const b=el('button','btn ghost sm'); b.type='button'; b.textContent='Abrir no Julgamento';
+    b.onclick=()=>{ carregarAcaoJulg(modId, s.julgamento.acao); };
+    lj.append(b); sec.append(lj);
+  }
+
+  // reflexão + notas
+  const ref=el('div','reflect');
+  ref.append(el('div','q','✍ '+s.pergunta));
+  const ta=el('textarea'); ta.placeholder='Escreva sua reflexão... (salva automaticamente neste navegador)';
+  ta.value=store.nota(modId,secId);
+  const saved=el('div','saved','');
+  let tmr=null;
+  ta.oninput=()=>{ store.setNota(modId,secId,ta.value); saved.textContent='salvo ✓'; clearTimeout(tmr); tmr=setTimeout(()=>saved.textContent='',1400); };
+  ref.append(ta); ref.append(saved); sec.append(ref);
+
+  // rodapé de navegação
+  const foot=el('div','sec-foot');
+  const done=store.done(modId,secId);
+  const bDone=el('button','btn'+(done?' done':'')); bDone.type='button';
+  bDone.textContent=done?'✓ Concluído':'Marcar como concluído';
+  bDone.onclick=()=>{ store.setDone(modId,secId,!store.done(modId,secId)); go(view); };
+  foot.append(bDone);
+  const navb=el('div','navbtns');
+  if(idx>0){ const p=el('button','btn ghost sm'); p.type='button'; p.textContent='← Anterior'; p.onclick=()=>go({name:'secao',modId,secId:est.secoes[idx-1].id}); navb.append(p); }
+  if(idx<est.secoes.length-1){ const n=el('button','btn sm'); n.type='button'; n.textContent='Próxima →'; n.onclick=()=>go({name:'secao',modId,secId:est.secoes[idx+1].id}); navb.append(n); }
+  else { const n=el('button','btn ghost sm'); n.type='button'; n.textContent='Voltar à trilha'; n.onclick=()=>go({name:'modulo',modId,tab:'estudo'}); navb.append(n); }
+  foot.append(navb);
+  sec.append(foot);
+
+  app.append(sec);
+}
+function stepEl(kind,titulo,lab,texto){
+  const step=el('div','step');
+  const sh=el('div','sh');
+  const ic=el('div','ic '+kind); ic.textContent = kind==='o'?'👁':kind==='i'?'📖':'✔';
+  sh.append(ic);
+  const h=el('div',''); h.append(el('div','lab',lab)); h.append(el('h4','',titulo)); sh.append(h);
+  step.append(sh);
+  const sb=el('div','sb'); sb.append(el('p','',texto)); step.append(sb);
+  return step;
+}
+
+/* ---------- Quiz (Carisma) — perguntas sorteadas e embaralhadas a cada rodada ---------- */
+let quiz=null; // {modId, perguntas[], idx, respostas[], fase:'intro'|'jogo'|'fim'}
+const LETRAS=['A','B','C','D','E'];
+function abrirQuiz(modId){ quiz={modId, fase:'intro'}; go({name:'quiz',modId}); }
+
+// Fisher-Yates
+function embaralhar(a){ const x=a.slice(); for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=x[i]; x[i]=x[j]; x[j]=t; } return x; }
+// Embaralha as alternativas de uma pergunta curada, recalculando o índice da correta
+function normalizarCurada(p){
+  const ordem=embaralhar(p.opcoes.map((_,i)=>i));
+  return { q:p.q, opcoes:ordem.map(i=>p.opcoes[i]), correta:ordem.indexOf(p.correta), ref:p.ref, explicacao:p.explicacao };
+}
+// Gera uma pergunta Verdadeiro/Falso a partir de um fato (sorteia se mostra a versão certa ou a distorcida)
+function gerarVF(fato){
+  const verdadeira=Math.random()<0.5;
+  return { q:'Verdadeiro ou falso? “'+(verdadeira?fato.v:fato.f)+'”', opcoes:['Verdadeiro','Falso'], correta:verdadeira?0:1, ref:fato.ref,
+    explicacao: verdadeira ? ('Verdadeiro. '+fato.v) : ('Falso. O correto é: '+fato.v) };
+}
+// Monta uma rodada sempre diferente: mistura perguntas curadas + V/F geradas dos fatos, embaralha e sorteia um subconjunto
+function montarRodada(modId){
+  const c=CARISMA[modId];
+  const curadas=(c.perguntas||[]).map(normalizarCurada);
+  const geradas=(c.bancoFatos||[]).map(gerarVF);
+  const pool=embaralhar(curadas.concat(geradas));
+  return pool.slice(0, Math.min(c.tamanhoRodada||8, pool.length));
+}
+function poolTotal(modId){ const c=CARISMA[modId]; return (c.perguntas?c.perguntas.length:0)+(c.bancoFatos?c.bancoFatos.length:0); }
+function tamanhoRodada(modId){ const c=CARISMA[modId]; return Math.min(c.tamanhoRodada||8, poolTotal(modId)); }
+
+function renderQuiz(app, modId){
+  const c=CARISMA[modId];
+  setHeader(c.titulo, 'Carisma · '+c.professor, true);
+  if(!quiz || quiz.modId!==modId) quiz={modId, idx:0, respostas:[], fase:'intro'};
+
+  if(quiz.fase==='intro'){
+    const box=el('div','quiz-intro');
+    box.append(el('div','em',c.emoji));
+    box.append(el('div','prof',c.professor));
+    box.append(el('h2','',c.titulo));
+    box.append(el('p','',c.contexto));
+    const meta=el('div','meta');
+    meta.append(el('span','',tamanhoRodada(modId)+' perguntas por rodada'));
+    meta.append(el('span','','🎲 sorteadas a cada vez'));
+    const best=store.quizBest(modId);
+    if(best>0) meta.append(el('span','','★ melhor: '+best+'%'));
+    box.append(meta);
+    const b=el('button','btn','▶ Iniciar quiz'); b.type='button';
+    b.onclick=()=>{ quiz={modId, perguntas:montarRodada(modId), idx:0, respostas:[], fase:'jogo'}; render(); };
+    box.append(b);
+    app.append(box);
+    return;
+  }
+
+  if(!quiz.perguntas || !quiz.perguntas.length){ quiz={modId, fase:'intro'}; return renderQuiz(app, modId); }
+  if(quiz.fase==='fim'){ return renderQuizResultado(app, modId); }
+
+  // fase 'jogo'
+  const total=quiz.perguntas.length;
+  const p=quiz.perguntas[quiz.idx];
+  const respondida=quiz.respostas[quiz.idx]!==undefined;
+
+  const top=el('div','qz-top');
+  top.append(el('span','qz-count','Pergunta '+(quiz.idx+1)+' / '+total));
+  const dots=el('div','qz-dots');
+  for(let i=0;i<total;i++){ const d=el('i'); const r=quiz.respostas[i];
+    if(r!==undefined) d.classList.add(r===quiz.perguntas[i].correta?'ok':'no');
+    if(i===quiz.idx) d.classList.add('cur'); dots.append(d); }
+  top.append(dots);
+  app.append(top);
+
+  const card=el('div','qz-card');
+  card.append(el('div','qz-q',p.q));
+  const opts=el('div','qz-opts');
+  p.opcoes.forEach((texto,i)=>{
+    const o=el('button','qz-opt'); o.type='button';
+    o.append(el('span','lt',LETRAS[i]));
+    o.append(el('span','',texto));
+    if(respondida){
+      o.disabled=true;
+      const escolhida=quiz.respostas[quiz.idx];
+      if(i===p.correta){ o.classList.add('correct'); o.append(markEl('✓')); }
+      else if(i===escolhida){ o.classList.add('wrong'); o.append(markEl('✕')); }
+      else o.classList.add('dim');
+    } else {
+      o.onclick=()=>{ quiz.respostas[quiz.idx]=i; render(); };
+    }
+    opts.append(o);
+  });
+  card.append(opts);
+
+  if(respondida){
+    const acertou=quiz.respostas[quiz.idx]===p.correta;
+    const ex=el('div','qz-expl '+(acertou?'acertou':'errou'));
+    const st=el('span','st',acertou?'Correto! ':'Resposta correta: '+LETRAS[p.correta]+'. ');
+    if(p.ref && p.ref!=='—') ex.append(el('span','r',p.ref));
+    ex.append(st); ex.append(document.createTextNode(p.explicacao));
+    card.append(ex);
+    const foot=el('div','qz-foot');
+    const b=el('button','btn'); b.type='button';
+    b.textContent = quiz.idx<total-1 ? 'Próxima pergunta →' : 'Ver resultado →';
+    b.onclick=()=>{ if(quiz.idx<total-1){ quiz.idx++; } else { quiz.fase='fim'; } render(); };
+    foot.append(b); card.append(foot);
+  }
+  app.append(card);
+}
+
+function renderQuizResultado(app, modId){
+  const c=CARISMA[modId];
+  const total=quiz.perguntas.length;
+  let acertos=0; quiz.perguntas.forEach((p,i)=>{ if(quiz.respostas[i]===p.correta) acertos++; });
+  const pct=Math.round(acertos/total*100);
+  store.setQuizBest(modId, pct);
+  const cor = pct>=80?'var(--good)': pct>=50?'var(--warn)':'var(--bad)';
+  const msg = pct>=80?'Excelente! Você domina o conteúdo desta aula.'
+            : pct>=50?'Bom começo! Revise os pontos abaixo e tente de novo.'
+            : 'Vale revisar a apostila e refazer o quiz — você chega lá.';
+
+  const box=el('div','qz-result');
+  const ring=el('div','score-ring');
+  ring.style.background='conic-gradient('+cor+' '+pct+'%, var(--surface-2) 0)';
+  const inner=el('div','in');
+  const pc=el('div','pct',pct+'%'); pc.style.color=cor; inner.append(pc);
+  inner.append(el('div','lbl',acertos+' de '+total)); ring.append(inner);
+  box.append(ring);
+  box.append(el('h2','',pct>=80?'Muito bem!':pct>=50?'Quase lá':'Continue estudando'));
+  box.append(el('p','msg',msg));
+
+  const rev=el('div','qz-review');
+  quiz.perguntas.forEach((p,i)=>{
+    const acertou=quiz.respostas[i]===p.correta;
+    const r=el('div','rev'+(acertou?'':' err'));
+    const q=el('div','q'); q.append(el('span','m',acertou?'✓':'✕')); q.append(el('span','',p.q)); r.append(q);
+    const a=el('div','a');
+    if(!acertou){ const sua=el('span','sua','Sua resposta: '+(quiz.respostas[i]!==undefined?p.opcoes[quiz.respostas[i]]:'—')+'. '); a.append(sua); }
+    a.append(document.createTextNode('Correta: ')); a.append(el('b',null,p.opcoes[p.correta]));
+    r.append(a); rev.append(r);
+  });
+  box.append(rev);
+
+  const acts=el('div','acts');
+  const again=el('button','btn'); again.type='button'; again.textContent='🎲 Nova rodada';
+  again.onclick=()=>{ quiz={modId, perguntas:montarRodada(modId), idx:0, respostas:[], fase:'jogo'}; render(); };
+  const home=el('button','btn ghost'); home.type='button'; home.textContent='Voltar ao início';
+  home.onclick=()=>go({name:'home'});
+  acts.append(again, home); box.append(acts);
+  app.append(box);
+}
+function markEl(ch){ const s=el('span','qz-mark',ch); return s; }
+
+/* ---------- Julgamento (motor) ---------- */
+let moduloJulg='mateus5_7';
+function renderJulgamento(app, modId){
+  moduloJulg=modId;
+  const m=MODULOS[modId];
+
+  // Painel "Sobre este texto" — explica a Lei e os critérios antes de construir a pessoa.
+  const about=el('div','panel'); about.style.marginBottom='18px';
+  const ah=el('div','head'); ah.append(el('h3','','Sobre este texto')); ah.append(el('span','sub','a Lei que será aplicada')); about.append(ah);
+  const ab=el('div','body');
+  ab.append(el('p','about-desc', m.descricao||m.resumo));
+  if(m.leis && m.leis.length){
+    ab.append(el('div','laws-title','Critérios avaliados no julgamento'));
+    const ul=el('ul','laws');
+    m.leis.forEach(l=>{ const li=el('li'); li.append(el('span','n', l.n!=null?l.n+'.':'•'));
+      li.append(el('span','', l.texto)); if(l.interior) li.append(el('span','int','coração')); ul.append(li); });
+    ab.append(ul);
+  }
+  about.append(ab); app.append(about);
+
+  const bench=el('div','bench');
+  bench.innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="panel">
+        <div class="head"><h3>Construir a pessoa</h3><span class="sub">Pessoa()</span></div>
+        <div class="body">
+          <div class="field"><label for="nome">Nome</label><input type="text" id="nome" autocomplete="off"></div>
+          <div class="field"><label>Atributos</label><div class="toggles">
+            <label class="toggle"><input type="checkbox" id="conheceLei"><span class="switch"></span><span>Conhece a Lei <span class="hint">— Rm 2 · Mt 5 (define hipocrisia)</span></span></label>
+            <label class="toggle"><input type="checkbox" id="temFe"><span class="switch"></span><span>Professa fé <span class="hint">— Tg 2 (fé viva x morta)</span></span></label>
+          </div></div>
+          <div class="field"><label>Registrar ações (log)</label><div class="palette" id="palette"></div></div>
+          <div class="registro"><div class="rl"><span>Registro da pessoa</span><button type="button" id="clearLog">limpar</button></div><ul class="log" id="log"></ul></div>
+          <div class="actions-row">
+            <button class="btn" id="judgeBtn" type="button">⚖ Julgar segundo este texto</button>
+            <button class="btn ghost" id="compareBtn" type="button">Comparar entre os textos</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel"><div class="head"><h3>Cenários prontos</h3><span class="sub">exemplos</span></div><div class="body"><div class="scen" id="scen"></div></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="panel"><div class="head"><h3>Veredito</h3><span class="sub" id="vSub"></span></div><div class="body" id="verdict"><p class="verdict-empty">Construa uma pessoa e clique em <strong>Julgar</strong> para ver os parâmetros — com as citações que os fundamentam.</p></div></div>
+      <div class="panel" id="comparePanel" hidden><div class="head"><h3>Comparação entre os textos</h3><span class="sub">righteous{ }</span></div><div class="body"><p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">A mesma pessoa recebe status diferentes conforme a lei aplicada — como no modelo original, em que <code style="font-family:var(--mono)">righteous</code> é um dicionário por conjunto de leis.</p><div class="cmp-grid" id="cmpGrid"></div></div></div>
+    </div>`;
+  app.append(bench);
+  // preencher
+  $('#nome').value=pessoa.nome;
+  $('#conheceLei').checked=pessoa.conheceLei;
+  $('#temFe').checked=pessoa.temFe;
+  renderPalette(); renderLog(); renderScenarios(modId);
+  $('#judgeBtn').onclick=renderVerdict;
+  $('#compareBtn').onclick=renderCompare;
+  $('#clearLog').onclick=()=>{ pessoa.registro=[]; renderLog(); };
+  $('#nome').oninput=syncPessoa;
+  $('#vSub').textContent=MODULOS[modId].referencia;
+}
+function renderPalette(){
+  const box=$('#palette'); if(!box)return; box.innerHTML='';
+  const grupos={}; for(const key in ACOES){ const a=ACOES[key]; (grupos[a.grupo]=grupos[a.grupo]||[]).push([key,a]); }
+  for(const g in grupos){
+    const wrap=el('div','pal-group'); wrap.append(el('div','gl',g)); const chips=el('div','chips');
+    grupos[g].forEach(([key,a])=>{ const c=el('button','chip'+(a.tom==='bem'?' good':(a.interior?' int':''))); c.type='button';
+      c.append(el('span','dot')); c.append(document.createTextNode(a.rotulo)); c.onclick=()=>{ pessoa.registrar(key); renderLog(); }; chips.append(c); });
+    wrap.append(chips); box.append(wrap);
+  }
+}
+function renderLog(){
+  const ul=$('#log'); if(!ul)return; ul.innerHTML='';
+  pessoa.registro.forEach((r,i)=>{ const li=el('li'); li.append(el('span','mono',r.momento)); li.append(document.createTextNode(r.rotulo));
+    if(r.interior) li.append(el('span','flag','coração'));
+    const x=el('button','x','×'); x.title='remover'; x.onclick=()=>{ pessoa.registro.splice(i,1); renderLog(); }; li.append(x); ul.append(li); });
+}
+function syncPessoa(){ if(!$('#nome'))return; pessoa.nome=$('#nome').value.trim()||'Anônimo'; pessoa.conheceLei=$('#conheceLei').checked; pessoa.temFe=$('#temFe').checked; }
+function renderVerdict(){
+  syncPessoa(); const m=MODULOS[moduloJulg]; const r=m.avaliar(pessoa);
+  const box=$('#verdict'); box.innerHTML='';
+  const grid=el('div','status-grid');
+  r.status.forEach(s=>{ const c=el('div','stat '+s.classe); c.append(el('div','k',s.rotulo)); c.append(el('div','v',s.valor)); c.append(el('div','d',s.detalhe)); grid.append(c); });
+  box.append(grid); box.append(el('div','report',r.relatorio));
+  if(r.citacoes&&r.citacoes.length){ const c=el('div','cites'); r.citacoes.forEach(ci=>{ const d=el('div','cite'); d.append(el('span','ref',ci.ref)); d.append(document.createTextNode('“'+ci.texto+'”')); c.append(d); }); box.append(c); }
+}
+function renderCompare(){
+  syncPessoa(); $('#comparePanel').hidden=false; const grid=$('#cmpGrid'); grid.innerHTML='';
+  for(const id in MODULOS){ const m=MODULOS[id]; const r=m.avaliar(pessoa); const card=el('div','cmp');
+    card.append(el('div','ct',m.referencia)); card.append(el('h4','',m.titulo));
+    r.status.forEach(s=>{ const row=el('div','row'); row.append(el('span','',s.rotulo));
+      const cls=s.classe==='good'?'v-good':s.classe==='bad'?'v-bad':s.classe==='warn'?'v-warn':'v-mut'; row.append(el('b',cls,s.valor)); card.append(row); });
+    grid.append(card); }
+  $('#comparePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderScenarios(modId){
+  const box=$('#scen'); if(!box)return; box.innerHTML='';
+  MODULOS[modId].cenarios.forEach(sc=>{ const b=el('button'); b.type='button'; b.append(el('span','sn',sc.nome)); b.append(el('span','sd',sc.desc)); b.onclick=()=>loadScenario(sc); box.append(b); });
+}
+function loadScenario(sc){
+  pessoa=new Pessoa(sc.nomePessoa); pessoa.conheceLei=!!sc.conheceLei; pessoa.temFe=!!sc.temFe; sc.acoes.forEach(a=>pessoa.registrar(a));
+  $('#nome').value=sc.nomePessoa; $('#conheceLei').checked=pessoa.conheceLei; $('#temFe').checked=pessoa.temFe;
+  renderLog(); renderVerdict(); $('#comparePanel').hidden=true;
+}
+function carregarAcaoJulg(modId, acaoChave){
+  pessoa=new Pessoa('Discípulo'); pessoa.conheceLei=true; pessoa.temFe=true; if(acaoChave) pessoa.registrar(acaoChave);
+  go({name:'modulo',modId,tab:'julgamento'});
+  setTimeout(()=>{ if($('#nome')){ $('#nome').value=pessoa.nome; $('#conheceLei').checked=true; $('#temFe').checked=true; renderLog(); renderVerdict(); } },0);
+}
+
+/* ---------- Tema ---------- */
+$('#themeBtn').onclick=()=>{ const root=document.documentElement;
+  const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  root.setAttribute('data-theme',cur==='dark'?'light':'dark'); };
+$('#backBtn').onclick=()=>{
+  if(view.name==='secao') return go({name:'modulo',modId:view.modId,tab:'estudo'});
+  if(view.name==='modulo') return go({name:'home'});
+  go({name:'home'});
+};
+
+/* ---------- Boot ---------- */
+render();
+</script>
+</body>
+</html>

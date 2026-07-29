@@ -1,0 +1,13 @@
+# PDFs das apostilas (material dos professores) — não publicar
+carisma/
+
+# cópia body-only usada só no preview do Artifact
+artifact.html
+
+# configs locais do Claude Code
+.claude/
+
+# sistema / temporários
+.DS_Store
+node_modules/
+*.log
