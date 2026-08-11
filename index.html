@@ -296,6 +296,58 @@
   .rev.err .a .sua{color:var(--bad)}
   .qz-result .acts{display:flex; gap:10px; justify-content:center; margin-top:22px; flex-wrap:wrap}
 
+  /* ---------- Profetas ---------- */
+  .prof-card{border-left:4px solid var(--accent)}
+  .prof-card .badge{background:var(--accent-soft); color:var(--accent-ink)}
+  .prof-card .era{font-family:var(--mono); font-size:11px; color:var(--accent-ink)}
+
+  .filters{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 8px}
+  .flabel{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:16px 0 7px}
+  .fchip{font-family:var(--sans); font-size:12.5px; cursor:pointer; border-radius:999px; padding:5px 12px; border:1px solid var(--line-strong); background:var(--surface); color:var(--muted); transition:all .12s}
+  .fchip:hover{border-color:var(--accent); color:var(--ink)}
+  .fchip.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .era-h{display:flex; align-items:baseline; gap:10px; margin:26px 0 10px}
+  .era-h h3{font-size:18px}
+  .era-h .n{font-family:var(--mono); font-size:11px; color:var(--muted); white-space:nowrap}
+  .era-h .ln{flex:1; height:1px; background:var(--line)}
+  .era-h .dt{font-family:var(--mono); font-size:11px; color:var(--gold)}
+  .era-desc{color:var(--muted); font-size:13.5px; margin:0 0 12px; max-width:66ch}
+
+  .pgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:11px}
+  .pcard{position:relative; text-align:left; cursor:pointer; background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:13px 14px; box-shadow:var(--shadow); color:inherit; transition:transform .15s, border-color .15s; display:flex; flex-direction:column; gap:5px}
+  .pcard:hover{transform:translateY(-2px); border-color:var(--accent)}
+  .pcard.lido{border-left:3px solid var(--good)}
+  .pcard .pt{display:flex; align-items:baseline; gap:8px}
+  .pcard h4{font-size:17px}
+  .pcard .per{font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-left:auto; white-space:nowrap}
+  .pcard .sg{font-family:var(--mono); font-size:10.5px; color:var(--gold)}
+  .pcard .rs{font-size:13px; color:var(--muted); line-height:1.5}
+  .pcard .chk{color:var(--good); font-size:12px}
+  .modos{display:flex; flex-wrap:wrap; gap:5px; margin-top:4px}
+  .modo{font-family:var(--mono); font-size:9.5px; letter-spacing:.03em; border-radius:999px; padding:2px 8px; border:1px solid var(--line-strong); color:var(--muted); white-space:nowrap}
+  .modo.mv{border-color:color-mix(in srgb,var(--accent) 45%, transparent); color:var(--accent-ink); background:var(--accent-soft)}
+  .modo.mg{border-color:color-mix(in srgb,var(--gold) 45%, transparent); color:var(--gold); background:var(--warn-soft)}
+  .modo.mb{border-color:color-mix(in srgb,var(--good) 45%, transparent); color:var(--good); background:var(--good-soft)}
+  .modo.mr{border-color:color-mix(in srgb,var(--bad) 45%, transparent); color:var(--bad); background:var(--bad-soft)}
+
+  .pf-head{margin-bottom:16px}
+  .pf-head .sg{font-family:var(--mono); font-size:12px; color:var(--gold)}
+  .pf-head h2{font-size:clamp(26px,4.6vw,36px); margin:3px 0 6px}
+  .pf-head .rs{color:var(--muted); font-size:15px; font-style:italic; margin:0; max-width:62ch}
+  .mgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:16px 0 20px}
+  .mgrid .cellm{background:var(--surface); padding:10px 12px}
+  .mgrid .k{font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted)}
+  .mgrid .v{font-size:13.5px; margin-top:2px; line-height:1.45}
+  .bullets{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+  .bullets li{display:flex; gap:11px; font-size:14.5px; line-height:1.6}
+  .bullets li::before{content:"❖"; color:var(--gold); font-size:12px; flex:none; margin-top:3px}
+  .fact{margin:14px 0 0; padding:13px 15px; background:var(--warn-soft); border:1px solid color-mix(in srgb,var(--gold) 30%, transparent); border-radius:12px; font-size:13.5px; line-height:1.6}
+  .fact b{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); display:block; margin-bottom:3px}
+  .link-mod{display:flex; align-items:center; gap:11px; margin:14px 0 0; padding:13px 15px; background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 30%, transparent); border-radius:12px; font-size:13.5px}
+  .link-mod .em{font-size:20px}
+  .link-mod button{margin-left:auto}
+
   footer{border-top:1px solid var(--line); margin-top:24px; padding:20px 0 40px; color:var(--muted); font-size:12.5px}
   footer .wrap{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; max-width:1120px}
   footer .mono{font-family:var(--mono); font-size:11px}
@@ -325,7 +377,7 @@
   <span class="mono">BibliStudies</span>
   <span>Método indutivo (Observar · Interpretar · Aplicar) · texto Almeida (ACF/ARC).</span>
   <span class="spacer" style="flex:1"></span>
-  <span class="mono" id="versao">v6 · Ageu · progresso salvo neste navegador</span>
+  <span class="mono" id="versao">v7 · Profetas · progresso salvo neste navegador</span>
 </div></footer>
 
 <script>
@@ -732,6 +784,1028 @@ const AGEU = {
 /* =====================================================================
    MÓDULOS (texto → estudo? + julgamento)
    ===================================================================== */
+/* =====================================================================
+   PROFETAS — panorama do profetismo (estudo ponto a ponto)
+   ===================================================================== */
+const PROFETISMO = {
+  contexto:"Antes de estudar cada profeta, é preciso entender o que era um profeta. Este panorama percorre o vocabulário hebraico (nabi, roeh, hozeh), as maneiras pelas quais Deus falava — sonho, visão, palavra, boca a boca —, o chamado, o teste do profeta verdadeiro, os atos simbólicos, o preço da vocação e a linha que vai de Moisés a Cristo e chega ao dom de profecia na igreja. É a chave de leitura para os 54 perfis da galeria.",
+  secoes:[
+    {
+      id:'pf01', ref:'Amós 3:7; Êxodo 7:1', titulo:'O que é um profeta', tema:'A boca de Deus para os homens — não um adivinho, um porta-voz.',
+      texto:[{n:'Am 3:7',t:'Certamente o Senhor Deus não fará coisa alguma, sem ter revelado o seu segredo aos seus servos, os profetas.'},{n:'Êx 7:1',t:'Eis que te tenho posto por deus sobre Faraó, e Arão, teu irmão, será o teu profeta.'}],
+      observar:"Deus revela o seu segredo “aos seus servos, os profetas”. E em Êxodo 7 a relação fica visível como numa maquete: Moisés recebe a palavra, Arão a fala. Arão é chamado de “profeta” de Moisés — quem fala em lugar de outro.",
+      interpretar:"Profeta não é quem adivinha o futuro, mas quem fala no lugar de Deus. A palavra hebraica nabi traz a ideia de “chamado” — alguém convocado para ser boca de outro. Prever o futuro é apenas uma parte do ofício; o essencial é entregar a mensagem recebida, sem acrescentar nem tirar. Por isso a fórmula mais repetida na Bíblia profética não é “eu acho”, mas “assim diz o Senhor”.",
+      original:{palavra:'נָבִיא (nabi)',idioma:'hebraico',sentido:'“chamado / convocado” — aquele que é chamado para falar em lugar de outro; em grego, prophētēs, “o que fala diante de, em nome de”.'},
+      aplicar:"Todo ministério que fala de Deus vive dessa tensão: entregar o que foi recebido, e não o que agrada. Antes de falar “de Deus” a alguém, pergunte se é recado dele ou opinião sua.",
+      pergunta:"Onde você tem falado a sua própria opinião como se fosse “palavra do Senhor”?",
+      referencias:[{ref:'Jeremias 1:9',t:'Eis que ponho as minhas palavras na tua boca.'},{ref:'Deuteronômio 18:18',t:'Porei as minhas palavras na sua boca, e ele lhes falará tudo o que eu lhe ordenar.'}],
+      julgamento:null
+    },
+    {
+      id:'pf02', ref:'1 Samuel 9:9', titulo:'Vidente: o que enxerga o invisível', tema:'Três palavras hebraicas, um só ofício.',
+      texto:[{n:'9:9',t:'Antigamente em Israel, indo alguém consultar a Deus, dizia assim: Vinde, e vamos ao vidente; porque ao profeta de hoje, antigamente se chamava vidente.'}],
+      observar:"O próprio texto bíblico faz uma nota de rodapé histórica: o que hoje se chama “profeta” (nabi), antigamente se chamava “vidente” (roeh). Uma terceira palavra, hozeh, aparece ligada aos videntes da corte, como Gade, “o vidente de Davi”.",
+      interpretar:"Os três termos iluminam ângulos do mesmo ofício: nabi acentua a boca (falar por Deus), roeh e hozeh acentuam os olhos (ver o que os outros não veem). O profeta é, ao mesmo tempo, alguém que vê a realidade a partir de Deus e alguém que a anuncia. Ver sem falar seria misticismo; falar sem ver seria opinião religiosa.",
+      original:{palavra:'רֹאֶה (roeh) · חֹזֶה (hozeh)',idioma:'hebraico',sentido:'“o que vê” e “o que contempla em visão” — de ra’ah (ver) e hazah (contemplar); hozeh costuma designar o vidente ligado à corte do rei.'},
+      aplicar:"Deus quer lhe dar olhos antes de lhe dar palavras. A pressa em falar quase sempre nasce da preguiça de contemplar.",
+      pergunta:"Você tem reservado tempo para “ver” — contemplar a Deus — antes de falar dele?",
+      referencias:[{ref:'2 Samuel 24:11',t:'Veio a palavra do Senhor a Gade, o profeta, vidente de Davi.'},{ref:'2 Crônicas 16:7',t:'Veio Hanani, o vidente, a Asa, rei de Judá.'}],
+      julgamento:null
+    },
+    {
+      id:'pf03', ref:'Números 12:6-8', titulo:'Como Deus fala: visão, sonho e boca a boca', tema:'O texto-chave de toda a Bíblia sobre a mecânica da revelação.',
+      texto:[{n:'12:6',t:'Ouvi agora as minhas palavras: se entre vós houver profeta, eu, o Senhor, em visão a ele me farei conhecer, ou em sonhos falarei com ele.'},{n:'12:7',t:'Não é assim com o meu servo Moisés, que é fiel em toda a minha casa.'},{n:'12:8',t:'Boca a boca falo com ele, e de vista, e não por enigmas; pois ele vê a semelhança do Senhor.'}],
+      observar:"Deus classifica os seus próprios modos de falar. Para o profeta comum: visão e sonho. Para Moisés: “boca a boca”, “de vista”, “não por enigmas”. Há graus de clareza na revelação.",
+      interpretar:"Este é o mapa: (1) visão — o profeta acordado vê e ouve; (2) sonho — Deus fala no repouso da mente; (3) boca a boca — comunicação direta, sem véu, exclusiva de Moisés no Antigo Testamento. “Não por enigmas” significa que a maioria das revelações proféticas vem, sim, em linguagem enigmática, simbólica — e por isso precisa ser interpretada com temor, não com criatividade.",
+      original:{palavra:'פֶּה אֶל־פֶּה (peh el-peh)',idioma:'hebraico',sentido:'“boca a boca” — comunicação direta, sem intermediário nem imagem; contrasta com chidot, “enigmas”, a linguagem velada da visão comum.'},
+      aplicar:"Não meça a sua espiritualidade pela intensidade das experiências. Deus fala de muitas maneiras — e a mais clara é sempre a mais simples.",
+      pergunta:"Você tem valorizado mais a experiência extraordinária do que a palavra clara que já recebeu?",
+      referencias:[{ref:'Hebreus 1:1',t:'Havendo Deus antigamente falado muitas vezes, e de muitas maneiras, aos pais, pelos profetas.'},{ref:'Joel 2:28',t:'Os vossos velhos sonharão sonhos, os vossos jovens verão visões.'}],
+      julgamento:null
+    },
+    {
+      id:'pf04', ref:'Jeremias 1:4; Ezequiel 1:3', titulo:'“Veio a palavra do Senhor”', tema:'A fórmula que abre quase todo livro profético.',
+      texto:[{n:'Jr 1:4',t:'Assim veio a mim a palavra do Senhor, dizendo:'},{n:'Ez 1:3',t:'Veio expressamente a palavra do Senhor a Ezequiel... e ali esteve sobre ele a mão do Senhor.'}],
+      observar:"Duas expressões se repetem: “veio a palavra do Senhor” e “a mão do Senhor esteve sobre ele”. A palavra vem de fora — não é produzida pelo profeta; a mão indica uma força que o toma e o move.",
+      interpretar:"Em hebraico, davar é ao mesmo tempo “palavra” e “acontecimento”: a palavra de Deus é um evento que irrompe na história. Ela “vem” — o profeta não a fabrica, a recebe. E a “mão do Senhor” descreve a pressão sobrenatural que acompanha a revelação, muitas vezes com efeitos físicos (Dn 10:8; Ez 3:14). Ou seja: revelação bíblica não é intuição refinada; é iniciativa de Deus.",
+      original:{palavra:'דְּבַר־יְהוָה (devar-YHWH)',idioma:'hebraico',sentido:'“a palavra do Senhor” — davar significa palavra e também coisa/acontecimento: o que Deus diz, acontece.'},
+      aplicar:"Se a palavra vem de Deus, o seu papel é estar disponível, não ser criativo. Ore mais por ouvidos do que por mensagens.",
+      pergunta:"Quando foi a última vez que algo dito por Deus mudou o rumo de um dia seu?",
+      referencias:[{ref:'Isaías 55:11',t:'Assim será a minha palavra, que sair da minha boca: ela não voltará para mim vazia.'},{ref:'Ezequiel 3:14',t:'A mão do Senhor era forte sobre mim.'}],
+      julgamento:null
+    },
+    {
+      id:'pf05', ref:'Isaías 6:1-8', titulo:'O chamado: quando o céu se abre', tema:'Ver a santidade, reconhecer a própria impureza, ser enviado.',
+      texto:[{n:'6:1',t:'No ano em que morreu o rei Uzias, eu vi ao Senhor assentado sobre um alto e sublime trono; e as abas do seu manto enchiam o templo.'},{n:'6:5',t:'Então disse eu: Ai de mim! pois estou perdido; porquanto sou homem de lábios impuros.'},{n:'6:8',t:'Depois disto ouvi a voz do Senhor, que dizia: A quem enviarei, e quem há de ir por nós? Então disse eu: Eis-me aqui, envia-me a mim.'}],
+      observar:"A sequência é rigorosa: visão da glória → consciência do pecado → purificação pela brasa do altar → pergunta de Deus → resposta voluntária. Note que Deus não convoca ninguém à força: pergunta “quem há de ir?”.",
+      interpretar:"Todo chamado profético autêntico começa com uma visão de Deus, não com uma visão de si mesmo. Quem vê a santidade não sai inflado, sai desfeito — “estou perdido”. E é justamente o purificado, não o qualificado, que é enviado. O ano da morte de Uzias marca também um dado espiritual: quando o trono humano fica vazio, aparece o trono que nunca esteve.",
+      original:{palavra:'קָדוֹשׁ (qadosh)',idioma:'hebraico',sentido:'“santo, separado” — repetido três vezes pelos serafins (qadosh, qadosh, qadosh), forma hebraica do superlativo absoluto: santíssimo.'},
+      aplicar:"Antes de perguntar “o que Deus quer que eu faça?”, pergunte “quem é este Deus?”. A missão nasce da visão.",
+      pergunta:"Que trono precisou cair na sua vida para que você enxergasse o trono de Deus?",
+      referencias:[{ref:'Êxodo 3:4-6',t:'Moisés escondeu o seu rosto, porque temeu olhar para Deus.'},{ref:'Apocalipse 1:17',t:'Quando o vi, caí a seus pés como morto.'}],
+      julgamento:null
+    },
+    {
+      id:'pf06', ref:'Jeremias 1:6-9', titulo:'A boca tocada: o profeta relutante', tema:'Deus não chama os capazes; ele capacita os chamados.',
+      texto:[{n:'1:6',t:'Então disse eu: Ah, Senhor Deus! Eis que não sei falar; porque não passo de uma criança.'},{n:'1:9',t:'Então estendeu o Senhor a sua mão, e tocou-me na boca; e o Senhor me disse: Eis que ponho as minhas palavras na tua boca.'}],
+      observar:"A objeção de Jeremias é a mesma de Moisés (“sou pesado de boca”) e de Isaías (“lábios impuros”). E a resposta de Deus é sempre a mesma: um toque na boca e uma promessa — “ponho as minhas palavras”.",
+      interpretar:"A relutância é quase uma credencial: o profeta que quer o cargo geralmente é falso (Jr 23:21). A Bíblia insiste que a competência para falar por Deus é dada, não adquirida. O toque na boca é o sinal de que o conteúdo virá de fora — e, com ele, a ordem “não temas diante deles”, porque a mensagem verdadeira sempre encontrará resistência.",
+      original:{palavra:'נַעַר (na‘ar)',idioma:'hebraico',sentido:'“menino, jovem, servo” — indica inexperiência e pouca autoridade social; exatamente o que Deus dispensa como objeção.'},
+      aplicar:"Sentir-se despreparado não é impedimento; é o ponto de partida normal. O que desqualifica não é a fraqueza, é a recusa.",
+      pergunta:"Qual “eu não sei falar” você tem usado para não obedecer?",
+      referencias:[{ref:'Êxodo 4:11-12',t:'Quem faz a boca do homem?... Eu serei com a tua boca, e te ensinarei o que hás de falar.'},{ref:'2 Coríntios 3:5',t:'Não que sejamos capazes, por nós, de pensar alguma coisa, mas a nossa capacidade vem de Deus.'}],
+      julgamento:null
+    },
+    {
+      id:'pf07', ref:'Deuteronômio 18:20-22; 13:1-3', titulo:'O falso profeta: como distinguir a voz', tema:'Dois testes — o cumprimento e a direção do coração.',
+      texto:[{n:'18:22',t:'Quando o tal profeta falar em nome do Senhor, e tal palavra não se cumprir, nem suceder assim, esta é palavra que o Senhor não falou.'},{n:'13:3',t:'Não ouvirás as palavras daquele profeta... porquanto o Senhor vosso Deus vos prova, para saber se amais o Senhor vosso Deus com todo o vosso coração.'}],
+      observar:"São dois testes distintos. Deuteronômio 18: a palavra se cumpriu? Deuteronômio 13: ainda que o sinal se cumpra, para onde ele leva o coração — para o Senhor ou para outros deuses?",
+      interpretar:"O segundo teste é o mais severo, porque desmonta a ideia de que “funcionou, logo é de Deus”. Um sinal pode acontecer e a mensagem ainda ser falsa, se afasta de Deus. Jeremias acrescenta o diagnóstico interno do falso profeta: “falam da visão do seu coração, não da boca do Senhor” — dizem o que o povo quer ouvir, anunciam paz onde não há paz.",
+      original:{palavra:'שֶׁקֶר (sheqer)',idioma:'hebraico',sentido:'“mentira, falsidade” — termo com que Jeremias qualifica a profecia dos que “profetizam falsamente” em nome do Senhor (Jr 23:25-26).'},
+      aplicar:"Julgue toda palavra por dois critérios: ela se confirma na realidade? E ela o aproxima de Cristo e da Escritura, ou de um homem, de um método, de uma emoção?",
+      pergunta:"Que voz você tem seguido porque “deu certo”, sem examinar para onde ela o leva?",
+      referencias:[{ref:'Jeremias 23:16',t:'Falam da visão do seu coração, não da boca do Senhor.'},{ref:'1 João 4:1',t:'Não creiais em todo o espírito, mas provai se os espíritos são de Deus.'},{ref:'Mateus 7:16',t:'Por seus frutos os conhecereis.'}],
+      julgamento:null
+    },
+    {
+      id:'pf08', ref:'Ezequiel 4:1-6; Oseias 1:2', titulo:'O corpo como mensagem: os atos proféticos', tema:'Quando a palavra é encenada, e não só falada.',
+      texto:[{n:'Ez 4:4',t:'Tu deita-te sobre o teu lado esquerdo, e põe sobre ele a maldade da casa de Israel.'},{n:'Os 1:2',t:'Vai, toma para ti uma mulher de prostituições... porque a terra se tem prostituído gravemente, desviando-se do Senhor.'}],
+      observar:"Ezequiel deita-se meses sobre um lado; Oseias casa-se com uma mulher infiel; Isaías anda descalço três anos; Jeremias quebra uma botija diante dos anciãos. A mensagem sai da boca e entra no corpo do profeta.",
+      interpretar:"O ato simbólico é pregação encarnada: quando o ouvido do povo endurece, Deus apela ao olho. Mais do que ilustrar, o ato compromete o profeta com a mensagem — Oseias não fala sobre a dor da traição, ele a sofre. É o mesmo princípio que culmina no Verbo que se fez carne: Deus não se limita a dizer, ele vem e vive o que diz.",
+      original:{palavra:'אוֹת (ot)',idioma:'hebraico',sentido:'“sinal” — o gesto profético não é teatro, é sinal: um acontecimento que carrega significado e antecipa o que Deus fará.'},
+      aplicar:"A sua vida diz mais do que a sua fala. Pergunte que mensagem as suas escolhas concretas — agenda, dinheiro, casa — estão pregando.",
+      pergunta:"Se alguém lesse a sua vida como um sinal, que mensagem leria?",
+      referencias:[{ref:'Isaías 20:3',t:'Assim como andou o meu servo Isaías, nu e descalço, por sinal e prodígio.'},{ref:'Jeremias 19:10-11',t:'Quebrarás a botija... Assim quebrarei eu a este povo.'},{ref:'João 1:14',t:'E o Verbo se fez carne, e habitou entre nós.'}],
+      julgamento:null
+    },
+    {
+      id:'pf09', ref:'Jeremias 20:7-9', titulo:'O preço: um fogo encerrado nos ossos', tema:'O profeta sofre a mensagem antes de entregá-la.',
+      texto:[{n:'20:8',t:'Porque, desde que falo, grito, clamo: Violência e destruição! porque se tornou a palavra do Senhor um opróbrio para mim.'},{n:'20:9',t:'Então disse eu: Não me lembrarei dele, e não falarei mais no seu nome; mas isso foi no meu coração como fogo ardente, encerrado nos meus ossos; e estou fatigado de sofrer, e não posso mais.'}],
+      observar:"Jeremias tenta desistir. Decide calar — e não consegue: a palavra vira fogo preso nos ossos. O texto é uma confissão de dor, não um relato triunfal.",
+      interpretar:"A vocação profética raramente é confortável. Elias foge para o deserto e pede a morte; Moisés diz que a carga é pesada demais; Ezequiel fica sete dias atônito. Hebreus resume o destino de muitos: “foram apedrejados, serrados, mortos ao fio da espada”. O consolo não é a ausência de dor, mas a presença de Deus — “eu sou contigo para te livrar” (Jr 1:8).",
+      original:{palavra:'מַשָּׂא (massa)',idioma:'hebraico',sentido:'“carga, peso” — termo técnico para o oráculo profético (traduzido “peso” ou “sentença”): a mensagem é literalmente uma carga que se leva.'},
+      aplicar:"Se obedecer a Deus lhe custou amizade, conforto ou reputação, você está em boa companhia. Não confunda custo com erro de rota.",
+      pergunta:"Que palavra Deus lhe deu que você tem tentado calar por medo do custo?",
+      referencias:[{ref:'Hebreus 11:37',t:'Foram apedrejados, serrados, tentados, mortos a fio de espada.'},{ref:'Mateus 5:12',t:'Assim perseguiram aos profetas que foram antes de vós.'},{ref:'1 Reis 19:4',t:'Basta; toma agora, ó Senhor, a minha alma.'}],
+      julgamento:null
+    },
+    {
+      id:'pf10', ref:'1 Samuel 19:20; 2 Reis 2:3', titulo:'As escolas dos profetas', tema:'A profecia também se aprende em comunidade.',
+      texto:[{n:'1Sm 19:20',t:'Viram uma congregação de profetas profetizando, e Samuel, que estava por chefe sobre eles; e o Espírito de Deus veio sobre os mensageiros de Saul, e também eles profetizaram.'},{n:'2Rs 2:3',t:'Então os filhos dos profetas que estavam em Betel saíram a Eliseu, e lhe disseram: Sabes que o Senhor hoje tomará o teu senhor por cima da tua cabeça?'}],
+      observar:"Havia grupos organizados: “congregação de profetas” sob Samuel, “filhos dos profetas” em Betel, Jericó e Gilgal no tempo de Elias e Eliseu — que comiam juntos, moravam juntos e recebiam revelação juntos.",
+      interpretar:"O dom é individual, a formação é coletiva. Essas comunidades preservavam a tradição, treinavam os mais novos e serviam de anteparo contra o delírio individual. Também mostram um princípio permanente: a revelação pessoal é submetida à comunidade — o mesmo que Paulo ordena em 1 Coríntios 14, quando manda os outros julgarem o que é dito.",
+      original:{palavra:'בְּנֵי הַנְּבִיאִים (bene ha-nebi’im)',idioma:'hebraico',sentido:'“filhos dos profetas” — não descendência biológica, mas discipulado: membros de uma escola ou guilda profética.'},
+      aplicar:"Desconfie da revelação que só funciona no isolamento. Submeter o que você ouviu a irmãos maduros não enfraquece a voz de Deus — protege você.",
+      pergunta:"A quem você submete, na prática, aquilo que acredita ter ouvido de Deus?",
+      referencias:[{ref:'1 Coríntios 14:29',t:'E falem dois ou três profetas, e os outros julguem.'},{ref:'2 Reis 6:1',t:'Eis que o lugar em que habitamos diante da tua face é estreito para nós.'}],
+      julgamento:null
+    },
+    {
+      id:'pf11', ref:'1 Reis 19:11-13', titulo:'A voz mansa e delicada', tema:'Nem toda voz de Deus vem em trovão.',
+      texto:[{n:'19:11',t:'E eis que passava um grande e forte vento, que fendia os montes... porém o Senhor não estava no vento; e depois do vento um terremoto; mas o Senhor não estava no terremoto.'},{n:'19:12',t:'E depois do terremoto um fogo; porém o Senhor não estava no fogo; e depois do fogo uma voz mansa e delicada.'}],
+      observar:"O mesmo profeta que vira fogo cair do céu no Carmelo agora não encontra Deus no espetacular. Vento, terremoto e fogo passam — e o Senhor está na “voz mansa e delicada”, literalmente um “silêncio fino”.",
+      interpretar:"Elias esperava outro Carmelo; recebeu um sussurro. Deus não se opõe ao extraordinário, mas se recusa a ser reduzido a ele. A revelação mais comum e mais decisiva é discreta, interior, quase inaudível para quem vive em barulho. E note o que veio junto: comida, sono, uma pergunta (“que fazes aqui?”) e uma nova missão. Deus trata do corpo, do coração e do chamado.",
+      original:{palavra:'קוֹל דְּמָמָה דַקָּה (qol demamah daqqah)',idioma:'hebraico',sentido:'literalmente “voz de um silêncio fino/delgado” — um sussurro; a mesma raiz de “aquietar-se”.'},
+      aplicar:"Se você só reconhece Deus no extraordinário, vai perdê-lo no cotidiano. Reduza o ruído: a voz que orienta a sua semana costuma ser um sussurro.",
+      pergunta:"Que barulho você precisa desligar para ouvir o sussurro?",
+      referencias:[{ref:'Salmos 46:10',t:'Aquietai-vos, e sabei que eu sou Deus.'},{ref:'Provérbios 20:27',t:'O espírito do homem é a lâmpada do Senhor, que esquadrinha todo o interior.'}],
+      julgamento:null
+    },
+    {
+      id:'pf12', ref:'2 Pedro 1:19-21', titulo:'Nem por vontade humana: o Espírito e a Escritura', tema:'A profecia escrita é mais firme que a experiência vivida.',
+      texto:[{n:'1:19',t:'E temos, mui firme, a palavra dos profetas, à qual bem fazeis em estar atentos, como a uma luz que alumia em lugar escuro.'},{n:'1:21',t:'Porque a profecia nunca foi produzida por vontade de homem algum, mas os homens santos de Deus falaram inspirados pelo Espírito Santo.'}],
+      observar:"Pedro acabara de descrever o monte da transfiguração — a experiência mais impressionante da sua vida — e mesmo assim diz que a palavra profética é “mais firme”. O verbo grego descreve homens “levados” pelo Espírito, como um barco levado pelo vento.",
+      interpretar:"Aqui está o critério final: a experiência, por mais real, é submetida à Escritura, e não o contrário. Os profetas não editaram a mensagem — foram conduzidos. Por isso a profecia bíblica não é “de particular interpretação”: ela nasce de Deus, não da leitura privada de cada um, e se interpreta dentro do conjunto da revelação.",
+      original:{palavra:'φερόμενοι (pheromenoi)',idioma:'grego',sentido:'“sendo levados/conduzidos” — mesmo verbo usado para o navio impelido pelo vento em Atos 27:15: o profeta é movido, não é o motor.'},
+      aplicar:"Toda impressão, sonho ou palavra recebida passa pelo filtro da Escritura. O que contradiz o texto não vem do Autor do texto.",
+      pergunta:"Você tem dado à Bíblia mais autoridade do que às suas experiências espirituais?",
+      referencias:[{ref:'Isaías 8:20',t:'À lei e ao testemunho! se eles não falarem segundo esta palavra, nunca verão a alva.'},{ref:'Atos 17:11',t:'Examinando cada dia nas Escrituras se estas coisas eram assim.'}],
+      julgamento:null
+    },
+    {
+      id:'pf13', ref:'Hebreus 1:1-2; Atos 3:22', titulo:'De Moisés ao Profeta: Cristo', tema:'Todas as vozes apontavam para uma só.',
+      texto:[{n:'Hb 1:1',t:'Havendo Deus antigamente falado muitas vezes, e de muitas maneiras, aos pais, pelos profetas, a nós falou-nos nestes últimos dias pelo Filho.'},{n:'At 3:22',t:'Porque Moisés disse aos pais: O Senhor vosso Deus levantará dentre vossos irmãos um profeta semelhante a mim; a ele ouvireis em tudo quanto vos disser.'}],
+      observar:"Hebreus contrasta o antes e o agora: muitas vezes, muitas maneiras, muitos profetas — agora, uma só voz, o Filho. E Pedro identifica em Jesus o “profeta semelhante a Moisés” prometido em Deuteronômio 18.",
+      interpretar:"Cristo não é mais um na fila dos profetas: é o conteúdo de todos eles. Ele não diz “assim diz o Senhor”, mas “eu, porém, vos digo”. Em Moisés, Deus falava boca a boca com um homem; em Cristo, a própria Palavra se fez carne. Por isso Jesus repreende os discípulos de Emaús por não crerem “em tudo o que os profetas disseram”: o eixo de toda a profecia é ele.",
+      original:{palavra:'ἐν υἱῷ (en huiō)',idioma:'grego',sentido:'“em Filho” — sem artigo no grego, destacando a qualidade do novo meio de revelação: Deus falou não por meio de um mensageiro, mas em Filho.'},
+      aplicar:"Leia todo profeta perguntando: como este texto me leva a Cristo? Sem isso, o estudo profético vira curiosidade histórica ou especulação sobre datas.",
+      pergunta:"Qual profeta você tem lido buscando o futuro, quando deveria estar buscando o Filho?",
+      referencias:[{ref:'Lucas 24:27',t:'E, começando por Moisés, e por todos os profetas, explicava-lhes o que dele se achava em todas as Escrituras.'},{ref:'Apocalipse 19:10',t:'O testemunho de Jesus é o espírito de profecia.'},{ref:'Mateus 11:13',t:'Porque todos os profetas e a lei profetizaram até João.'}],
+      julgamento:null
+    },
+    {
+      id:'pf14', ref:'Atos 2:17; 1 Coríntios 14:1-3', titulo:'A profecia na igreja — e como ouvir hoje', tema:'O Espírito derramado sobre toda a carne.',
+      texto:[{n:'At 2:17',t:'E nos últimos dias acontecerá, diz Deus, que do meu Espírito derramarei sobre toda a carne; e os vossos filhos e as vossas filhas profetizarão.'},{n:'1Co 14:3',t:'Mas o que profetiza fala aos homens para edificação, exortação e consolação.'}],
+      observar:"O que era de poucos passou a ser de todos: filhos e filhas, jovens e velhos, servos e servas. E Paulo define a finalidade prática: edificar, exortar, consolar — não impressionar, nem controlar a vida alheia.",
+      interpretar:"A profecia da nova aliança não acrescenta Escritura; ela aplica a Escritura já dada. Por isso vem acompanhada de regras claras: não extinguir o Espírito, não desprezar as profecias, examinar tudo, reter o bem (1Ts 5:19-21), e deixar que os outros julguem (1Co 14:29). O critério de discernimento continua o mesmo do Antigo Testamento — fidelidade à Palavra revelada — somado à paz que arbitra o coração e ao reconhecimento da voz do Pastor.",
+      original:{palavra:'προφητεύω (prophēteuō)',idioma:'grego',sentido:'“falar por/em nome de” — no Novo Testamento, falar de Deus aos homens para edificação, exortação e consolação (1Co 14:3).'},
+      aplicar:"Ouvir a voz de Deus hoje é menos misterioso do que parece: Palavra em primeiro lugar, o testemunho interior do Espírito, a paz que arbitra, a confirmação da comunidade — e obediência ao que já foi dito.",
+      pergunta:"Dos quatro filtros — Palavra, testemunho interior, paz e confirmação — qual você tem ignorado?",
+      referencias:[{ref:'João 10:27',t:'As minhas ovelhas ouvem a minha voz, e eu conheço-as, e elas me seguem.'},{ref:'1 Tessalonicenses 5:19-21',t:'Não extingais o Espírito; não desprezeis as profecias; examinai tudo; retende o bem.'},{ref:'Colossenses 3:15',t:'E a paz de Deus domine em vossos corações.'}],
+      julgamento:null
+    },
+  ]
+};
+
+/* Modos pelos quais cada profeta recebia a revelação (usado nos filtros e nos perfis) */
+const MODOS = {
+  palavra:{rotulo:'palavra do Senhor', cls:'mv', desc:'“Veio a mim a palavra do Senhor” — revelação verbal direta.'},
+  visao:{rotulo:'visão', cls:'mv', desc:'Vê acordado cenas e símbolos que os outros não veem.'},
+  sonho:{rotulo:'sonho', cls:'mg', desc:'Deus fala no repouso da mente (Nm 12:6).'},
+  face:{rotulo:'boca a boca', cls:'mb', desc:'Comunicação direta, sem enigmas — o grau de Moisés (Nm 12:8).'},
+  anjo:{rotulo:'anjo', cls:'mg', desc:'Um mensageiro celestial traz ou interpreta a revelação.'},
+  espirito:{rotulo:'Espírito sobre ele', cls:'mb', desc:'O Espírito vem/reveste e a palavra irrompe (2Cr 24:20).'},
+  voz:{rotulo:'voz audível', cls:'mv', desc:'Ouve a voz de Deus como se ouve a de um homem.'},
+  ato:{rotulo:'ato simbólico', cls:'mr', desc:'A mensagem é encenada no corpo e na história do profeta.'},
+  arrebatamento:{rotulo:'arrebatado no Espírito', cls:'mr', desc:'É transportado em espírito a outro lugar ou tempo.'},
+  escritura:{rotulo:'pela Escritura', cls:'mb', desc:'A revelação vem ao meditar nos livros já escritos (Dn 9:2).'},
+  louvor:{rotulo:'no louvor', cls:'mg', desc:'A palavra vem no contexto da música e da adoração.'},
+};
+
+const ERAS = [
+  {id:'origens', nome:'Origens — antes da Lei', dt:'até c. 1500 a.C.', desc:'Antes de haver Israel, Lei ou templo, Deus já tinha os seus porta-vozes. Aqui a profecia é rara, direta e quase sempre ligada a um juízo iminente e a uma aliança.'},
+  {id:'exodo', nome:'Êxodo e deserto', dt:'c. 1500–1400 a.C.', desc:'A profecia nasce como instituição. Moisés é o padrão de todos; ao seu redor surgem a boca (Arão), o canto (Miriã), a difusão do Espírito (Eldade e Medade) e a primeira falsificação (Balaão).'},
+  {id:'juizes', nome:'Juízes e o início da ordem profética', dt:'c. 1370–1050 a.C.', desc:'Tempo em que “a palavra do Senhor era rara” (1Sm 3:1). Deus levanta vozes isoladas até que Samuel estabelece a profecia como ministério contínuo em Israel.'},
+  {id:'corte', nome:'Profetas da corte — a consciência dos reis', dt:'c. 1010–586 a.C.', desc:'Durante toda a monarquia, ao lado de cada trono há uma voz que não se curva a ele. Muitos não deixaram livro, apenas uma frase — e essa frase mudou a história de Israel e Judá.'},
+  {id:'norte', nome:'Elias, Eliseu e o Reino do Norte', dt:'c. 870–790 a.C.', desc:'No reino que abandonou o templo, a profecia se torna confronto aberto e milagre. É a era dos profetas que não escrevem livros, mas que enfrentam reis, secam céus e ressuscitam mortos.'},
+  {id:'maiores', nome:'Os Profetas Maiores', dt:'c. 740–530 a.C.', desc:'Chamados “maiores” pela extensão dos livros, não pela importância. Cobrem o auge, a queda e o exílio de Judá — e contêm as maiores profecias messiânicas do Antigo Testamento.'},
+  {id:'doze', nome:'Os Doze — Profetas Menores', dt:'c. 850–430 a.C.', desc:'“Menores” apenas porque seus livros são curtos: no cânon hebraico os Doze formavam um único rolo. Cobrem quatro séculos, do reino do Norte à restauração pós-exílica.'},
+  {id:'nt', nome:'Novo Testamento — do último profeta ao Profeta', dt:'c. 5 a.C.–95 d.C.', desc:'Depois de quatro séculos de silêncio, a profecia volta em João Batista, culmina em Cristo — o Profeta prometido — e se derrama sobre a igreja no Pentecostes.'},
+];
+
+/* =====================================================================
+   PROFETAS — 54 perfis, do primeiro ao último
+   ===================================================================== */
+const PROFETAS = [
+{
+  id:'enoque', nome:'Enoque', sig:'“dedicado, iniciado” (Chanokh)', era:'origens',
+  periodo:'antes do Dilúvio · 7ª geração desde Adão', onde:'antes da divisão das nações', publico:'a humanidade pré-diluviana', livro:'—  (citado em Judas 14-15)',
+  resumo:'O primeiro homem de quem a Bíblia registra uma profecia — e o único profeta que não morreu.',
+  modos:['face','palavra'],
+  epigrafe:{t:'Eis que é vindo o Senhor com milhares de seus santos, para fazer juízo contra todos.', ref:'Judas 14-15'},
+  quem:'Sétimo na linhagem de Adão por Sete, pai de Metusalém. Gênesis não lhe dá discursos nem milagres: dá-lhe uma frase repetida duas vezes, “Enoque andou com Deus”, e um fim sem sepultura — “e já não era, porque Deus para si o tomou”. Viveu 365 anos, a menor vida da lista, num tempo em que os outros passavam de novecentos: a comunhão, não a longevidade, é o que o texto quer destacar.',
+  chamado:'A Bíblia não registra uma cena de chamado. O texto diz que Enoque começou a andar com Deus depois de gerar Metusalém — como se a paternidade tivesse aberto nele a consciência do tempo e do juízo. O nome do filho, segundo a leitura tradicional, soa como “quando ele morrer, virá”: e foi no ano da morte de Metusalém que veio o Dilúvio.',
+  voz:'O modo de Enoque não é o êxtase nem a visão: é a caminhada. “Andar com Deus” descreve uma vida inteira de comunhão contínua, o oposto do encontro pontual. É o primeiro exemplo bíblico de que a voz de Deus se ouve, sobretudo, em intimidade cotidiana. A única profecia preservada dele chegou por tradição e foi citada por Judas — um anúncio de juízo escatológico, milênios antes dos profetas escritores.',
+  mensagem:['O Senhor virá com os seus santos para julgar — a primeira profecia registrada já fala da vinda do Senhor em juízo.','Contra as obras ímpias e as “palavras duras” dos ímpios: a boca, não só a mão, será julgada.','A comunhão com Deus é possível dentro de um mundo corrompido — e é o que agrada a Deus (Hb 11:5-6).'],
+  cristo:'A trasladação de Enoque é a primeira figura da esperança cristã: um homem tomado por Deus sem passar pela morte, antecipando a promessa de 1 Ts 4:17. E a sua profecia é a primeira menção à segunda vinda em toda a Escritura.',
+  hoje:'Você pode andar com Deus numa geração que não anda. E ouvir a voz de Deus é, antes de qualquer experiência, andar perto o bastante para ouvir alguém que fala baixo.',
+  versiculos:[{ref:'Gênesis 5:24',t:'E andou Enoque com Deus; e não apareceu mais, porquanto Deus para si o tomou.'},{ref:'Hebreus 11:5',t:'Pela fé Enoque foi trasladado para não ver a morte... porque antes da sua trasladação alcançou testemunho de que agradara a Deus.'},{ref:'Judas 14',t:'E destes profetizou também Enoque, o sétimo depois de Adão.'}],
+  curiosidade:'Judas cita uma profecia de Enoque que não está no Antigo Testamento — ela aparece no livro apócrifo de 1 Enoque. Citar não é canonizar: Paulo também cita poetas gregos (At 17:28). O Espírito preservou, pela pena de Judas, a única palavra profética que temos do primeiro profeta.'
+},
+{
+  id:'noe', nome:'Noé', sig:'“descanso, consolação” (Noach)', era:'origens',
+  periodo:'c. 2500 a.C. (antes e durante o Dilúvio)', onde:'terra pré-diluviana', publico:'toda a humanidade da sua geração', livro:'—  (chamado “pregoeiro da justiça”, 2Pe 2:5)',
+  resumo:'Pregou 120 anos sem colher um único convertido fora da própria casa.',
+  modos:['palavra','ato'],
+  epigrafe:{t:'Noé achou graça aos olhos do Senhor.', ref:'Gênesis 6:8'},
+  quem:'Décimo desde Adão, filho de Lameque, pai de Sem, Cão e Jafé. O texto o define por três palavras: justo, íntegro (“perfeito em suas gerações”) e alguém que “andou com Deus” — a mesma expressão de Enoque. Não era um orador: era um agricultor que virou construtor naval a mando de Deus, em terra seca, diante do escárnio de todos.',
+  chamado:'Deus lhe comunicou uma decisão já tomada — “o fim de toda a carne é vindo perante a minha face” — e lhe deu um projeto detalhado, com medidas, materiais e prazo. Não houve visão de trono nem toque na boca: houve uma ordem construtiva e uma aliança (“mas contigo estabelecerei a minha aliança”), a primeira vez que a palavra “aliança” aparece na Bíblia.',
+  voz:'Noé ouve instruções verbais precisas: dimensões, número de andares, quantidade de animais, data de entrada. É o modo mais “técnico” de revelação de toda a Escritura. Mas a maior parte da sua pregação não foi falada — foi martelada. Cada tábua da arca durante décadas era um sermão visível sobre um juízo invisível: Hebreus diz que ele foi “divinamente avisado das coisas que ainda se não viam”.',
+  mensagem:['O juízo é real e tem prazo — a paciência de Deus é longa, mas não é infinita (1Pe 3:20).','A graça vem antes da obediência: Noé achou graça (6:8) e só depois recebeu ordens (6:14).','Há salvação para quem entra pela porta que Deus mesmo abriu — e foi o Senhor quem a fechou (7:16).'],
+  sinais:['A arca: um ato profético de 120 anos, o mais longo da Bíblia.','O altar depois do Dilúvio e o arco-íris, sinal permanente de aliança (Gn 9:13).'],
+  cristo:'A arca é figura da salvação em Cristo: um único lugar de refúgio, com uma única porta, coberta de betume “por dentro e por fora” — a mesma raiz hebraica de kaphar, expiar. Jesus compara os dias de Noé aos dias da sua vinda (Mt 24:37-39).',
+  hoje:'Fidelidade não se mede por resultado. Noé foi obediente por mais de um século sem nenhum sinal externo de que estava certo — e estava.',
+  versiculos:[{ref:'Gênesis 6:22',t:'Assim fez Noé; conforme a tudo o que Deus lhe mandou, assim o fez.'},{ref:'2 Pedro 2:5',t:'Guardou a Noé, pregoeiro da justiça, com mais sete pessoas.'},{ref:'Hebreus 11:7',t:'Pela fé Noé, divinamente avisado das coisas que ainda não se viam, temeu e preparou a arca.'}],
+  curiosidade:'A Bíblia não registra uma só palavra dita por Noé antes do Dilúvio. Ele é chamado “pregoeiro da justiça” no Novo Testamento — a sua pregação está preservada na obra, não no discurso.'
+},
+{
+  id:'abraao', nome:'Abraão', sig:'“pai de multidão” (Avraham)', era:'origens',
+  periodo:'c. 2000 a.C.', onde:'Ur dos Caldeus → Harã → Canaã', publico:'sua casa, e por meio dele todas as famílias da terra', livro:'—  (Gênesis 12–25)',
+  resumo:'O primeiro homem que a Bíblia chama explicitamente de “profeta” — e o profeta é definido ali como aquele que intercede.',
+  modos:['palavra','visao','anjo','sonho'],
+  epigrafe:{t:'Restitui a mulher a esse homem, porque profeta é, e rogará por ti, para que vivas.', ref:'Gênesis 20:7'},
+  quem:'Filho de Terá, nascido em Ur, um homem rico em gado, prata e ouro, chefe de uma casa com mais de trezentos homens treinados. Não era sacerdote nem rei: era um estrangeiro que construía altares por onde passava. Sua biografia é feita de fé e recaídas — mentiu duas vezes sobre Sara e tentou apressar a promessa por Agar.',
+  chamado:'“Sai da tua terra, e da tua parentela, e da casa de teu pai, para a terra que eu te mostrarei.” O chamado veio antes de qualquer explicação: destino não revelado, prazo indefinido, promessa enorme. Estêvão esclarece que a primeira aparição ocorreu ainda na Mesopotâmia, antes de Harã (At 7:2).',
+  voz:'Abraão recebe revelação por praticamente todos os canais: a palavra direta (“veio a palavra do Senhor a Abrão em visão”, Gn 15:1), a visão acompanhada de um “horror de grande escuridão” (15:12), a visita de três varões junto aos carvalhos de Manre (18), o anjo do Senhor que o detém no monte (22:11) e o sonho, canal pelo qual Deus fala inclusive ao pagão Abimeleque a respeito dele. É também o primeiro a discutir com Deus — e Deus permite: o diálogo de Gênesis 18 é o modelo bíblico de intercessão.',
+  mensagem:['A promessa vem antes da lei e se recebe por fé: “creu Abrão no Senhor, e foi-lhe imputado isto por justiça” (15:6).','Bênção para todas as famílias da terra — o plano de Deus nunca foi étnico, foi universal.','O profeta não só anuncia juízo; ele roga pelos que serão julgados (18:23-33).'],
+  sinais:['A circuncisão, sinal da aliança gravado no corpo (Gn 17:11).','O sacrifício de Isaque no monte Moriá — o mais forte ato profético do Gênesis.'],
+  cristo:'Jesus diz: “Abraão, vosso pai, exultou por ver o meu dia, e viu-o, e alegrou-se” (Jo 8:56). Em Moriá, o pai que leva o filho amado, a lenha sobre os ombros do filho e o carneiro substituto compõem o retrato profético do Calvário — no mesmo monte onde depois se ergueria o templo.',
+  hoje:'Ouvir a voz de Deus normalmente significa sair antes de entender. E quem realmente ouve o coração de Deus acaba intercedendo pelos culpados, em vez de aplaudir o juízo deles.',
+  versiculos:[{ref:'Gênesis 12:1',t:'Ora, o Senhor disse a Abrão: Sai da tua terra... para a terra que eu te mostrarei.'},{ref:'Gênesis 15:6',t:'E creu ele no Senhor, e imputou-lhe isto por justiça.'},{ref:'Gênesis 18:32',t:'Não se ire o Senhor, e falarei só mais esta vez.'}],
+  curiosidade:'Em Gênesis 20:7 a palavra nabi aparece pela primeira vez na Bíblia — e não está ligada a prever o futuro, mas a interceder: “profeta é, e rogará por ti”.'
+},
+{
+  id:'moises', nome:'Moisés', sig:'“tirado das águas” (Mosheh)', era:'exodo',
+  periodo:'c. 1526–1406 a.C.', onde:'Egito, Midiã, deserto do Sinai', publico:'Israel e Faraó', livro:'Gênesis a Deuteronômio (o Pentateuco)',
+  resumo:'O padrão de todos os profetas: falava com Deus boca a boca, e não por enigmas.',
+  modos:['face','voz','visao','ato','palavra'],
+  epigrafe:{t:'E nunca mais se levantou em Israel profeta algum como Moisés, a quem o Senhor conhecera face a face.', ref:'Deuteronômio 34:10'},
+  quem:'Hebreu criado como príncipe do Egito, instruído “em toda a ciência dos egípcios”, que aos quarenta anos matou um egípcio e fugiu; passou outros quarenta pastoreando ovelhas em Midiã, casado com Zípora. Quando Deus o chamou, era um homem de 80 anos, gago por autoavaliação e “mansíssimo mais do que todos os homens que havia sobre a terra” (Nm 12:3). Nunca entrou na Terra Prometida.',
+  chamado:'A sarça que ardia sem se consumir, no monte Horebe. Deus se apresenta pelo nome — EU SOU O QUE SOU — e envia. Moisés apresenta cinco objeções seguidas (quem sou eu, qual é o teu nome, e se não crerem, não sei falar, envia outro), e a última acende a ira de Deus, que lhe dá Arão como boca.',
+  voz:'Moisés é o único de quem a Bíblia diz que Deus falava “boca a boca, e de vista, e não por enigmas” (Nm 12:8). Ouvia a voz saindo de entre os querubins no propiciatório (Nm 7:89), subia ao monte e entrava na nuvem, e o rosto lhe ficava resplandecente a ponto de precisar de um véu. Quando pediu para ver a glória, Deus lhe mostrou as costas, porque nenhum homem pode ver a face de Deus e viver. É o grau máximo de revelação antes da encarnação.',
+  mensagem:['Um Deus que ouve o clamor, desce, liberta e habita no meio do seu povo.','A Lei como aliança: santidade não é sugestão, é o modo de vida de um povo resgatado.','O sangue do cordeiro poupa da morte — a Páscoa como centro da fé de Israel.','“O Senhor teu Deus te levantará um profeta como eu; a ele ouvireis” (Dt 18:15).'],
+  sinais:['As dez pragas e a divisão do mar Vermelho.','A serpente de bronze levantada no deserto (Nm 21:8-9).','O tabernáculo, construído “conforme o modelo” mostrado no monte (Êx 25:40).'],
+  cristo:'Deuteronômio 18:15 é a promessa messiânica mais citada nos Atos: Jesus é “o profeta semelhante a Moisés”. Moisés dá a Lei; Cristo dá a graça e a verdade (Jo 1:17). Moisés intercede oferecendo-se a ser riscado do livro (Êx 32:32); Cristo foi de fato riscado por nós. E é Moisés quem aparece no monte da transfiguração, falando com Jesus sobre a sua “partida” — o êxodo definitivo.',
+  hoje:'A escola de Deus é longa: quarenta anos de palácio, quarenta de deserto, quarenta de ministério. O tempo em que “nada acontece” costuma ser o tempo em que Deus está formando o ouvido.',
+  versiculos:[{ref:'Êxodo 3:4',t:'Moisés, Moisés! E ele disse: Eis-me aqui.'},{ref:'Êxodo 33:11',t:'E falava o Senhor a Moisés face a face, como qualquer fala com o seu amigo.'},{ref:'Números 12:8',t:'Boca a boca falo com ele, e de vista, e não por enigmas.'}],
+  curiosidade:'Moisés é o único profeta cuja objeção Deus atendeu parcialmente dando-lhe outro homem como “profeta” — Arão. Êxodo 7:1 é o texto que melhor define o ofício: Moisés recebe, Arão fala.'
+},
+{
+  id:'arao', nome:'Arão', sig:'“iluminado” ou “montanhês” (Aharon)', era:'exodo',
+  periodo:'c. 1529–1407 a.C.', onde:'Egito e deserto', publico:'Faraó e Israel', livro:'—',
+  resumo:'A definição viva de profeta: aquele que fala a palavra que outro lhe entrega.',
+  modos:['palavra'],
+  epigrafe:{t:'Eis que te tenho posto por deus sobre Faraó, e Arão, teu irmão, será o teu profeta.', ref:'Êxodo 7:1'},
+  quem:'Irmão mais velho de Moisés, levita, primeiro sumo sacerdote de Israel, pai de Nadabe, Abiú, Eleazar e Itamar. Homem de palavra fácil e de caráter frágil: foi ele quem fundiu o bezerro de ouro sob pressão popular, e quem, com Miriã, murmurou contra a autoridade de Moisés.',
+  chamado:'Não teve visão: recebeu uma ordem simples — “vai ao encontro de Moisés ao deserto” — e obedeceu. Foi chamado para ser boca de outro, o papel mais ingrato e mais didático de toda a Escritura.',
+  voz:'Arão é o único personagem bíblico chamado “profeta” de um homem. Ele não recebia a revelação: recebia a mensagem já formada e a transmitia fielmente. Isso torna Êxodo 7:1 o texto-chave para entender o ofício profético — o profeta está para Deus como Arão estava para Moisés. Mais tarde, como sumo sacerdote, também consultava a Deus por meio do Urim e Tumim.',
+  mensagem:['A palavra recebida deve ser entregue sem edição — a autoridade está na fonte, não no mensageiro.','O ministério não protege o coração: quem fala por Deus pode ceder ao povo (Êx 32:22-24).','Intercessão sacerdotal: foi correndo com o incensário que Arão deteve a praga entre os vivos e os mortos (Nm 16:47-48).'],
+  sinais:['A vara que virou serpente e engoliu as dos magos (Êx 7:10-12).','A vara que floresceu e produziu amêndoas, confirmando a escolha de Deus (Nm 17:8).'],
+  cristo:'O sacerdócio de Arão é a sombra do sacerdócio eterno de Cristo — só que Arão precisava oferecer sacrifício primeiro pelos próprios pecados, e morreu; Cristo é sacerdote “segundo a ordem de Melquisedeque”, sem sucessor (Hb 7:23-27).',
+  hoje:'Nem todo chamado é para receber a mensagem; muitos são chamados para servir fielmente a mensagem que outro recebeu. Isso não é papel menor — é o papel de Arão.',
+  versiculos:[{ref:'Êxodo 4:16',t:'Ele falará por ti ao povo, e ele te será por boca.'},{ref:'Êxodo 32:24',t:'Lancei-o no fogo, e saiu este bezerro.'},{ref:'Salmos 106:16',t:'E tiveram inveja de Moisés no arraial, e de Arão, o santo do Senhor.'}],
+  curiosidade:'A desculpa de Arão pelo bezerro de ouro — “lancei-o no fogo, e saiu este bezerro” — é a primeira tentativa registrada na Bíblia de terceirizar a culpa para o processo.'
+},
+{
+  id:'miria', nome:'Miriã', sig:'“amargura” ou “rebeldia” (Miryam)', era:'exodo',
+  periodo:'c. 1530–1407 a.C.', onde:'Egito e deserto', publico:'as mulheres de Israel e o povo', livro:'—',
+  resumo:'A primeira mulher chamada profetisa — e a primeira a aprender, na pele, os limites da revelação.',
+  modos:['louvor','palavra'],
+  epigrafe:{t:'Então Miriã, a profetisa, irmã de Arão, tomou o tamboril na sua mão, e todas as mulheres saíram atrás dela.', ref:'Êxodo 15:20'},
+  quem:'Irmã mais velha de Moisés e Arão. Ainda menina, vigiou o cesto no Nilo e teve a coragem de oferecer à filha de Faraó uma ama hebreia — a própria mãe. Líder respeitada: quando ficou leprosa e foi excluída sete dias, “o povo não partiu até que Miriã foi recolhida”.',
+  chamado:'Não há cena de chamado. O título “profetisa” lhe é dado no momento em que ela conduz o cântico de vitória após o mar Vermelho — a revelação, nela, aparece ligada ao louvor e à liderança das mulheres.',
+  voz:'Miriã representa um canal frequentemente esquecido: a palavra de Deus no canto e na celebração comunitária. Miqueias 6:4 a coloca ao lado de Moisés e Arão como enviada de Deus. Mas Números 12 registra o outro lado: ela e Arão questionam a singularidade de Moisés — “porventura fala o Senhor somente por Moisés? não fala também por nós?” — e é ali que Deus estabelece a hierarquia da revelação: aos profetas, visão e sonho; a Moisés, boca a boca. Miriã sai leprosa; Moisés intercede por ela.',
+  mensagem:['Deus fala também pelo cântico: a teologia de Israel foi guardada em canções antes de ser escrita.','A profecia autêntica não disputa espaço nem posição.','A liderança de mulheres na história da revelação é antiga e reconhecida pelo próprio Deus (Mq 6:4).'],
+  cristo:'O cântico do mar é retomado no Apocalipse como “o cântico de Moisés e do Cordeiro” (Ap 15:3) — a mesma vitória sobre o opressor, agora definitiva.',
+  hoje:'Cuidado com o ciúme espiritual disfarçado de zelo doutrinário. O que começou como “Deus também fala por nós” terminou em sete dias fora do arraial.',
+  versiculos:[{ref:'Êxodo 15:21',t:'Cantai ao Senhor, porque sumamente se exaltou.'},{ref:'Números 12:2',t:'Porventura fala o Senhor somente por Moisés? não fala também por nós?'},{ref:'Miqueias 6:4',t:'Enviei adiante de ti Moisés, Arão e Miriã.'}],
+  curiosidade:'O cântico de Miriã, em Êxodo 15:21, é considerado um dos textos mais antigos da Bíblia hebraica — poesia cantada muito antes de haver Escritura escrita.'
+},
+{
+  id:'eldade', nome:'Eldade e Medade', sig:'“Deus amou” e “amor” (Eldad, Medad)', era:'exodo',
+  periodo:'c. 1444 a.C.', onde:'deserto de Parã', publico:'os setenta anciãos e o arraial', livro:'—',
+  resumo:'Profetizaram fora da tenda, sem autorização humana — e Moisés os defendeu.',
+  modos:['espirito'],
+  epigrafe:{t:'Quem dera que todo o povo do Senhor fosse profeta, que o Senhor pusesse o seu Espírito sobre ele!', ref:'Números 11:29'},
+  quem:'Dois dos setenta anciãos escolhidos para dividir com Moisés o peso de governar o povo. Estavam inscritos na lista, mas “não saíram à tenda” — ficaram no arraial, no meio da gente comum.',
+  chamado:'Deus tomou do Espírito que estava sobre Moisés e o pôs sobre os setenta. Os que estavam na tenda profetizaram uma vez e cessaram; Eldade e Medade profetizaram no arraial. Um moço correu a denunciar; Josué pediu a Moisés que os proibisse; Moisés respondeu com a frase que atravessa toda a Bíblia até o Pentecostes.',
+  voz:'É o primeiro caso bíblico de profecia por transbordamento do Espírito sobre um grupo — sem visão, sem sonho, sem palavra formal: o Espírito vem e a palavra irrompe. A cena antecipa exatamente o que Joel prometeria e o que Pedro anunciaria em Atos 2.',
+  mensagem:['O Espírito não é propriedade da estrutura religiosa: age dentro e fora da tenda.','O desejo de Deus sempre foi um povo inteiro profético, não uma casta de especialistas.','Zelo por um líder pode virar obstáculo à obra de Deus — Josué precisou ser corrigido.'],
+  cristo:'“Quem dera que todo o povo do Senhor fosse profeta” é um pedido respondido no Pentecostes: o Espírito derramado sobre toda a carne (At 2:17-18). O que era exceção no deserto virou norma na igreja.',
+  hoje:'Não meça a autenticidade de uma palavra pelo crachá de quem a diz. Meça pela Escritura e pelo fruto.',
+  versiculos:[{ref:'Números 11:26',t:'Repousou sobre eles o Espírito... e profetizaram no arraial.'},{ref:'Números 11:29',t:'Tens tu ciúmes por mim?'},{ref:'Atos 2:17',t:'Do meu Espírito derramarei sobre toda a carne.'}],
+  curiosidade:'Eldade e Medade aparecem em apenas quatro versículos — e neles está a semente teológica do Pentecostes.'
+},
+{
+  id:'balaao', nome:'Balaão', sig:'“devorador do povo” (Bil‘am)', era:'exodo',
+  periodo:'c. 1407 a.C.', onde:'Petor, junto ao rio Eufrates → campos de Moabe', publico:'Balaque, rei de Moabe', livro:'—  (Números 22–24)',
+  resumo:'Profetizou palavras verdadeiras com o coração comprado — o caso clássico do dom sem caráter.',
+  modos:['visao','anjo','palavra'],
+  epigrafe:{t:'Como amaldiçoarei o que Deus não amaldiçoa?', ref:'Números 23:8'},
+  quem:'Adivinho mesopotâmico de fama internacional, filho de Beor, contratado por Balaque para amaldiçoar Israel. Não era israelita, e ainda assim recebeu oráculos genuínos do Senhor. Morreu pela espada, ao lado dos midianitas (Nm 31:8), depois de ter dado o conselho que arrastou Israel à imoralidade em Baal-Peor.',
+  chamado:'Não houve chamado: houve uma proposta comercial. Deus falou com ele à noite, proibindo-o de ir; Balaão insistiu; Deus permitiu e depois enviou um anjo com espada desembainhada no caminho. A jumenta viu o que o vidente não via — e falou.',
+  voz:'Balaão descreve a si mesmo como “o que ouve os ditos de Deus, e vê a visão do Todo-Poderoso, caindo em êxtase, mas de olhos abertos”. Recebe visões, ouve palavra direta e é confrontado por um anjo. E, apesar de tudo isso, o Novo Testamento o cita três vezes como modelo de corrupção: “amou o prêmio da injustiça” (2Pe 2:15), “o erro de Balaão” (Jd 11), “a doutrina de Balaão” (Ap 2:14).',
+  mensagem:['Deus não volta atrás: “não é homem, para que minta, nem filho do homem, para que se arrependa” (23:19).','O povo abençoado por Deus não pode ser amaldiçoado por homem nenhum.','“Sairá uma estrela de Jacó, e se levantará um cetro de Israel” (24:17) — profecia messiânica na boca de um mercenário.'],
+  sinais:['A jumenta que fala e o anjo com a espada — a repreensão de um profeta por um animal irracional.'],
+  cristo:'O quarto oráculo, sobre a estrela de Jacó, é uma das mais antigas profecias messiânicas. A tradição a associa à estrela que guiou os magos do Oriente — vindos, curiosamente, da mesma região de onde veio Balaão.',
+  hoje:'Dom não é atestado de caráter. Uma palavra pode ser verdadeira e o coração de quem a diz estar à venda. Examine a mensagem pela Escritura — e o mensageiro pelo fruto.',
+  versiculos:[{ref:'Números 22:28',t:'Então o Senhor abriu a boca da jumenta.'},{ref:'Números 24:17',t:'Sairá uma estrela de Jacó, e se levantará um cetro de Israel.'},{ref:'2 Pedro 2:15',t:'Seguindo o caminho de Balaão, filho de Beor, que amou o prêmio da injustiça.'}],
+  curiosidade:'Uma inscrição do século VIII a.C. encontrada em Deir Alla, na Jordânia, menciona “Balaão, filho de Beor, vidente dos deuses” — o único profeta bíblico até hoje citado em um texto arqueológico fora da Bíblia.'
+},
+{
+  id:'debora', nome:'Débora', sig:'“abelha” (Devorah)', era:'juizes',
+  periodo:'c. 1200 a.C.', onde:'entre Ramá e Betel, na montanha de Efraim', publico:'as tribos do norte de Israel', livro:'—  (Juízes 4–5)',
+  resumo:'Profetisa, juíza e poeta: julgava sob uma palmeira e conduziu Israel à vitória.',
+  modos:['palavra','louvor'],
+  epigrafe:{t:'Porventura não saiu o Senhor diante de ti?', ref:'Juízes 4:14'},
+  quem:'Mulher de Lapidote, única mulher entre os juízes de Israel e a única pessoa da época a acumular os ofícios de profetisa e juíza. Sentava-se sob a palmeira que levava o seu nome e o povo subia até ela para julgamento — autoridade reconhecida, não imposta. Chama a si mesma “mãe em Israel”.',
+  chamado:'Juízes não descreve o chamado; apresenta-a já em pleno exercício. A sua palavra profética aparece como convocação: “porventura o Senhor Deus de Israel não deu ordem?” — ela não inventa a missão de Baraque, ela lembra uma ordem que já havia sido dada e ignorada.',
+  voz:'Débora recebe ordens estratégicas concretas — quem convocar, quantos homens, para onde subir, em que dia atacar — e as transmite com uma certeza tranquila: “levanta-te, porque este é o dia em que o Senhor entregou Sísera nas tuas mãos”. Depois da vitória, a revelação vira poesia: o cântico de Juízes 5, um dos textos mais antigos da Bíblia, em que ela interpreta teologicamente a batalha, elogia as tribos fiéis e repreende as omissas.',
+  mensagem:['Deus levanta quem quiser: numa geração de homens acovardados, levantou uma mulher.','Obediência parcial custa a glória: Baraque só foi se ela fosse, e a honra da vitória coube a Jael.','A vitória é do Senhor — a batalha se ganha porque “o Senhor sai adiante”.'],
+  cristo:'Débora é figura do juiz que também é intercessor e libertador — antecipa, em pequena escala, aquele que julga com justiça e ao mesmo tempo salva o seu povo.',
+  hoje:'Liderança espiritual é lembrar as pessoas do que Deus já mandou, e ir junto. Débora não empurrou Baraque: foi com ele.',
+  versiculos:[{ref:'Juízes 4:4',t:'E Débora, mulher profetisa, mulher de Lapidote, julgava a Israel naquele tempo.'},{ref:'Juízes 5:7',t:'Até que eu, Débora, me levantei, por mãe em Israel me levantei.'},{ref:'Juízes 5:31',t:'Assim, ó Senhor, pereçam todos os teus inimigos; porém os que te amam sejam como o sol quando sai na sua força.'}],
+  curiosidade:'O cântico de Débora menciona as tribos que não vieram à guerra — Rúben, Dã, Aser — nomeando a omissão. É o primeiro registro bíblico de uma auditoria pública de fidelidade.'
+},
+{
+  id:'homemdeus', nome:'O homem de Deus enviado a Eli', sig:'profeta anônimo', era:'juizes',
+  periodo:'c. 1100 a.C.', onde:'Siló', publico:'Eli, o sacerdote, e sua casa', livro:'—  (1 Samuel 2:27-36)',
+  resumo:'Sem nome, sem livro, sem sequência: uma única mensagem que encerrou uma dinastia sacerdotal.',
+  modos:['palavra'],
+  epigrafe:{t:'Suscitarei para mim um sacerdote fiel, que procederá segundo o meu coração.', ref:'1 Samuel 2:35'},
+  quem:'A Bíblia não lhe dá nome nem origem — apenas o título “homem de Deus”, usado com frequência para profetas do período. É um dos vários mensageiros anônimos das Escrituras, cuja importância está inteiramente na palavra que carregam.',
+  chamado:'Não há relato. Ele simplesmente “veio a Eli” com a fórmula clássica: “Assim diz o Senhor”. A mensagem havia sido guardada até o momento exato: os filhos de Eli há anos profanavam as ofertas e o pai os honrava mais do que a Deus.',
+  voz:'É o modelo de revelação mais comum entre os profetas não escritores: a palavra vem, o mensageiro entrega, o texto se cala sobre o resto da vida dele. E vem acompanhada de um sinal verificável a curto prazo — “e isto te será por sinal: ambos os teus filhos morrerão no mesmo dia” — cumprido pouco depois na batalha de Ebenézer.',
+  mensagem:['Privilégio ministerial não é imunidade: uma casa escolhida por Deus pode ser removida.','“Aos que me honram honrarei, porém os que me desprezam serão envilecidos” (2:30).','Deus não depende de ninguém: se um sacerdócio falha, ele suscita outro fiel.'],
+  cristo:'A promessa do “sacerdote fiel” tem cumprimento imediato em Samuel e Zadoque, mas o seu alcance final é o sumo sacerdote que “procede segundo o coração” de Deus e permanece para sempre — Cristo (Hb 7:26-28).',
+  hoje:'Omissão na correção dos filhos e do ministério é tratada por Deus como cumplicidade. Eli repreendeu com palavras e sustentou com silêncio.',
+  versiculos:[{ref:'1 Samuel 2:29',t:'Por que honras a teus filhos mais do que a mim?'},{ref:'1 Samuel 2:30',t:'Aos que me honram honrarei, porém os que me desprezam serão envilecidos.'},{ref:'1 Reis 2:27',t:'Cumprindo a palavra do Senhor, que tinha falado sobre a casa de Eli em Siló.'}],
+  curiosidade:'Essa profecia levou mais de um século para se cumprir por completo: só terminou quando Salomão depôs o sacerdote Abiatar, descendente de Eli.'
+},
+{
+  id:'samuel', nome:'Samuel', sig:'“ouvido de Deus” / “pedido a Deus” (Shemuel)', era:'juizes',
+  periodo:'c. 1105–1012 a.C.', onde:'Siló, Ramá, Mispá, Gilgal', publico:'todo o Israel, Saul e Davi', livro:'—  (1 Samuel 1–25)',
+  resumo:'Último juiz e primeiro dos profetas: com ele a profecia deixa de ser exceção e vira instituição.',
+  modos:['voz','palavra','visao'],
+  epigrafe:{t:'Fala, Senhor, porque o teu servo ouve.', ref:'1 Samuel 3:9'},
+  quem:'Filho de Elcana e Ana, nascido em resposta a uma oração desesperada e entregue ao Senhor ainda menino. Cresceu no santuário de Siló servindo a Eli. Foi juiz, sacerdote e profeta; ungiu os dois primeiros reis de Israel; fundou (ou consolidou) as comunidades proféticas. Ao se despedir, desafiou o povo a apontar um só ato de corrupção seu — e ninguém pôde.',
+  chamado:'A cena mais didática da Bíblia sobre ouvir a Deus. “A palavra do Senhor era rara naqueles dias; não havia visão manifesta.” Deitado no templo, o menino ouve o próprio nome três vezes e corre para Eli, porque “ainda não conhecia o Senhor”. Foi preciso um velho sacerdote em decadência ensiná-lo a responder: “Fala, Senhor, porque o teu servo ouve”. Na quarta vez, o Senhor veio, “pôs-se ali” e chamou.',
+  voz:'Samuel ouve uma voz audível, distinta, repetida — e precisa aprender a reconhecê-la. Depois disso, “o Senhor era com ele, e nenhuma de todas as suas palavras deixou cair em terra”. Recebia também direção prática (onde estavam as jumentas perdidas de Saul), revelação antecipada (“amanhã a estas horas te enviarei um homem”) e a palavra de juízo (a rejeição de Saul). Sob a sua liderança nascem as “congregações de profetas”, onde a experiência profética passa a ser cultivada em comunidade.',
+  mensagem:['“Fala, Senhor, porque o teu servo ouve” — a postura que abre a revelação.','“O obedecer é melhor do que o sacrificar” (15:22): religião sem obediência é rebelião.','“O homem vê o que está diante dos olhos, porém o Senhor olha para o coração” (16:7).','Pedir um rei “como as outras nações” é rejeitar o governo de Deus (8:7).'],
+  cristo:'Samuel unge Davi, e da casa de Davi virá o Rei eterno. Ele também acumula em si os três ofícios — profeta, sacerdote e juiz/líder — que se encontram plenos em Cristo. Pedro o cita como o marco inicial da profecia: “todos os profetas, desde Samuel” (At 3:24).',
+  hoje:'Deus fala com quem ainda não sabe reconhecê-lo — e usa quem já está em declínio para ensinar quem está começando. Se você não sabe se é Deus, responda como criança: “fala, que o teu servo ouve”.',
+  versiculos:[{ref:'1 Samuel 3:1',t:'E a palavra do Senhor era de muita valia naqueles dias; não havia visão manifesta.'},{ref:'1 Samuel 3:19',t:'E o Senhor era com ele, e nenhuma de todas as suas palavras deixou cair em terra.'},{ref:'1 Samuel 12:23',t:'Longe de mim que eu peque contra o Senhor, deixando de orar por vós.'}],
+  curiosidade:'Samuel é o único personagem bíblico que profetiza depois de morto: convocado ilegalmente pela médium de En-Dor, anuncia a Saul a sentença final (1Sm 28:15-19).'
+},
+{
+  id:'gade', nome:'Gade', sig:'“fortuna, tropa” (Gad)', era:'corte',
+  periodo:'c. 1010–970 a.C.', onde:'Judá e Jerusalém', publico:'o rei Davi', livro:'—  (escreveu crônicas hoje perdidas, 1Cr 29:29)',
+  resumo:'O “vidente de Davi”: acompanhou o rei desde a caverna até o altar onde nasceria o templo.',
+  modos:['palavra','visao'],
+  epigrafe:{t:'Caiamos nas mãos do Senhor, porque muitas são as suas misericórdias.', ref:'2 Samuel 24:14'},
+  quem:'Profeta de corte que aparece já no período em que Davi era fugitivo de Saul, escondido no lugar forte. Permaneceu ao lado do rei por toda a vida — conselheiro constante, não visita ocasional. Junto com Natã, organizou por ordem profética o ministério de música do templo (2Cr 29:25).',
+  chamado:'O texto não registra a origem do seu ministério; ele surge dando uma ordem de deslocamento a um homem perseguido: “não fiques nesse lugar forte; vai, e entra na terra de Judá”. Toda a sua atuação segue esse padrão: direção prática em momentos decisivos.',
+  voz:'Gade é chamado hozeh, “vidente do rei”. A revelação lhe chega pela palavra do Senhor de forma imediata e operacional: para onde ir, o que fazer, que preço pagar. No episódio do censo, ele recebe a incumbência mais dura de um profeta — apresentar ao rei três juízos e pedir que ele escolha um.',
+  mensagem:['Confiar na força dos números é desconfiar de Deus: o censo custou setenta mil vidas.','Melhor cair nas mãos de Deus do que nas dos homens — a misericórdia dele é maior.','O culto verdadeiro custa: “não oferecerei holocaustos ao Senhor que não me custem nada” (24:24).'],
+  cristo:'Foi por ordem de Gade que Davi comprou a eira de Araúna e ali levantou um altar — o mesmo lugar onde Salomão construiria o templo, e onde antes Abraão ofertara Isaque. A profecia de Gade fixa geograficamente o ponto do sacrifício.',
+  hoje:'Existe um ministério de proximidade: gente que não faz grandes discursos, mas está por perto na hora da decisão. Vale mais do que mil palavras espetaculares.',
+  versiculos:[{ref:'1 Samuel 22:5',t:'Não fiques nesse lugar forte; vai, e entra na terra de Judá.'},{ref:'2 Samuel 24:11',t:'Veio a palavra do Senhor a Gade, o profeta, vidente de Davi.'},{ref:'1 Crônicas 29:29',t:'As palavras de Samuel, o vidente, e as de Natã, o profeta, e as de Gade, o vidente.'}],
+  curiosidade:'Gade e Natã escreveram livros históricos sobre o reinado de Davi que não chegaram até nós. A Bíblia cita obras proféticas perdidas — sinal de que a inspiração canônica não preservou tudo o que os profetas escreveram, mas exatamente o que Deus quis.'
+},
+{
+  id:'nata', nome:'Natã', sig:'“ele deu” (Nathan)', era:'corte',
+  periodo:'c. 1000–970 a.C.', onde:'Jerusalém', publico:'Davi, Bate-Seba e Salomão', livro:'—  (crônicas perdidas, 1Cr 29:29)',
+  resumo:'O profeta que olhou nos olhos do rei mais poderoso de Israel e disse: “tu és este homem”.',
+  modos:['palavra','visao'],
+  epigrafe:{t:'Então disse Natã a Davi: Tu és este homem.', ref:'2 Samuel 12:7'},
+  quem:'Profeta da corte de Davi, presente nos três momentos mais decisivos do reinado: a proposta de construir o templo, o pecado com Bate-Seba e a sucessão do trono. Foi ele quem deu a Salomão o segundo nome, Jedidias, “amado do Senhor”, e quem articulou com Bate-Seba a coroação de Salomão diante do golpe de Adonias.',
+  chamado:'Sem relato de chamado. Mas há um episódio revelador: quando Davi propôs construir o templo, Natã respondeu de improviso — “vai, faz tudo quanto está no teu coração, porque o Senhor é contigo”. Naquela mesma noite, Deus o corrigiu: não era isso. Ele voltou e desdisse.',
+  voz:'Natã recebe a palavra à noite (2Sm 7:4) e a entrega mesmo quando contradiz o que ele próprio havia dito no dia anterior. Sua maior arma é a parábola: em vez de acusar diretamente, conta a história do cordeirinho do pobre, deixa o rei julgar o caso e então aplica a sentença sobre ele. É a técnica profética de fazer o ouvinte condenar a si mesmo — a mesma que Jesus usaria séculos depois.',
+  mensagem:['A aliança davídica: “o teu trono será firmado para sempre” (7:16) — a raiz de toda esperança messiânica.','Deus não precisa de casa; ele constrói casa (dinastia) para quem ama.','Pecado escondido de rei nenhum é invisível: “por que desprezaste a palavra do Senhor?” (12:9).','O arrependimento traz perdão imediato, mas não anula as consequências (12:13-14).'],
+  cristo:'A promessa de 2 Samuel 7 — um descendente de Davi cujo trono duraria para sempre — é o eixo de toda a expectativa messiânica. O anjo a retoma literalmente diante de Maria: “Deus lhe dará o trono de Davi, seu pai... e o seu reino não terá fim” (Lc 1:32-33). Natã aparece, aliás, na genealogia de Jesus em Lucas — pelo filho de Davi com esse nome.',
+  hoje:'Coragem profética não é grosseria. Natã confrontou um rei capaz de matá-lo, mas o fez com sabedoria, respeito e uma história bem contada. Confrontar bem é um dom que se cultiva.',
+  versiculos:[{ref:'2 Samuel 7:16',t:'A tua casa e o teu reino serão firmados para sempre diante de ti.'},{ref:'2 Samuel 12:13',t:'Pequei contra o Senhor. E disse Natã a Davi: Também o Senhor traspassou o teu pecado; não morrerás.'},{ref:'1 Reis 1:11',t:'Não ouviste que Adonias reina?'}],
+  curiosidade:'Natã errou uma vez — e o registro do erro ficou na Bíblia. Um profeta verdadeiro pode dar um conselho piedoso que não é revelação; a diferença é que ele volta atrás quando Deus o corrige.'
+},
+{
+  id:'aias', nome:'Aías, o silonita', sig:'“irmão do Senhor” (Achiyah)', era:'corte',
+  periodo:'c. 935–910 a.C.', onde:'Siló', publico:'Jeroboão e a casa real do Norte', livro:'—  (profecias citadas em 2Cr 9:29)',
+  resumo:'Rasgou o próprio manto em doze pedaços e dividiu o reino de Salomão pela palavra.',
+  modos:['palavra','ato'],
+  epigrafe:{t:'Toma para ti os dez pedaços, porque assim diz o Senhor: Eis que rasgarei o reino da mão de Salomão.', ref:'1 Reis 11:31'},
+  quem:'Profeta de Siló, a antiga cidade do tabernáculo. Atuou no fim do reinado de Salomão e no de Jeroboão I. Nos últimos anos estava cego pela idade — mas enxergava melhor do que a rainha que tentou enganá-lo.',
+  chamado:'Sem relato. Aparece no caminho, fora da cidade, encontrando Jeroboão sozinho, com um manto novo nas mãos — cena preparada para um sinal.',
+  voz:'Aías é o profeta do ato simbólico político: rasga o manto novo em doze partes e entrega dez a Jeroboão, anunciando a divisão do reino. Anos depois, cego, recebe da parte de Deus a identidade da visitante disfarçada antes de ela entrar: “por que te disfarças? eu sou enviado a ti com duras novas”. A revelação lhe supre o que os olhos já não davam.',
+  mensagem:['Deus levanta e derruba reinos por causa da idolatria, não por política.','A promessa condicional: “se ouvires... edificar-te-ei uma casa firme” — Jeroboão recebeu a mesma oferta feita a Davi e a desperdiçou.','Deus enxerga o pouco de bom que há numa casa condenada: só o menino Abias teve sepultura, “porque se achou nele coisa boa para com o Senhor” (14:13).'],
+  sinais:['O manto novo rasgado em doze pedaços diante de Jeroboão (1Rs 11:29-31).'],
+  cristo:'A divisão do reino prepara o cenário para a promessa de reunificação: “farei deles uma nação... e um rei será rei de todos eles” (Ez 37:22), cumprida em Cristo, que derruba a parede de separação (Ef 2:14).',
+  hoje:'Receber uma promessa não garante mantê-la. Jeroboão foi escolhido por Deus e ainda assim construiu bezerros de ouro por medo de perder o povo.',
+  versiculos:[{ref:'1 Reis 11:38',t:'Se ouvires tudo o que eu te mandar... edificar-te-ei uma casa firme.'},{ref:'1 Reis 14:6',t:'Entra, mulher de Jeroboão; por que te disfarças assim?'},{ref:'1 Reis 14:13',t:'Só nele se achou coisa boa para com o Senhor Deus de Israel.'}],
+  curiosidade:'Aías anunciou o reino a Jeroboão e depois anunciou a ruína da casa dele. O mesmo profeta que entrega a promessa pode ser o que cobra a conta.'
+},
+{
+  id:'semaias', nome:'Semaías', sig:'“o Senhor ouviu” (Shemayah)', era:'corte',
+  periodo:'c. 930–915 a.C.', onde:'Jerusalém', publico:'Roboão e os príncipes de Judá', livro:'—  (registros citados em 2Cr 12:15)',
+  resumo:'Evitou uma guerra civil com uma frase — e, anos depois, transformou uma invasão em arrependimento.',
+  modos:['palavra'],
+  epigrafe:{t:'Não subireis nem pelejareis contra vossos irmãos... porque isto vem de mim.', ref:'1 Reis 12:24'},
+  quem:'Chamado “homem de Deus” e “profeta”, atuou no reinado de Roboão, filho de Salomão. Registrou também a história do período — os seus escritos são citados como fonte pelo Cronista.',
+  chamado:'Sem relato. Entra em cena no instante em que Roboão reunia 180 mil homens para retomar à força as dez tribos: a palavra do Senhor chega a tempo de desarmar um exército.',
+  voz:'Palavra direta, curta e decisiva, sempre em momento crítico. Na invasão de Sisaque, ele traz o diagnóstico em uma frase — “vós me deixastes a mim, pelo que eu também vos deixei nas mãos de Sisaque” — e, quando os príncipes se humilham, recebe imediatamente uma segunda palavra suavizando o juízo. É um dos exemplos mais claros de que o arrependimento altera o desfecho anunciado.',
+  mensagem:['Nem toda causa justa deve ser lutada: “isto vem de mim”.','Abandono gera abandono; a lógica do juízo é reflexiva.','A humilhação sincera muda a sentença: “humilharam-se, não os destruirei” (2Cr 12:7).'],
+  cristo:'A misericórdia que responde à humilhação antecipa o evangelho: “o sacrifício agradável a Deus é o espírito quebrantado” (Sl 51:17).',
+  hoje:'Nem toda batalha que você pode vencer deve ser travada. Às vezes a ordem de Deus é simplesmente “volte para casa”.',
+  versiculos:[{ref:'2 Crônicas 12:5',t:'Vós me deixastes a mim, pelo que eu também vos deixei.'},{ref:'2 Crônicas 12:7',t:'Humilharam-se, não os destruirei.'},{ref:'1 Reis 12:24',t:'Então ouviram a palavra do Senhor, e voltaram.'}],
+  curiosidade:'Um exército de 180 mil homens desmobilizado por uma única frase profética — e, o mais raro, todos obedeceram.'
+},
+{
+  id:'ido', nome:'Ido, o vidente', sig:'“no tempo determinado” (Iddo)', era:'corte',
+  periodo:'c. 930–910 a.C.', onde:'Judá', publico:'Salomão, Jeroboão e Abias', livro:'—  (visões e comentário citados em 2Cr 9:29; 12:15; 13:22)',
+  resumo:'Um vidente-historiador: escreveu as crônicas proféticas de três reis.',
+  modos:['visao','palavra'],
+  epigrafe:{t:'Nas visões de Ido, o vidente, acerca de Jeroboão, filho de Nebate.', ref:'2 Crônicas 9:29'},
+  quem:'Vidente citado três vezes pelo Cronista como fonte documental — “o livro de Ido”, “as visões de Ido”, “o comentário do profeta Ido”. Nenhuma fala sua foi preservada; preservou-se a sua função: registrar por escrito o que Deus fazia na história.',
+  chamado:'Não registrado.',
+  voz:'Ido representa uma faceta pouco lembrada do ofício: o profeta como historiador. A revelação, nele, não aparece como oráculo isolado, mas como leitura teológica dos acontecimentos — a habilidade de olhar para reis, guerras e sucessões e enxergar ali a mão de Deus.',
+  mensagem:['A história tem autor: registrar os feitos de Deus é tarefa profética.','A memória é defesa contra a idolatria — Israel esquecia e recaía.'],
+  cristo:'Boa parte do Antigo Testamento chamada de “Profetas Anteriores” pelos judeus (Josué, Juízes, Samuel, Reis) é exatamente isso: história escrita por profetas, apontando para o Rei que viria.',
+  hoje:'Escrever o que Deus fez é ministério. O que não é registrado, uma geração esquece.',
+  versiculos:[{ref:'2 Crônicas 12:15',t:'Nas palavras de Semaías, o profeta, e de Ido, o vidente, nos registros das genealogias.'},{ref:'2 Crônicas 13:22',t:'Está escrito no comentário do profeta Ido.'}],
+  curiosidade:'O profeta Zacarias, um dos Doze, é apresentado como “filho de Baraquias, filho de Ido” (Zc 1:1) — provavelmente descendente desta mesma família profética.'
+},
+{
+  id:'azarias', nome:'Azarias, filho de Odede', sig:'“o Senhor ajudou” (Azaryah)', era:'corte',
+  periodo:'c. 895 a.C.', onde:'Judá', publico:'o rei Asa e todo o povo', livro:'—  (2 Crônicas 15)',
+  resumo:'Uma única mensagem que desencadeou a maior reforma espiritual do reinado de Asa.',
+  modos:['espirito','palavra'],
+  epigrafe:{t:'O Senhor está convosco, enquanto vós estais com ele; e se o buscardes, o achareis; porém se o deixardes, ele vos deixará.', ref:'2 Crônicas 15:2'},
+  quem:'Profeta de Judá, filho de Odede, conhecido por um só discurso — pronunciado diante do rei Asa quando este voltava vitorioso de uma batalha contra um exército gigantesco.',
+  chamado:'“Veio o Espírito de Deus sobre Azarias” — a fórmula que, nas Crônicas, marca a irrupção profética repentina, sem carreira nem escola.',
+  voz:'A revelação chega pelo Espírito que vem sobre ele e o lança à frente do rei no momento exato: não na derrota, mas na vitória, quando o coração está mais sujeito ao orgulho. A mensagem combina princípio teológico (buscar e achar) com leitura da história de Israel (“muitos dias esteve Israel sem o verdadeiro Deus”).',
+  mensagem:['Presença de Deus é relacional e recíproca: buscai, e achareis.','Vitória é a hora mais perigosa: é quando se precisa ouvir “esforçai-vos, e não desfaleçam as vossas mãos”.','Reforma verdadeira começa removendo os ídolos e restaurando o altar.'],
+  cristo:'“Buscai, e achareis” é retomado por Jesus como promessa permanente (Mt 7:7) e por Deus em Jeremias com uma condição de coração: “buscar-me-eis, e me achareis, quando me buscardes com todo o vosso coração” (Jr 29:13).',
+  hoje:'Depois de uma grande vitória, procure uma palavra que o mantenha dependente — não uma que o parabenize.',
+  versiculos:[{ref:'2 Crônicas 15:1',t:'Então veio o Espírito de Deus sobre Azarias, filho de Odede.'},{ref:'2 Crônicas 15:7',t:'Mas esforçai-vos, e não desfaleçam as vossas mãos; porque a vossa obra tem uma recompensa.'},{ref:'2 Crônicas 15:8',t:'Ouvindo Asa estas palavras... tomou ânimo, e lançou fora as abominações.'}],
+  curiosidade:'A mesma promessa desta profecia — “se o deixardes, ele vos deixará” — reaparece quase palavra por palavra na boca de Zacarias, filho de Joiada, uma geração depois. Judá foi avisado duas vezes.'
+},
+{
+  id:'hanani', nome:'Hanani, o vidente', sig:'“gracioso” (Hanani)', era:'corte',
+  periodo:'c. 880 a.C.', onde:'Judá', publico:'o rei Asa', livro:'—  (2 Crônicas 16)',
+  resumo:'Disse a verdade a um rei bom que havia envelhecido mal — e foi preso por isso.',
+  modos:['palavra','visao'],
+  epigrafe:{t:'Os olhos do Senhor passam por toda a terra, para mostrar-se forte para com aqueles cujo coração é perfeito para com ele.', ref:'2 Crônicas 16:9'},
+  quem:'Vidente de Judá, pai do profeta Jeú. Enfrentou Asa nos últimos anos do reinado, quando o rei que antes confiara em Deus contra um milhão de etíopes passou a comprar alianças militares com prata do templo.',
+  chamado:'Não registrado. Ele simplesmente “veio a Asa”.',
+  voz:'A palavra de Hanani é uma auditoria: relembra a vitória anterior, expõe a incoerência presente e anuncia a consequência (“daqui em diante haverá guerras contra ti”). A reação foi violenta — Asa o pôs na casa do tronco, e oprimiu parte do povo. O texto acrescenta um detalhe cruel: doente dos pés, o rei “não buscou ao Senhor, mas antes aos médicos”.',
+  mensagem:['Fé antiga não cobre incredulidade presente: cada crise exige nova confiança.','Deus procura ativamente corações íntegros para se mostrar forte por eles.','Perseguir o mensageiro não anula a mensagem.'],
+  cristo:'Os “olhos do Senhor que passam por toda a terra” reaparecem em Zacarias e no Apocalipse como os sete olhos do Cordeiro, enviados por toda a terra (Ap 5:6) — Deus continua procurando quem confie nele.',
+  hoje:'Quem começou bem pode terminar comprando soluções que antes recebia de graça. Confiança em Deus não é bagagem acumulada; é decisão renovada.',
+  versiculos:[{ref:'2 Crônicas 16:7',t:'Porquanto confiaste no rei da Síria, e não confiaste no Senhor teu Deus.'},{ref:'2 Crônicas 16:10',t:'Asa se indignou contra o vidente, e o meteu na casa do tronco.'},{ref:'2 Crônicas 16:12',t:'Contudo, na sua enfermidade não buscou ao Senhor, mas antes aos médicos.'}],
+  curiosidade:'2 Crônicas 16:9 é um dos versículos mais citados em pregações sobre integridade — e nasceu de uma repreensão que terminou com o pregador na cadeia.'
+},
+{
+  id:'jeuhanani', nome:'Jeú, filho de Hanani', sig:'“o Senhor é ele” (Yehu)', era:'corte',
+  periodo:'c. 885–850 a.C.', onde:'Israel e Judá', publico:'Baasa, rei de Israel, e Josafá, rei de Judá', livro:'—  (crônicas citadas em 2Cr 20:34)',
+  resumo:'Profetizou nos dois reinos e fez a pergunta que define alianças: “devias tu ajudar ao ímpio?”.',
+  modos:['palavra'],
+  epigrafe:{t:'Devias tu ajudar ao ímpio, e amar aqueles que odeiam ao Senhor?', ref:'2 Crônicas 19:2'},
+  quem:'Filho do vidente Hanani — uma família de profetas. Atuou por décadas: primeiro contra Baasa, no reino do Norte, depois diante de Josafá, em Judá. Escreveu registros históricos incorporados ao livro dos reis de Israel.',
+  chamado:'“Veio a palavra do Senhor a Jeú, filho de Hanani, contra Baasa.”',
+  voz:'Palavra do Senhor em forma de sentença dinástica. A cena mais marcante é o encontro com Josafá voltando vivo da batalha em que Acabe morreu: Jeú não o parabeniza pela sobrevivência — confronta a aliança que quase o matou, e ainda assim reconhece o bem que havia nele. Repreensão sem demolição.',
+  mensagem:['Alianças com quem odeia a Deus atraem ira, ainda que a intenção seja boa.','Deus vê o bem e o mal na mesma pessoa: “contudo boas coisas se acharam em ti” (2Cr 19:3).','Quem sobe pelo juízo pode cair pelo mesmo juízo: Baasa exterminou a casa de Jeroboão e recebeu a mesma sentença.'],
+  cristo:'A advertência sobre jugos desiguais é retomada por Paulo em 2 Coríntios 6:14 — a santidade da igreja passa por suas parcerias.',
+  hoje:'Verifique com quem você se associa antes de verificar o resultado. Uma parceria pode “dar certo” e ainda assim desagradar a Deus.',
+  versiculos:[{ref:'1 Reis 16:2',t:'Porquanto te levantei do pó, e te pus por chefe sobre o meu povo Israel.'},{ref:'2 Crônicas 19:3',t:'Boas coisas contudo se acharam em ti; porque tiraste os bosques da terra.'},{ref:'2 Crônicas 20:34',t:'As palavras de Jeú, filho de Hanani, das quais se fez menção no livro dos reis de Israel.'}],
+  curiosidade:'Hanani foi preso por Asa, rei de Judá; seu filho Jeú confrontou Baasa, rei de Israel, e depois Josafá, filho de Asa. Duas gerações de profetas confrontando duas gerações de reis.'
+},
+{
+  id:'jaaziel', nome:'Jaaziel', sig:'“Deus vê” (Yachaziel)', era:'corte',
+  periodo:'c. 853 a.C.', onde:'Jerusalém, no pátio do templo', publico:'Josafá e toda a congregação de Judá', livro:'—  (2 Crônicas 20)',
+  resumo:'A palavra veio no meio de um culto de jejum — e o exército venceu cantando.',
+  modos:['espirito','louvor','palavra'],
+  epigrafe:{t:'Não é vossa a peleja, senão de Deus.', ref:'2 Crônicas 20:15'},
+  quem:'Levita dos filhos de Asafe — músico do templo, não profeta de carreira. Estava na congregação quando Judá, cercado por três exércitos, se reuniu para jejuar e orar sob a liderança do rei Josafá.',
+  chamado:'“Veio o Espírito do Senhor no meio da congregação, sobre Jaaziel.” O chamado durou o tempo de uma mensagem: é a única vez que ele aparece na Bíblia.',
+  voz:'A revelação irrompe no contexto do jejum e do clamor coletivo, sobre um adorador. A palavra é extremamente prática: não temais, amanhã descei por Ziz, achá-los-eis no fim do vale, postai-vos e vede a salvação do Senhor. Josafá então põe os cantores à frente do exército — e a vitória acontece durante o louvor.',
+  mensagem:['A batalha é de Deus; o nosso papel muitas vezes é posicionar-nos e permanecer.','“Crede no Senhor vosso Deus, e estareis seguros; crede nos seus profetas, e prosperareis” (20:20).','Adoração é estratégia militar no Reino: os cantores foram na vanguarda.'],
+  cristo:'“Postai-vos, ficai parados, e vede a salvação do Senhor” é a lógica do evangelho: a vitória decisiva foi conquistada por outro, e nós entramos nela pela fé.',
+  hoje:'Nem todo problema é seu para resolver. Alguns são para você posicionar-se, obedecer ao próximo passo e adorar enquanto Deus age.',
+  versiculos:[{ref:'2 Crônicas 20:12',t:'Não sabemos o que faremos; porém os nossos olhos estão postos em ti.'},{ref:'2 Crônicas 20:17',t:'Nesta peleja não tereis que pelejar; postai-vos, ficai parados.'},{ref:'2 Crônicas 20:22',t:'E, ao tempo em que começaram a cantar e a louvar, o Senhor pôs emboscadas.'}],
+  curiosidade:'Jaaziel era músico, não profeta profissional. A maior palavra profética daquele reinado veio do coral, não do púlpito.'
+},
+{
+  id:'eliezer', nome:'Eliezer, de Maressa', sig:'“Deus é auxílio” (Eli‘ezer)', era:'corte',
+  periodo:'c. 850 a.C.', onde:'Maressa, Judá', publico:'o rei Josafá', livro:'—  (2 Crônicas 20:37)',
+  resumo:'Um versículo inteiro de ministério: anunciou o naufrágio de uma sociedade que não devia existir.',
+  modos:['palavra'],
+  epigrafe:{t:'Porquanto te aliaste com Acazias, o Senhor despedaçou as tuas obras.', ref:'2 Crônicas 20:37'},
+  quem:'Filho de Dodava, natural de Maressa. Aparece uma única vez na Bíblia, no fim do reinado de Josafá — que, mesmo depois de repreendido por Jeú, tornou a se associar a um rei ímpio, desta vez num empreendimento comercial marítimo.',
+  chamado:'Não registrado.',
+  voz:'Palavra de juízo curta e imediatamente verificada: os navios construídos em Eziom-Geber se quebraram e nunca chegaram a Társis. É o tipo de profecia cujo cumprimento veio rápido demais para permitir dúvida.',
+  mensagem:['O mesmo erro repetido recebe juízo mais severo.','Deus pode desfazer um negócio inteiro para preservar um coração.'],
+  cristo:'A quebra dos navios é uma misericórdia disfarçada: Deus prefere despedaçar um projeto a perder um homem — princípio que Paulo aplica em 1 Coríntios 3:15.',
+  hoje:'Se um projeto seu vive naufragando, vale perguntar não só “o que faltou de estratégia?”, mas “com quem eu me aliei?”.',
+  versiculos:[{ref:'2 Crônicas 20:35',t:'Depois disto Josafá, rei de Judá, se aliou com Acazias, rei de Israel, que procedeu iniquamente.'},{ref:'2 Crônicas 20:37',t:'E os navios se quebraram, e não puderam ir a Társis.'}],
+  curiosidade:'Josafá foi um dos melhores reis de Judá e mesmo assim errou três vezes na mesma coisa: alianças com a casa de Acabe. Bons homens têm pontos cegos crônicos.'
+},
+{
+  id:'zacariasjoiada', nome:'Zacarias, filho de Joiada', sig:'“o Senhor se lembrou” (Zekaryah)', era:'corte',
+  periodo:'c. 800 a.C.', onde:'pátio da casa do Senhor, Jerusalém', publico:'o rei Joás e os príncipes de Judá', livro:'—  (2 Crônicas 24)',
+  resumo:'Apedrejado no pátio do templo pelo rei que seu pai havia salvado.',
+  modos:['espirito','palavra'],
+  epigrafe:{t:'O Senhor o verá, e o requererá.', ref:'2 Crônicas 24:22'},
+  quem:'Sacerdote e profeta, filho de Joiada — o sumo sacerdote que escondeu o menino Joás de Atalia, o coroou aos sete anos e guiou o reino durante décadas. Quando Joiada morreu, os príncipes seduziram o rei ao culto dos ídolos, e Zacarias se levantou contra a apostasia.',
+  chamado:'“O Espírito de Deus revestiu a Zacarias” — a expressão hebraica é literalmente “vestiu-se de Zacarias”, como quem veste uma roupa. Não é o homem que toma o Espírito; é o Espírito que toma o homem.',
+  voz:'A revelação vem por revestimento do Espírito, no meio do povo, e produz uma pergunta direta: “por que transgredis os mandamentos do Senhor?”. Por ordem do rei, foi apedrejado ali mesmo, entre o altar e o templo. Suas últimas palavras não foram um pedido de vingança pessoal, mas a entrega do caso ao Juiz: “o Senhor o verá, e o requererá”.',
+  mensagem:['Ingratidão é uma forma de apostasia: Joás matou o filho de quem lhe deu a vida e o trono.','Deus envia profetas “para os fazer tornar ao Senhor” — o juízo só vem depois da recusa (24:19).','Sangue derramado por causa da verdade clama e é cobrado.'],
+  cristo:'Jesus fecha a conta da história de Israel citando este episódio: “desde o sangue de Abel até ao sangue de Zacarias, que foi morto entre o altar e o templo” (Lc 11:51) — do primeiro ao último mártir na ordem do cânon hebraico, em que Crônicas é o último livro.',
+  hoje:'Nem toda perseguição vem de fora. A morte deste profeta foi decidida dentro do templo, por gente religiosa.',
+  versiculos:[{ref:'2 Crônicas 24:20',t:'Por que transgredis os mandamentos do Senhor? Porquanto deixastes ao Senhor, também ele vos deixará.'},{ref:'2 Crônicas 24:22',t:'Assim o rei Joás não se lembrou da beneficência que seu pai lhe fizera.'},{ref:'Mateus 23:35',t:'Sobre vós caia todo o sangue justo derramado sobre a terra.'}],
+  curiosidade:'Na Bíblia hebraica, 2 Crônicas é o último livro. Quando Jesus diz “de Abel a Zacarias”, ele está dizendo “do primeiro ao último mártir da Escritura” — de Gênesis a Crônicas.'
+},
+{
+  id:'hulda', nome:'Hulda', sig:'“doninha” ou “toupeira” (Chuldah)', era:'corte',
+  periodo:'c. 622 a.C.', onde:'Jerusalém, no bairro novo (Misné)', publico:'o rei Josias, por meio do sumo sacerdote', livro:'—  (2 Reis 22; 2 Crônicas 34)',
+  resumo:'A profetisa que autenticou o livro perdido da Lei e desencadeou a última reforma de Judá.',
+  modos:['palavra'],
+  epigrafe:{t:'Assim diz o Senhor Deus de Israel: Dizei ao homem que vos enviou a mim...', ref:'2 Reis 22:15'},
+  quem:'Mulher de Salum, guarda das vestimentas do templo; morava na segunda parte da cidade, o bairro novo de Jerusalém. Vivia em plena atividade profética na mesma época de Jeremias e Sofonias — e foi a ela que o sumo sacerdote Hilquias e os oficiais do rei foram consultar.',
+  chamado:'Não registrado. Ela já é uma autoridade reconhecida quando a delegação real bate à sua porta.',
+  voz:'Hulda recebe a palavra ao ser consultada — a revelação vem em resposta a uma pergunta concreta. Sua resposta se divide em duas partes: para a nação, a confirmação do juízo escrito no livro; para o rei, uma palavra pessoal de misericórdia — “porquanto o teu coração se enterneceu... tu serás recolhido à tua sepultura em paz”. Ela não suaviza o juízo por respeito ao rei, nem esconde a graça por rigor teológico.',
+  mensagem:['A Palavra encontrada precisa ser obedecida, não apenas arquivada.','Coração enternecido e humilhação alteram o tempo do juízo.','Deus responde a quem pergunta com sinceridade.'],
+  cristo:'A reforma de Josias, desencadeada por essa profecia, culminou na maior Páscoa desde os dias dos juízes (2Rs 23:22) — apontando para a Páscoa definitiva do Cordeiro.',
+  hoje:'Reforma sempre começa com um texto lido a sério. Josias rasgou as vestes porque entendeu que estavam vivendo fora do que estava escrito.',
+  versiculos:[{ref:'2 Reis 22:13',t:'Grande é o furor do Senhor... porquanto nossos pais não deram ouvidos às palavras deste livro.'},{ref:'2 Reis 22:19',t:'Porquanto o teu coração se enterneceu, e te humilhaste perante o Senhor.'},{ref:'2 Reis 23:25',t:'E antes dele não houve rei semelhante, que se convertesse ao Senhor com todo o seu coração.'}],
+  curiosidade:'Havia dois grandes profetas homens ativos em Jerusalém naquele momento — Jeremias e Sofonias — e a corte foi consultar Hulda. O primeiro parecer oficial sobre a canonicidade de um livro bíblico foi dado por uma mulher.'
+},
+{
+  id:'urias', nome:'Urias, filho de Semaías', sig:'“o Senhor é minha luz” (Uriyah)', era:'corte',
+  periodo:'c. 605 a.C.', onde:'Quiriate-Jearim → Egito', publico:'Jerusalém, no reinado de Jeoaquim', livro:'—  (Jeremias 26:20-23)',
+  resumo:'Profetizou o mesmo que Jeremias, fugiu, foi capturado no Egito e executado pelo rei.',
+  modos:['palavra'],
+  epigrafe:{t:'E profetizou contra esta cidade, e contra esta terra, conforme todas as palavras de Jeremias.', ref:'Jeremias 26:20'},
+  quem:'Profeta de Quiriate-Jearim, contemporâneo e companheiro de mensagem de Jeremias. Sua história é contada de passagem, dentro do julgamento de Jeremias, como argumento dos que queriam a morte deste.',
+  chamado:'Não registrado.',
+  voz:'A mesma palavra que Jeremias recebia — o texto faz questão de dizer “conforme todas as palavras de Jeremias”. Dois profetas independentes, uma só mensagem: a confirmação por múltiplas testemunhas.',
+  mensagem:['Fidelidade profética pode custar a vida — e Deus não garante escape a todos.','Fugir do rei não salvou: só a mão de Deus livra (Jr 26:24 mostra que Jeremias foi protegido por Aicã).'],
+  cristo:'O corpo de Urias foi lançado “nas sepulturas dos filhos do povo”, sem honra. Cristo também foi contado entre os transgressores — e a Escritura registra o desprezo para que ninguém pense que a fidelidade é sempre recompensada nesta vida.',
+  hoje:'Nem todo servo fiel tem final feliz na terra. Hebreus 11 divide os heróis da fé entre os que escaparam e os que não escaparam — e chama ambos de fiéis.',
+  versiculos:[{ref:'Jeremias 26:21',t:'Ouvindo-o o rei Jeoaquim... procurou matá-lo; mas Urias, ouvindo isso, temeu, e fugiu.'},{ref:'Jeremias 26:23',t:'Feriu-o à espada, e lançou o seu cadáver nas sepulturas dos filhos do povo.'},{ref:'Hebreus 11:36-38',t:'Outros experimentaram escárnios e açoites, e até cadeias e prisões.'}],
+  curiosidade:'A morte de Urias foi usada como jurisprudência para tentar condenar Jeremias. Mas Jeremias foi poupado — mesma mensagem, desfechos opostos.'
+},
+{
+  id:'homemjuda', nome:'O homem de Deus de Judá', sig:'profeta anônimo', era:'norte',
+  periodo:'c. 930 a.C.', onde:'Betel', publico:'Jeroboão I e o altar do Norte', livro:'—  (1 Reis 13)',
+  resumo:'Profetizou com poder, e morreu por acreditar numa “nova revelação” que contradizia a primeira.',
+  modos:['palavra'],
+  epigrafe:{t:'Ó altar, altar! Assim diz o Senhor: Eis que um filho nascerá à casa de Davi, cujo nome será Josias.', ref:'1 Reis 13:2'},
+  quem:'Profeta sem nome, enviado de Judá a Betel no exato dia em que Jeroboão inaugurava o culto ao bezerro de ouro. A sua história é uma das mais perturbadoras da Bíblia — e a mais importante para quem quer aprender a discernir a voz de Deus.',
+  chamado:'Recebeu uma missão pontual com três ordens explícitas: falar contra o altar, não comer pão nem beber água naquele lugar e não voltar pelo mesmo caminho.',
+  voz:'A revelação inicial foi de altíssima precisão: nomeou Josias trezentos anos antes do nascimento dele, e veio acompanhada de dois sinais imediatos — o altar fendido e a mão do rei ressequida e depois restaurada. O drama veio depois: um profeta velho de Betel o alcançou e disse “também eu sou profeta como tu, e um anjo me falou por ordem do Senhor” — e mentiu. Ele voltou, comeu, e foi morto por um leão no caminho. O leão não devorou o corpo nem tocou no jumento: o sinal deixava claro que aquilo era juízo, não acidente.',
+  mensagem:['Uma palavra nova que contradiz uma ordem clara já recebida deve ser rejeitada — mesmo que venha de um profeta, mesmo que invoque um anjo.','O poder da manifestação não protege o portador da desobediência.','Deus cumpre a sua palavra: Josias, séculos depois, queimou ossos sobre aquele altar exatamente como fora dito (2Rs 23:16-18).'],
+  sinais:['O altar fendido e a cinza derramada.','A mão do rei ressequida e restaurada mediante oração do profeta.'],
+  cristo:'Paulo dá a regra permanente que este episódio ilustra: “ainda que nós mesmos ou um anjo do céu vos anuncie outro evangelho... seja anátema” (Gl 1:8).',
+  hoje:'Se alguém lhe traz uma palavra que desfaz uma ordem clara de Deus, o problema não é a sua fé — é a palavra. Autoridade espiritual alguma revoga a Escritura.',
+  versiculos:[{ref:'1 Reis 13:9',t:'Não comerás pão, nem beberás água, nem voltarás pelo caminho por que foste.'},{ref:'1 Reis 13:18',t:'Também eu sou profeta como tu... porém mentiu-lhe.'},{ref:'2 Reis 23:17',t:'É a sepultura do homem de Deus que veio de Judá, e que apregoou estas coisas.'}],
+  curiosidade:'O velho profeta que o enganou pediu para ser sepultado no mesmo túmulo — e essa ossada compartilhada preservou os dois quando Josias queimou os ossos de todos os outros sacerdotes daquele lugar.'
+},
+{
+  id:'elias', nome:'Elias', sig:'“o Senhor é meu Deus” (Eliyahu)', era:'norte',
+  periodo:'c. 870–850 a.C.', onde:'Tisbe de Gileade, Samaria, Carmelo, Horebe', publico:'Acabe, Jezabel e todo o Israel do Norte', livro:'—  (1 Reis 17–2 Reis 2)',
+  resumo:'O profeta de fogo que descobriu Deus num sussurro.',
+  modos:['palavra','voz','anjo','ato'],
+  epigrafe:{t:'Até quando coxeareis entre dois pensamentos? Se o Senhor é Deus, segui-o.', ref:'1 Reis 18:21'},
+  quem:'Tisbita, dos moradores de Gileade — região rústica, do outro lado do Jordão. Vestia pele e um cinto de couro. Apareceu do nada diante do rei mais idólatra de Israel e sumiu num redemoinho: não há registro do seu nascimento nem da sua morte. Tiago faz questão de lembrar que era “homem sujeito às mesmas paixões que nós”.',
+  chamado:'Não há relato de chamado — a Bíblia o apresenta já em plena autoridade: “Vive o Senhor Deus de Israel, em cuja presença estou, que nestes anos nem orvalho nem chuva haverá, senão segundo a minha palavra”. A expressão “em cuja presença estou” define o segredo do seu ministério: ele se via, antes de tudo, como servo de pé diante de Deus.',
+  voz:'Elias recebe a palavra do Senhor em ordens sucessivas e concretas — “vai”, “esconde-te”, “levanta-te”, “apresenta-te”. Também é ministrado por um anjo, que o alimenta duas vezes no deserto. Mas a lição decisiva veio em Horebe: depois do vento, do terremoto e do fogo, Deus estava na voz mansa e delicada. O homem que chamou fogo do céu precisou aprender a reconhecer Deus num sussurro — e a receber cuidado (comida, água, sono) antes de receber nova missão.',
+  mensagem:['Não há neutralidade: ou o Senhor é Deus, ou Baal é.','A oração de um justo é poderosa: fechou e abriu o céu por três anos e meio (Tg 5:17-18).','Deus cuida do profeta deprimido com comida, descanso, perguntas e companhia — não com repreensão.','“Ainda deixei sete mil em Israel”: você nunca está tão sozinho quanto pensa.'],
+  sinais:['Fogo do céu sobre o sacrifício encharcado no Carmelo.','A ressurreição do filho da viúva de Sarepta — o primeiro morto ressuscitado na Bíblia.','A separação do Jordão com o manto enrolado.'],
+  cristo:'Elias aparece com Moisés no monte da transfiguração, falando com Jesus. Malaquias promete o retorno de “Elias” antes do grande dia do Senhor, e Jesus identifica esse cumprimento em João Batista (Mt 11:14; 17:12).',
+  hoje:'Depois da maior vitória pode vir o maior colapso. Se você está no seu deserto de junípero, comece por onde Deus começou com Elias: coma, durma e ouça de novo.',
+  versiculos:[{ref:'1 Reis 18:37',t:'Responde-me, Senhor, responde-me, para que este povo conheça que tu és o Senhor Deus.'},{ref:'1 Reis 19:12',t:'E depois do fogo uma voz mansa e delicada.'},{ref:'Tiago 5:17',t:'Elias era homem sujeito às mesmas paixões que nós.'}],
+  curiosidade:'Elias e Enoque são os dois únicos homens da Bíblia que não morreram. E Elias, que subiu ao céu num carro de fogo, é o mesmo que pouco antes havia pedido a Deus para morrer.'
+},
+{
+  id:'eliseu', nome:'Eliseu', sig:'“Deus é salvação” (Elisha)', era:'norte',
+  periodo:'c. 850–795 a.C.', onde:'Abel-Meolá, Gilgal, Jericó, Samaria, Dotã', publico:'Israel do Norte, seus reis e o povo comum', livro:'—  (1 Reis 19–2 Reis 13)',
+  resumo:'Pediu porção dobrada e passou a vida fazendo milagres para gente comum.',
+  modos:['palavra','visao','louvor','ato'],
+  epigrafe:{t:'Peço-te que haja porção dobrada do teu espírito sobre mim.', ref:'2 Reis 2:9'},
+  quem:'Filho de Safate, lavrador abastado — arava com doze juntas de bois quando Elias passou. Ao ser chamado, matou a junta, queimou os instrumentos de trabalho e cozinhou a carne para o povo: destruiu a possibilidade de voltar atrás. Serviu Elias por anos como aprendiz (“que deitava água sobre as mãos de Elias”) antes de ter ministério próprio.',
+  chamado:'Elias passou e lançou o manto sobre ele. Nenhuma palavra registrada, só um gesto. Eliseu pediu para se despedir dos pais, e recebeu uma resposta enigmática: “vai, volta; que te fiz eu?”. Voltou, cortou os laços e seguiu.',
+  voz:'Eliseu recebe revelação de vários modos, e um deles é raríssimo na Bíblia: pela música. Em 2 Reis 3:15 ele pede “trazei-me um music” — e, enquanto o músico tocava, “a mão do Senhor veio sobre ele”. Também enxerga o invisível (os montes cheios de cavalos e carros de fogo em Dotã), sabe o que se passa longe dele (“não foi contigo o meu coração?”, a Geazi) e conhece as conversas do rei da Síria em seu quarto de dormir.',
+  mensagem:['Ministério começa com renúncia visível: bois mortos, arados queimados.','Deus se importa com problemas pequenos — um machado emprestado, uma panela envenenada, uma dívida de viúva.','“Mais são os que estão conosco do que os que estão com eles”: a realidade espiritual é maior que a visível.','A cura vem pelo caminho da humildade: Naamã precisou mergulhar sete vezes num rio que ele desprezava.'],
+  sinais:['As águas de Jericó curadas com sal.','O azeite da viúva multiplicado; o filho da sunamita ressuscitado.','O machado de ferro que flutuou; o exército sírio cegado e levado a Samaria — e depois alimentado, não morto.'],
+  cristo:'Os milagres de Eliseu antecipam o ministério de Jesus com impressionante paralelismo: multiplicação de pães (2Rs 4:42-44), cura de leproso, ressurreição de filho único, cuidado com estrangeiros. Jesus cita Naamã em Lucas 4:27 justamente para mostrar que a graça de Deus alcança os de fora.',
+  hoje:'Sirva antes de liderar. Eliseu foi por anos o homem que “deitava água nas mãos” de outro — e recebeu o dobro.',
+  versiculos:[{ref:'2 Reis 2:14',t:'Onde está o Senhor Deus de Elias?'},{ref:'2 Reis 3:15',t:'E sucedeu que, tocando o músico, veio sobre ele a mão do Senhor.'},{ref:'2 Reis 6:17',t:'Senhor, peço-te que lhe abras os olhos para que veja.'}],
+  curiosidade:'O poder sobre Eliseu não cessou com a morte: um cadáver lançado às pressas em sua sepultura tocou nos seus ossos e o homem reviveu (2Rs 13:21). É o único milagre póstumo registrado na Bíblia.'
+},
+{
+  id:'micaias', nome:'Micaías, filho de Inlá', sig:'“quem é como o Senhor?” (Mikayehu)', era:'norte',
+  periodo:'c. 853 a.C.', onde:'Samaria', publico:'Acabe, rei de Israel, e Josafá, rei de Judá', livro:'—  (1 Reis 22; 2 Crônicas 18)',
+  resumo:'Um profeta contra quatrocentos — e o único que tinha razão.',
+  modos:['visao','palavra'],
+  epigrafe:{t:'Vive o Senhor que o que o Senhor me disser, isso falarei.', ref:'1 Reis 22:14'},
+  quem:'Profeta de Israel odiado por Acabe justamente por sua fidelidade: “há ainda um homem por quem podemos consultar ao Senhor; porém eu o odeio, porque nunca profetiza de mim o que é bom”. Estava provavelmente já detido ou marginalizado quando foi chamado.',
+  chamado:'Não registrado. Ele entra em cena vindo de fora do círculo oficial, pressionado pelo mensageiro do rei a “falar como os outros”.',
+  voz:'Micaías recebe visão — e uma visão espantosa: o concílio celestial, com o Senhor assentado no trono e o exército do céu à sua direita e à sua esquerda, deliberando sobre a queda de Acabe, até que um espírito se oferece para ser “espírito de mentira na boca de todos os seus profetas”. É uma das cenas mais transparentes da Bíblia sobre como Deus governa até o engano dos que se recusam a ouvir a verdade. Antes disso, ele responde com ironia — repete o discurso dos falsos profetas até o rei exigir a verdade.',
+  mensagem:['Maioria não é critério de verdade: quatrocentos profetas erraram juntos.','Quem se recusa a ouvir a verdade acaba entregue à mentira que prefere (2Ts 2:11).','“Se tu voltares em paz, o Senhor não tem falado por mim” — o profeta verdadeiro aposta a própria credibilidade no cumprimento.'],
+  cristo:'“Vi todo o Israel disperso pelos montes, como ovelhas que não têm pastor” é a mesma compaixão que Jesus sentiria diante das multidões (Mt 9:36) — e a razão pela qual ele se apresenta como o Bom Pastor.',
+  hoje:'Se todos ao seu redor estão dizendo exatamente o que você quer ouvir, procure o que foi excluído da reunião.',
+  versiculos:[{ref:'1 Reis 22:17',t:'Vi todo o Israel disperso pelos montes, como ovelhas que não têm pastor.'},{ref:'1 Reis 22:22',t:'Sairei, e serei um espírito de mentira na boca de todos os seus profetas.'},{ref:'1 Reis 22:27',t:'Sustentai este com o pão de angústia, e com a água de amargura.'}],
+  curiosidade:'Acabe se disfarçou para escapar da profecia e mandou Josafá vestir as vestes reais. Uma flecha atirada “a esmo” encontrou a junta da armadura do rei disfarçado — não existe disfarce diante da palavra cumprida.'
+},
+{
+  id:'odede', nome:'Odede', sig:'“restaurador” (Oded)', era:'norte',
+  periodo:'c. 733 a.C.', onde:'Samaria', publico:'o exército vitorioso do reino do Norte', livro:'—  (2 Crônicas 28:9-15)',
+  resumo:'Deteve o exército na porta da cidade e obrigou vencedores a vestir, alimentar e libertar os seus prisioneiros.',
+  modos:['palavra'],
+  epigrafe:{t:'Vós matastes com uma raiva que chegou até aos céus.', ref:'2 Crônicas 28:9'},
+  quem:'Profeta do Senhor em Samaria, capital do reino do Norte, num dos períodos mais degradados da sua história. Aparece em sete versículos e produz um dos episódios mais surpreendentes do Antigo Testamento.',
+  chamado:'Não registrado. Ele simplesmente “saiu ao encontro do exército que vinha para Samaria” — 200 mil prisioneiros de Judá, entre eles mulheres e crianças, marchando para a escravidão.',
+  voz:'A palavra vem como denúncia moral imediata: Deus havia entregado Judá por causa do pecado, mas o vencedor excedeu a medida e agora era ele o culpado. O resultado é raríssimo na história: os chefes ouviram, os soldados soltaram os cativos, e homens designados nominalmente os vestiram, calçaram, alimentaram, ungiram os feridos, puseram os fracos em jumentos e os levaram de volta a Jericó.',
+  mensagem:['Instrumento de juízo não tem licença para a crueldade.','O pecado dos outros não justifica o seu: “não há também convosco culpas contra o Senhor?”.','Arrependimento verdadeiro se mede em ação concreta e reparação.'],
+  cristo:'Vestir, alimentar, ungir feridas e transportar o inimigo ferido até uma cidade — o próprio roteiro que Jesus usaria na parábola do bom samaritano (Lc 10:33-35), contada, aliás, a respeito de um samaritano.',
+  hoje:'Existe uma ira que “chega até aos céus” — a que passa da correção para a humilhação. Vencer uma discussão não autoriza destruir uma pessoa.',
+  versiculos:[{ref:'2 Crônicas 28:10',t:'Porventura não há também convosco culpas contra o Senhor vosso Deus?'},{ref:'2 Crônicas 28:13',t:'Não trareis aqui estes cativos.'},{ref:'2 Crônicas 28:15',t:'Vestiram todos os que dentre eles estavam nus... e os levaram a Jericó.'}],
+  curiosidade:'É o único caso registrado na Bíblia em que um exército inteiro devolve o butim de guerra por causa de um sermão.'
+},
+{
+  id:'isaias', nome:'Isaías', sig:'“o Senhor é salvação” (Yeshayahu)', era:'maiores',
+  periodo:'c. 740–681 a.C.', onde:'Jerusalém', publico:'Judá, Jerusalém e as nações', livro:'Isaías — 66 capítulos', reis:'Uzias, Jotão, Acaz e Ezequias', contemporaneos:'Miqueias, Oseias, Amós',
+  resumo:'O evangelista do Antigo Testamento: viu o trono, viu o Servo sofredor e viu os novos céus.',
+  modos:['visao','palavra','ato'],
+  epigrafe:{t:'A quem enviarei, e quem há de ir por nós? Então disse eu: Eis-me aqui, envia-me a mim.', ref:'Isaías 6:8'},
+  quem:'Filho de Amoz, provavelmente de família nobre, com acesso direto ao palácio: aconselhou reis, negociou crises internacionais e escreveu história oficial. Casado com uma mulher chamada “a profetisa”, teve pelo menos dois filhos cujos nomes eram sermões ambulantes: Sear-Jasube (“um resto voltará”) e Maher-Shalal-Hash-Baz (“apressando-se ao despojo”). Escreveu o livro mais citado pelo Novo Testamento depois dos Salmos.',
+  chamado:'“No ano em que morreu o rei Uzias, eu vi ao Senhor.” A visão do trono alto e sublime, os serafins clamando “santo, santo, santo”, os umbrais tremendo, a casa cheia de fumaça. Isaías se desfaz — “sou homem de lábios impuros” —, recebe a brasa do altar sobre a boca e responde voluntariamente ao chamado. É o relato de chamado mais completo da Bíblia.',
+  voz:'Isaías é sobretudo um vidente: o livro se abre com “a visão de Isaías, filho de Amoz, que ele teve a respeito de Judá”. Recebe a palavra em visões de trono, em oráculos contra as nações (“peso de Babilônia”, “peso do Egito”), em sinais dados aos reis — e uma vez em resposta a uma oração, quando a palavra veio a ele enquanto Ezequias ainda chorava, mandando-o voltar e anunciar quinze anos a mais de vida.',
+  mensagem:['A santidade de Deus como centro de tudo: ele é “o Santo de Israel”, título usado 25 vezes no livro.','Confiar em Deus, não em alianças com o Egito ou a Assíria: “na tranquilidade e na confiança estará a vossa força” (30:15).','O Servo sofredor que leva sobre si a iniquidade de todos nós (52:13–53:12).','Consolo e restauração: um resto voltará, e a glória do Senhor encherá a terra.'],
+  sinais:['Andou nu e descalço três anos como sinal contra a confiança no Egito (Is 20:2-3).','Os nomes dos seus filhos, dados por ordem de Deus como sinais públicos (8:18).','A sombra que retrocedeu dez graus no relógio de Acaz (38:8).'],
+  cristo:'Nenhum profeta o descreve com tanta precisão: a virgem que conceberá (7:14), o menino que é “Deus forte, Pai da eternidade” (9:6), o rebento do tronco de Jessé (11:1), a voz que clama no deserto (40:3), o Servo ferido pelas nossas transgressões (53:5) e o ungido para pregar boas-novas aos mansos — texto que Jesus leu em Nazaré e declarou cumprido naquele dia (Lc 4:18-21).',
+  hoje:'Se você quer ser enviado, comece pedindo para ver. Ninguém diz “eis-me aqui” de verdade antes de dizer “ai de mim”.',
+  versiculos:[{ref:'Isaías 6:3',t:'Santo, Santo, Santo é o Senhor dos Exércitos; toda a terra está cheia da sua glória.'},{ref:'Isaías 53:5',t:'Ele foi ferido pelas nossas transgressões, e moído pelas nossas iniquidades.'},{ref:'Isaías 40:31',t:'Mas os que esperam no Senhor renovarão as suas forças.'}],
+  curiosidade:'A tradição judaica afirma que Isaías foi serrado ao meio por ordem de Manassés — o que explicaria a menção de Hebreus 11:37 aos que foram “serrados”. O grande rolo de Isaías encontrado em Qumrã, mil anos mais antigo que os manuscritos então conhecidos, confirmou a fidelidade da transmissão do texto.'
+},
+{
+  id:'jeremias', nome:'Jeremias', sig:'“o Senhor exalta / estabelece” (Yirmeyahu)', era:'maiores',
+  periodo:'c. 627–580 a.C.', onde:'Anatote, Jerusalém, Egito', publico:'Judá, nos seus últimos quarenta anos', livro:'Jeremias (52 capítulos) e Lamentações', reis:'Josias, Jeoacaz, Jeoaquim, Joaquim e Zedequias', contemporaneos:'Sofonias, Habacuque, Hulda, Ezequiel, Daniel',
+  resumo:'O profeta chorão: pregou quarenta anos sem ver um só fruto e viu a cidade cair como havia anunciado.',
+  modos:['palavra','visao','ato'],
+  epigrafe:{t:'Antes que te formasse no ventre te conheci, e antes que saísses da madre, te santifiquei; às nações te dei por profeta.', ref:'Jeremias 1:5'},
+  quem:'Sacerdote de Anatote, aldeia a poucos quilômetros de Jerusalém, chamado ainda muito jovem. Deus o proibiu de casar e de ter filhos, como sinal do tempo terrível que viria. Foi açoitado, posto no tronco, jogado numa cisterna de lama, acusado de traição e levado à força para o Egito. Escreveu as Lamentações sobre as ruínas da cidade que amava.',
+  chamado:'“Ah, Senhor Deus! Eis que não sei falar, porque não passo de uma criança.” Deus responde tocando-lhe a boca — “eis que ponho as minhas palavras na tua boca” — e o comissiona “para arrancar e derribar, para destruir e arruinar, para edificar e plantar”: quatro verbos de demolição e dois de construção, na ordem exata do seu ministério.',
+  voz:'Logo após o chamado, Deus lhe faz duas perguntas visuais: “que vês?” — uma vara de amendoeira (shaqed) e uma panela ao fogo. E responde com um trocadilho intraduzível: “bem viste, porque eu velo (shoqed) sobre a minha palavra para cumpri-la”. Jeremias recebe visões simples, tiradas do cotidiano, e oráculos longos; mas o traço mais singular é a intimidade conflituosa: ele reclama, acusa Deus de tê-lo persuadido, ameaça calar-se — e descobre que a palavra vira “fogo ardente encerrado nos ossos”. Nenhum profeta expôs tanto a própria alma.',
+  mensagem:['O coração humano é “enganoso mais do que todas as coisas” — o problema não é externo (17:9).','Religião de fachada não salva: “templo do Senhor, templo do Senhor” virou slogan vazio (7:4).','Submeter-se ao juízo é o caminho da vida: render-se à Babilônia era obedecer a Deus.','A Nova Aliança: “porei a minha lei no seu interior, e a escreverei no seu coração” (31:33).'],
+  sinais:['O cinto de linho escondido junto ao Eufrates até apodrecer (Jr 13).','A visita à casa do oleiro e a botija quebrada diante dos anciãos (Jr 18–19).','Os canzis de madeira e depois de ferro sobre o pescoço (Jr 27–28).','A compra de um campo em Anatote durante o cerco — sinal de que haveria futuro (Jr 32).'],
+  cristo:'Jeremias é a figura mais próxima de Cristo entre os profetas: rejeitado pelos seus, chorando sobre Jerusalém, acusado de traidor, anunciando um novo pacto no sangue. Não por acaso, quando Jesus perguntou quem os homens diziam que ele era, uma das respostas foi “Jeremias” (Mt 16:14). A Nova Aliança que ele anunciou foi inaugurada na ceia (Lc 22:20) e é citada por inteiro em Hebreus 8.',
+  hoje:'Fidelidade não se mede por resultado visível. Jeremias foi o profeta mais fiel e o menos ouvido da Bíblia — e o seu livro sobreviveu à cidade que o rejeitou.',
+  versiculos:[{ref:'Jeremias 1:12',t:'Bem viste; porque eu velo sobre a minha palavra para cumpri-la.'},{ref:'Jeremias 20:9',t:'Foi no meu coração como fogo ardente, encerrado nos meus ossos.'},{ref:'Jeremias 29:13',t:'Buscar-me-eis, e me achareis, quando me buscardes com todo o vosso coração.'}],
+  curiosidade:'O rei Jeoaquim cortou o rolo com um canivete e o queimou pedaço por pedaço na lareira. Deus mandou Jeremias reescrever tudo — “e ainda se lhes acrescentaram muitas palavras semelhantes” (36:32). Queimar a Palavra só a fez crescer.'
+},
+{
+  id:'ezequiel', nome:'Ezequiel', sig:'“Deus fortalece” (Yechezqel)', era:'maiores',
+  periodo:'c. 593–571 a.C.', onde:'Tel-Abibe, junto ao rio Quebar, na Babilônia', publico:'os exilados de Judá', livro:'Ezequiel — 48 capítulos', reis:'exílio babilônico (Nabucodonosor)', contemporaneos:'Jeremias, Daniel',
+  resumo:'Sacerdote sem templo, profeta no exílio: viu a glória de Deus sair de Jerusalém — e voltar.',
+  modos:['visao','arrebatamento','ato','palavra'],
+  epigrafe:{t:'Filho do homem, podem estes ossos viver? E eu disse: Senhor Deus, tu o sabes.', ref:'Ezequiel 37:3'},
+  quem:'Sacerdote, filho de Buzi, deportado na segunda leva, em 597 a.C., junto com o rei Joaquim. Recebeu o chamado aos trinta anos — exatamente a idade em que começaria a servir no templo, se houvesse templo. Casado; sua mulher, “o desejo dos seus olhos”, morreu de repente, e Deus lhe proibiu o luto público como sinal ao povo. Deus o chama de “filho do homem” 93 vezes.',
+  chamado:'Junto ao rio Quebar, os céus se abriram: um vento tempestuoso, quatro seres viventes, rodas dentro de rodas cheias de olhos, e sobre tudo a semelhança de um trono com a aparência de um homem cercado de arco-íris. Ezequiel cai sobre o rosto. Depois recebe um rolo escrito por dentro e por fora, com lamentações e ais, e ouve a ordem mais estranha da Bíblia: “come este rolo”. Ele come — e era “doce como o mel”.',
+  voz:'É o profeta das visões extremas e do corpo tomado. “A mão do Senhor” cai sobre ele repetidamente; é levantado “entre a terra e o céu” e transportado em visões a Jerusalém; fica mudo por longos períodos, só falando quando Deus lhe abre a boca; deita-se 390 dias sobre um lado e 40 sobre o outro. É também o profeta a quem Deus explica o ofício com a figura mais séria: o atalaia, responsável pelo sangue de quem não for avisado.',
+  mensagem:['A glória de Deus não está presa a um edifício: ela partiu do templo e visitou os exilados na Babilônia.','Responsabilidade pessoal: “a alma que pecar, essa morrerá” — o filho não paga pelo pai (18:20).','Coração de pedra trocado por coração de carne, e um Espírito novo dentro (36:26-27).','O vale de ossos secos: Deus ressuscita o que já não tem esperança nenhuma (37).'],
+  sinais:['Comer o rolo; deitar-se sobre um lado por 430 dias; barbear a cabeça e dividir os cabelos em três.','Cozinhar com esterco, cavar a parede e sair como quem vai para o exílio.','Não chorar a morte da esposa, como sinal do choque que viria sobre Jerusalém.'],
+  cristo:'Ezequiel 34 denuncia os pastores que apascentam a si mesmos e anuncia: “eu mesmo apascentarei as minhas ovelhas”. Jesus assume esse texto em João 10 ao se declarar o Bom Pastor. O novo templo (40–48), de onde flui um rio que cura tudo por onde passa, reaparece em Apocalipse 22.',
+  hoje:'Deus pode falar com você fora do lugar “certo”, longe do templo, no meio do exílio. Se a sua vida parece um vale de ossos secos, a pergunta que ele faz é a mesma: podem estes ossos viver?',
+  versiculos:[{ref:'Ezequiel 2:1',t:'Filho do homem, põe-te em pé, e falarei contigo.'},{ref:'Ezequiel 3:17',t:'Filho do homem, eu te dei por atalaia sobre a casa de Israel.'},{ref:'Ezequiel 36:26',t:'Dar-vos-ei um coração novo, e porei dentro de vós um espírito novo.'}],
+  curiosidade:'Ezequiel data quase todas as suas profecias com dia, mês e ano — é o profeta mais meticulosamente cronológico da Bíblia. Suas visões da carruagem-trono deram origem a toda uma tradição mística judaica, a merkabah.'
+},
+{
+  id:'daniel', nome:'Daniel', sig:'“Deus é meu juiz” (Daniyyel)', era:'maiores',
+  periodo:'c. 605–530 a.C.', onde:'Babilônia e Susã', publico:'os impérios da terra e o povo exilado', livro:'Daniel — 12 capítulos', reis:'Nabucodonosor, Belsazar, Dario e Ciro', contemporaneos:'Jeremias, Ezequiel',
+  resumo:'Ministro de Estado em quatro governos e o profeta que recebeu o calendário dos impérios.',
+  modos:['sonho','visao','anjo','escritura'],
+  epigrafe:{t:'Ele revela o profundo e o escondido; conhece o que está em trevas, e com ele mora a luz.', ref:'Daniel 2:22'},
+  quem:'Jovem da nobreza de Judá, levado a Babilônia em 605 a.C., castrado ou não conforme a prática da corte, treinado na língua e na ciência dos caldeus e rebatizado como Beltessazar. Serviu como alto funcionário sob babilônios e persas por cerca de setenta anos, atravessando a queda de um império inteiro sem perder o cargo nem a fé. Foi chamado por Deus, três vezes, de “homem muito amado”.',
+  chamado:'Não há visão de chamado: há uma decisão de adolescente. “Daniel propôs no seu coração não se contaminar com a porção do manjar do rei.” Toda a sua vida profética nasce dessa integridade cotidiana — e Deus lhe deu “entendimento em toda a visão e sonhos”.',
+  voz:'Daniel recebe revelação por quatro canais distintos. (1) Interpretando sonhos alheios — o de Nabucodonosor, que ele reconstitui sem que ninguém o conte. (2) Em visões próprias, à noite, sobre os quatro animais e o Ancião de Dias. (3) Por anjos: Gabriel lhe explica as visões e Miguel aparece na batalha invisível — em Daniel 10 sabemos que a resposta saiu no primeiro dia da oração e demorou 21 dias para chegar. (4) E, de modo notável, pela Escritura: “eu, Daniel, entendi pelos livros o número dos anos” — foi lendo Jeremias que ele percebeu o fim dos setenta anos e se pôs a orar. É o modelo mais próximo da nossa experiência: revelação nascendo da leitura da Palavra.',
+  mensagem:['O Deus do céu governa os impérios e “muda os tempos e as estações; ele remove reis e estabelece reis” (2:21).','Fidelidade nos detalhes: comida, oração à janela, recusa de reverência a estátuas.','O Reino que “não passará jamais” esmaga todos os outros (2:44).','Ressurreição e juízo final: “muitos dos que dormem no pó da terra ressuscitarão” (12:2).'],
+  sinais:['A fornalha ardente (com os três companheiros) e a cova dos leões.','A escrita da mão na parede do banquete de Belsazar.'],
+  cristo:'Daniel 7:13-14 apresenta “um como o Filho do homem” que vem com as nuvens do céu e recebe domínio eterno — o título que Jesus mais usa para si mesmo, e o texto que citou diante do sumo sacerdote, provocando a acusação de blasfêmia (Mc 14:62). As setenta semanas (9:24-27) anunciam o Messias que seria “morto, mas não por si”.',
+  hoje:'A revelação mais confiável ainda chega do mesmo jeito que chegou a Daniel 9: lendo a Palavra até que ela acenda a oração. E a firmeza pública nasce de decisões privadas tomadas anos antes.',
+  versiculos:[{ref:'Daniel 1:8',t:'E Daniel propôs no seu coração não se contaminar.'},{ref:'Daniel 3:18',t:'Se não, fica sabendo, ó rei, que não serviremos a teus deuses.'},{ref:'Daniel 9:2',t:'Eu, Daniel, entendi pelos livros o número dos anos.'},{ref:'Daniel 10:12',t:'Desde o primeiro dia... as tuas palavras foram ouvidas, e eu vim por causa das tuas palavras.'}],
+  curiosidade:'Na Bíblia hebraica, Daniel não está entre os Profetas, mas entre os Escritos — provavelmente porque ele foi um estadista com dom profético, e não um profeta de ofício. Jesus, porém, o chama expressamente de “o profeta Daniel” (Mt 24:15).'
+},
+{
+  id:'oseias', nome:'Oseias', sig:'“salvação” (Hoshea)', era:'doze',
+  periodo:'c. 755–715 a.C.', onde:'reino do Norte (Israel/Efraim)', publico:'Israel, às vésperas da queda de Samaria', livro:'Oseias — 14 capítulos', reis:'Jeroboão II de Israel; Uzias a Ezequias em Judá', contemporaneos:'Amós, Isaías, Miqueias',
+  resumo:'Deus mandou-o casar com uma mulher infiel para que Israel visse, num casamento, o próprio pecado.',
+  modos:['ato','palavra'],
+  epigrafe:{t:'Porque eu quero a misericórdia, e não o sacrifício; e o conhecimento de Deus, mais do que os holocaustos.', ref:'Oseias 6:6'},
+  quem:'Filho de Beeri, único profeta escritor nascido no próprio reino do Norte. Sua vida doméstica virou a mensagem: casou-se com Gomer, teve três filhos com nomes-sentença — Jizreel (“Deus semeia/dispersa”), Lo-Ruama (“não amada”) e Lo-Ami (“não meu povo”) — e viu a esposa abandoná-lo. Depois recebeu a ordem mais dura de todas: “vai outra vez, ama uma mulher amada de seu amigo, e adúltera”.',
+  chamado:'“Princípio do que o Senhor falou por Oseias: vai, toma para ti uma mulher de prostituições.” O chamado e o primeiro ato profético são a mesma coisa.',
+  voz:'Oseias é o profeta que recebe a revelação sofrendo-a. Não há visão de trono nem carruagem de fogo: há um homem descobrindo, na própria dor de traído, o que Deus sente. E há um segundo tempo — a ordem de comprar de volta a esposa por quinze moedas de prata e um ômer e meio de cevada, o preço de um escravo. A mensagem só pôde ser dita porque foi vivida.',
+  mensagem:['Idolatria é adultério espiritual — a linguagem de Deus para o pecado é conjugal, não jurídica.','“O meu povo foi destruído, porque lhe faltou o conhecimento” (4:6).','O amor de Deus não desiste: “como te deixaria, ó Efraim?... o meu coração se comove” (11:8).','A restauração é possível: “sararei a sua perversão, amá-los-ei livremente” (14:4).'],
+  sinais:['O casamento com Gomer e os nomes dos três filhos.','A recompra da esposa infiel no mercado de escravos (3:2).'],
+  cristo:'“Do Egito chamei o meu filho” (11:1) é aplicado por Mateus ao retorno do menino Jesus (Mt 2:15). E a recompra de Gomer é a imagem mais concreta da redenção: o marido traído paga o preço para resgatar a esposa que o traiu. Jesus cita Oseias 6:6 duas vezes contra o legalismo dos fariseus.',
+  hoje:'Deus às vezes ensina pela vida, não pelo púlpito. E a pergunta de Oseias continua: você quer sacrifício religioso ou misericórdia real?',
+  versiculos:[{ref:'Oseias 2:14',t:'Eis que eu a atrairei, e a levarei para o deserto, e lhe falarei ao coração.'},{ref:'Oseias 6:3',t:'Conheçamos, e prossigamos em conhecer ao Senhor.'},{ref:'Oseias 14:4',t:'Eu sararei a sua perversão, eu voluntariamente os amarei.'}],
+  curiosidade:'Oseias 11:8, em que Deus diz “revolve-se em mim o meu coração”, é um dos textos mais emocionais da Bíblia hebraica — o verbo descreve algo que se vira dentro do peito.'
+},
+{
+  id:'joel', nome:'Joel', sig:'“o Senhor é Deus” (Yoel)', era:'doze',
+  periodo:'data debatida (c. 835 ou c. 500 a.C.)', onde:'Judá e Jerusalém', publico:'Judá, sacerdotes e povo', livro:'Joel — 3 capítulos', contemporaneos:'incerto',
+  resumo:'Leu uma praga de gafanhotos como sermão e anunciou o Espírito derramado sobre toda a carne.',
+  modos:['palavra','visao'],
+  epigrafe:{t:'Rasgai o vosso coração, e não as vossas vestes, e convertei-vos ao Senhor vosso Deus.', ref:'Joel 2:13'},
+  quem:'Filho de Petuel. Não sabemos praticamente nada da sua biografia — o livro não cita reis, o que dificulta datá-lo. Fala com autoridade sacerdotal, convocando jejum solene, e conhece intimamente o culto do templo.',
+  chamado:'Não registrado. O livro se abre com “Palavra do Senhor que foi dirigida a Joel” e imediatamente com uma pergunta à geração mais velha: “aconteceu isto em vossos dias?”.',
+  voz:'Joel é o intérprete profético dos acontecimentos: uma praga devastadora de gafanhotos é lida como visitação divina e como prefiguração do “dia do Senhor”. A revelação vai ampliando o foco — do inseto ao exército, do exército ao juízo final — até desembocar na promessa do Espírito. É profecia que começa no chão e termina no céu.',
+  mensagem:['Arrependimento é interior: rasgar o coração, não a roupa.','“Restituir-vos-ei os anos que comeu o gafanhoto” (2:25) — Deus repõe o tempo perdido.','O Espírito derramado sobre toda a carne: filhos e filhas, velhos e moços, servos e servas (2:28-29).','“Todo o que invocar o nome do Senhor será salvo” (2:32).'],
+  cristo:'Pedro abre a pregação do Pentecostes citando Joel: “isto é o que foi dito pelo profeta Joel” (At 2:16-21). Paulo cita Joel 2:32 em Romanos 10:13 como fundamento da salvação pela invocação do nome do Senhor.',
+  hoje:'Leia as crises como convocação, não só como azar. E não confunda demonstração emocional com arrependimento — Deus quer o coração rasgado, não a roupa.',
+  versiculos:[{ref:'Joel 2:25',t:'Restituir-vos-ei os anos que comeu o gafanhoto.'},{ref:'Joel 2:28',t:'Derramarei o meu Espírito sobre toda a carne, e vossos filhos e vossas filhas profetizarão.'},{ref:'Joel 3:14',t:'Multidões, multidões no vale da decisão.'}],
+  curiosidade:'A promessa mais citada sobre o Espírito Santo no Novo Testamento veio de um profeta de quem não sabemos a data, o rei, nem a cidade.'
+},
+{
+  id:'amos', nome:'Amós', sig:'“carregado / sustentado” (Amos)', era:'doze',
+  periodo:'c. 760 a.C.', onde:'de Tecoa (Judá) para Betel (Israel)', publico:'Israel do Norte, na sua época de maior prosperidade', livro:'Amós — 9 capítulos', reis:'Uzias de Judá e Jeroboão II de Israel', contemporaneos:'Oseias, Isaías, Miqueias',
+  resumo:'Um criador de gado sem formação profética que denunciou a injustiça social no auge da bonança.',
+  modos:['visao','palavra'],
+  epigrafe:{t:'Corra, porém, o juízo como as águas, e a justiça como o ribeiro impetuoso.', ref:'Amós 5:24'},
+  quem:'Boiadeiro e cultivador de sicômoros em Tecoa, no deserto de Judá. Não pertencia a nenhuma escola profética e fez questão de dizê-lo quando o sacerdote de Betel mandou que fosse “ganhar o pão” em outro lugar: “eu não sou profeta, nem filho de profeta... mas o Senhor me tirou de após o gado”. Trabalhador rural pregando à elite urbana de outro país.',
+  chamado:'“O Senhor me tirou de após o gado, e o Senhor me disse: Vai, e profetiza ao meu povo Israel.” Um chamado sem visão de trono: uma ordem de deslocamento profissional e geográfico.',
+  voz:'Amós recebe cinco visões e, em duas delas, Deus lhe faz a mesma pergunta feita a Jeremias: “que vês?”. Um prumo de pedreiro encostado no muro — a medida da retidão. Um cesto de frutos do verão (qayits) — e a resposta: “vem o fim (qets) sobre o meu povo”, um trocadilho sonoro típico do hebraico. Ele também intercede duas vezes e Deus se arrepende do juízo anunciado (7:1-6): a visão não é destino selado, é convocação ao arrependimento.',
+  mensagem:['Culto sem justiça é ofensivo: “aborreço as vossas festas... tira de mim o estrépito dos teus cânticos” (5:21-23).','Deus julga as nações vizinhas — e depois Judá e Israel: privilégio aumenta a responsabilidade (3:2).','Denúncia da exploração: vendem “o pobre por um par de sapatos” (2:6).','Virá fome “não de pão, nem sede de água, mas de ouvir as palavras do Senhor” (8:11).'],
+  sinais:['O prumo e o cesto de frutos do verão — objetos comuns transformados em oráculos.'],
+  cristo:'Tiago cita Amós 9:11-12 no concílio de Jerusalém para provar que a restauração do “tabernáculo caído de Davi” inclui os gentios (At 15:16-17). Martin Luther King ecoou Amós 5:24 no discurso mais famoso do século XX.',
+  hoje:'Prosperidade é o melhor disfarce da decadência espiritual. Amós pregou num tempo de recordes econômicos — e viu que o país estava fora do prumo.',
+  versiculos:[{ref:'Amós 3:7',t:'Certamente o Senhor Deus não fará coisa alguma, sem ter revelado o seu segredo aos seus servos, os profetas.'},{ref:'Amós 7:14',t:'Eu não sou profeta, nem filho de profeta, mas boiadeiro.'},{ref:'Amós 8:11',t:'Eis que vêm dias... em que enviarei fome sobre a terra: não fome de pão, mas de ouvir as palavras do Senhor.'}],
+  curiosidade:'Amós é o mais antigo dos profetas escritores. E o único que declara explicitamente não ter formação profética — o que não o impediu de produzir um dos livros mais bem escritos, retórica e literariamente, do Antigo Testamento.'
+},
+{
+  id:'obadias', nome:'Obadias', sig:'“servo do Senhor” (Ovadyah)', era:'doze',
+  periodo:'c. 586 a.C. (data debatida)', onde:'Judá', publico:'Edom, a nação irmã', livro:'Obadias — 21 versículos (o menor livro do Antigo Testamento)',
+  resumo:'Vinte e um versículos contra o pecado de assistir de braços cruzados à desgraça do irmão.',
+  modos:['visao'],
+  epigrafe:{t:'A soberba do teu coração te enganou.', ref:'Obadias 3'},
+  quem:'Nada se sabe além do nome — que significa, apropriadamente, “servo do Senhor”. Há pelo menos doze Obadias na Bíblia, e nenhum pode ser identificado com certeza como este.',
+  chamado:'Não registrado. O livro começa direto: “Visão de Obadias. Assim diz o Senhor Deus acerca de Edom.”',
+  voz:'É apresentado como visão (hazon) — o profeta vê o destino de uma nação e o descreve como já consumado. Obadias também diz ter ouvido “do Senhor um rumor, e um embaixador foi enviado entre as nações”: a revelação como notícia antecipada dos bastidores da história.',
+  mensagem:['Orgulho de posição não protege: Edom habitava as fendas das rochas e ainda assim caiu.','A omissão é cumplicidade: “no dia em que estavas em frente dele... tu eras como um deles” (v.11).','A lei do retorno: “como tu fizeste, assim se fará contigo” (v.15).','“No monte Sião haverá livramento... e o reino será do Senhor” (v.17,21).'],
+  cristo:'O livro termina com “o reino será do Senhor” — a mesma nota final de Apocalipse: “os reinos do mundo vieram a ser de nosso Senhor e do seu Cristo” (Ap 11:15).',
+  hoje:'Existe um pecado de espectador. Ver o irmão sendo saqueado e não fazer nada é, para Deus, participar do saque.',
+  versiculos:[{ref:'Obadias 4',t:'Se te elevares como águia, e puseres o teu ninho entre as estrelas, dali te derrubarei.'},{ref:'Obadias 12',t:'Não devias ter olhado com prazer para o dia de teu irmão.'},{ref:'Obadias 21',t:'E o reino será do Senhor.'}],
+  curiosidade:'Edom descendia de Esaú, irmão de Jacó. A rivalidade que começou dentro de uma barriga (Gn 25:22) terminou como oráculo de destruição nacional mais de mil anos depois.'
+},
+{
+  id:'jonas', nome:'Jonas', sig:'“pomba” (Yonah)', era:'doze',
+  periodo:'c. 780 a.C.', onde:'Gate-Hefer (Galileia) → Társis → Nínive', publico:'Nínive, capital da Assíria', livro:'Jonas — 4 capítulos', reis:'Jeroboão II de Israel',
+  resumo:'O único profeta que fugiu do chamado, teve sucesso total e ficou furioso com o resultado.',
+  modos:['palavra','ato'],
+  epigrafe:{t:'Da barriga do inferno gritei, e tu ouviste a minha voz.', ref:'Jonas 2:2'},
+  quem:'Filho de Amitai, de Gate-Hefer, aldeia da Galileia — o que desmonta a acusação farisaica de que “da Galileia não surge profeta algum” (Jo 7:52). Foi um profeta oficial e bem-sucedido: 2 Reis 14:25 registra que a expansão das fronteiras de Israel sob Jeroboão II cumpriu uma palavra sua. O livro que leva o seu nome, porém, mostra o seu lado pior.',
+  chamado:'“Levanta-te, vai à grande cidade de Nínive, e clama contra ela.” Ele se levantou — e foi para o lado exatamente oposto, comprando passagem para Társis, “da presença do Senhor”.',
+  voz:'A palavra vem clara e duas vezes: a segunda depois do peixe, com uma frase que resume a paciência de Deus — “veio a palavra do Senhor a Jonas segunda vez”. Mas Deus fala com ele também por meios não verbais: um vento grande, uma sorte que cai sobre ele, um peixe, uma aboboreira, um verme e um vento calmoso oriental. Quando o profeta não ouve palavras, Deus usa circunstâncias — e termina o livro com uma pergunta sem resposta.',
+  mensagem:['Não se pode fugir da presença de Deus; só se pode atrasar a obediência e pagar caro por isso.','O arrependimento pagão é possível — e Deus se compadece de quem se arrepende.','“A salvação vem do Senhor” (2:9): a confissão feita no fundo do mar.','Deus se importa com os que “não sabem discernir entre a sua mão direita e a esquerda” — e até com os animais (4:11).'],
+  sinais:['Os três dias e três noites no ventre do grande peixe.','A aboboreira que cresce e murcha — sinal usado contra o próprio profeta.'],
+  cristo:'“Assim como Jonas esteve três dias e três noites no ventre da baleia, assim estará o Filho do homem três dias e três noites no seio da terra” (Mt 12:40). Jesus chama isso de “sinal de Jonas” — e acrescenta que os ninivitas se levantarão em juízo contra a sua geração, porque se converteram com a pregação de Jonas, “e eis aqui está quem é maior do que Jonas”.',
+  hoje:'É possível pregar certo e ter o coração errado. O livro termina com Deus perguntando ao profeta se ele não deveria ter compaixão — e não registra a resposta, porque a resposta é do leitor.',
+  versiculos:[{ref:'Jonas 1:3',t:'E Jonas se levantou para fugir da presença do Senhor para Társis.'},{ref:'Jonas 3:10',t:'E viu Deus as obras deles, como se converteram do seu mau caminho.'},{ref:'Jonas 4:11',t:'E não hei de eu ter compaixão da grande cidade de Nínive?'}],
+  curiosidade:'Jonas é o único livro profético em que o profeta é o antagonista da história. Todos os outros personagens — marinheiros pagãos, o rei de Nínive, o peixe, o verme — obedecem a Deus na primeira ordem. Só o profeta não.'
+},
+{
+  id:'miqueias', nome:'Miqueias', sig:'“quem é como o Senhor?” (Mikhah)', era:'doze',
+  periodo:'c. 735–700 a.C.', onde:'Moresete-Gate, interior de Judá', publico:'Samaria e Jerusalém', livro:'Miqueias — 7 capítulos', reis:'Jotão, Acaz e Ezequias', contemporaneos:'Isaías, Oseias, Amós',
+  resumo:'O profeta do campo que resumiu toda a religião em três verbos — e cujo sermão salvou Jerusalém.',
+  modos:['palavra','espirito'],
+  epigrafe:{t:'Ele te declarou, ó homem, o que é bom; e que é o que o Senhor pede de ti, senão que pratiques a justiça, e ames a beneficência, e andes humildemente com o teu Deus?', ref:'Miqueias 6:8'},
+  quem:'Natural de Moresete, aldeia rural a sudoeste de Jerusalém — como Amós, uma voz do interior contra a capital. Contemporâneo de Isaías, com quem compartilha até um oráculo quase idêntico (Mq 4:1-3 e Is 2:2-4), mas com um tom mais popular e direto.',
+  chamado:'Não registrado. O livro se abre com “Palavra do Senhor que veio a Miqueias”. Mas há uma declaração de consciência ministerial rara: “eu estou cheio do poder do Espírito do Senhor, e de juízo e de força, para declarar a Jacó a sua transgressão” (3:8).',
+  voz:'Miqueias descreve a sua capacitação como enchimento do Espírito, poder e coragem — a única autoafirmação desse tipo entre os Doze. Recebe oráculos contra as duas capitais e alterna denúncia e consolo em blocos. Também usa o gênero do processo judicial: Deus convoca os montes como testemunhas e apresenta o seu caso contra o povo (6:1-2).',
+  mensagem:['Justiça, misericórdia e humildade valem mais do que rios de azeite e sacrifícios (6:6-8).','Denúncia dos líderes que “abominam o juízo” e dos profetas que “adivinham por dinheiro” (3:9-11).','O Messias virá de Belém Efrata, “cujas saídas são desde os tempos antigos” (5:2).','“Ele tornará a compadecer-se de nós... lançará todos os nossos pecados nas profundezas do mar” (7:19).'],
+  cristo:'Miqueias 5:2 é a profecia que os sacerdotes citaram a Herodes para indicar onde nasceria o Cristo (Mt 2:5-6). O detalhe “cujas saídas são desde os dias da eternidade” aponta para a preexistência do Messias.',
+  hoje:'Se a sua religião não produz justiça no trato, misericórdia com o fraco e humildade diante de Deus, ela não passou no teste de Miqueias 6:8.',
+  versiculos:[{ref:'Miqueias 3:8',t:'Eu estou cheio do poder do Espírito do Senhor.'},{ref:'Miqueias 5:2',t:'E tu, Belém Efrata, posto que pequena entre os milhares de Judá, de ti me sairá o que governará em Israel.'},{ref:'Miqueias 7:18',t:'Quem é Deus semelhante a ti, que perdoa a iniquidade?'}],
+  curiosidade:'Um século depois, os anciãos de Judá salvaram a vida de Jeremias citando Miqueias: “Ezequias o matou porventura? Não temeu ele ao Senhor?” (Jr 26:18-19). A pregação de Miqueias levou um rei ao arrependimento — e o precedente livrou outro profeta da morte.'
+},
+{
+  id:'naum', nome:'Naum', sig:'“consolação” (Nachum)', era:'doze',
+  periodo:'c. 660–630 a.C.', onde:'Elcós (localização incerta)', publico:'Nínive — e, por consolo, Judá', livro:'Naum — 3 capítulos',
+  resumo:'Cem anos depois de Jonas, veio anunciar que a paciência de Deus com Nínive havia terminado.',
+  modos:['visao','palavra'],
+  epigrafe:{t:'O Senhor é bom, é uma fortaleza no dia da angústia, e conhece os que confiam nele.', ref:'Naum 1:7'},
+  quem:'Chamado “o elcosita”. Nada se sabe da sua vida. Escreveu quando a Assíria ainda era a superpotência incontestável do mundo — e anunciou o seu fim com detalhes que se cumpriram em 612 a.C., quando Nínive caiu diante de babilônios e medos.',
+  chamado:'Não registrado. O livro se apresenta como “o livro da visão de Naum”.',
+  voz:'Naum é essencialmente um vidente-poeta. O primeiro capítulo é um poema alfabético parcial sobre a majestade de Deus; os dois seguintes descrevem o cerco de Nínive com um realismo cinematográfico — escudos vermelhos, carros como tochas, o rio que abre as portas. A revelação vem como cena vista, não como argumento.',
+  mensagem:['Deus é “tardio em irar-se, grande em força, e ao culpado não tem por inocente” (1:3) — paciência não é impunidade.','Impérios caem: nenhuma potência é permanente diante de Deus.','Para os oprimidos, o juízo do opressor é consolo — o nome do profeta significa exatamente isso.'],
+  cristo:'Naum 1:15 — “eis sobre os montes os pés do que traz boas-novas” — é o mesmo anúncio de Isaías 52:7 que Paulo aplica à pregação do evangelho em Romanos 10:15.',
+  hoje:'A demora de Deus não é descuido nem aprovação. E há um consolo legítimo em saber que a violência organizada tem prazo de validade.',
+  versiculos:[{ref:'Naum 1:3',t:'O Senhor é tardio em irar-se, mas grande em força.'},{ref:'Naum 1:7',t:'O Senhor é bom, é uma fortaleza no dia da angústia.'},{ref:'Naum 3:19',t:'Não há cura para a tua ferida.'}],
+  curiosidade:'Jonas viu Nínive se arrepender; Naum viu Nínive cair. Os dois livros, lado a lado nos Doze, mostram a mesma cidade sob a misericórdia e sob o juízo — separadas por cerca de um século e por uma recaída.'
+},
+{
+  id:'habacuque', nome:'Habacuque', sig:'“abraço” ou “o que se apega” (Chavaqquq)', era:'doze',
+  periodo:'c. 610–600 a.C.', onde:'Judá', publico:'Judá, às vésperas da invasão babilônica', livro:'Habacuque — 3 capítulos', contemporaneos:'Jeremias, Sofonias',
+  resumo:'Não trouxe a palavra de Deus ao povo: levou as perguntas do povo a Deus — e ficou esperando a resposta.',
+  modos:['visao','palavra','louvor'],
+  epigrafe:{t:'Mas o justo viverá pela sua fé.', ref:'Habacuque 2:4'},
+  quem:'Nada se sabe da sua origem. O capítulo 3 tem instruções musicais (“sobre Sigionote”, “para o cantor-mor sobre os meus instrumentos de música”), o que sugere ligação com o culto do templo, talvez como levita cantor.',
+  chamado:'Não há chamado: há um protesto. “Até quando clamarei eu, e tu não me escutarás? Gritarei: Violência! e não salvarás?” O livro inteiro nasce de uma queixa honesta.',
+  voz:'Habacuque é o único profeta cujo livro é estruturado como um diálogo: ele pergunta, Deus responde, ele contesta a resposta, Deus responde de novo. Entre as duas rodadas, ele descreve a sua postura para ouvir: “sobre a minha guarda estarei, e sobre a fortaleza me apresentarei e vigiarei, para ver o que fala comigo” — o profeta como sentinela que espera. A resposta vem com uma ordem prática: “escreve a visão e torna bem legível sobre tábuas, para que a possa ler o que passa correndo”.',
+  mensagem:['É legítimo questionar Deus — desde que se espere pela resposta na torre de vigia.','“O justo viverá pela sua fé”: a única forma de atravessar o que não se entende.','Deus usa até nações ímpias como instrumento, sem aprovar a sua maldade (1:6-11).','“A terra se encherá do conhecimento da glória do Senhor, como as águas cobrem o mar” (2:14).'],
+  cristo:'Habacuque 2:4 é citado três vezes no Novo Testamento (Rm 1:17; Gl 3:11; Hb 10:38) e se tornou o eixo da doutrina da justificação pela fé — o versículo que acendeu a Reforma na consciência de Lutero.',
+  hoje:'Leve as perguntas duras a Deus, e depois faça o que Habacuque fez: suba à torre e espere. A fé madura não é a que nunca pergunta, é a que adora antes de a resposta chegar.',
+  versiculos:[{ref:'Habacuque 2:1',t:'Sobre a minha guarda estarei... para ver o que falará comigo.'},{ref:'Habacuque 2:20',t:'Mas o Senhor está no seu santo templo; cale-se diante dele toda a terra.'},{ref:'Habacuque 3:17-18',t:'Ainda que a figueira não floresça... todavia eu me alegrarei no Senhor.'}],
+  curiosidade:'O livro começa com “até quando?” e termina com um cântico de alegria em meio à ruína total — sem que a circunstância tenha mudado uma vírgula. O que mudou foi o profeta.'
+},
+{
+  id:'sofonias', nome:'Sofonias', sig:'“o Senhor escondeu / protegeu” (Tsefanyah)', era:'doze',
+  periodo:'c. 630 a.C.', onde:'Jerusalém', publico:'Judá, antes da reforma de Josias', livro:'Sofonias — 3 capítulos', reis:'Josias', contemporaneos:'Jeremias, Hulda, Habacuque',
+  resumo:'De sangue real, anunciou o grande dia do Senhor e preparou o terreno para a última reforma de Judá.',
+  modos:['palavra'],
+  epigrafe:{t:'O Senhor teu Deus está no meio de ti... regozijar-se-á em ti com alegria; calar-se-á por seu amor, exultará em ti com júbilo.', ref:'Sofonias 3:17'},
+  quem:'A genealogia mais longa entre os profetas: filho de Cusi, filho de Gedalias, filho de Amarias, filho de Ezequias — provavelmente o rei Ezequias, o que faria dele um membro da família real e parente distante de Josias. Isso explicaria o seu acesso e a ousadia com que denuncia príncipes e filhos do rei.',
+  chamado:'Não registrado. “Palavra do Senhor que veio a Sofonias... nos dias de Josias.”',
+  voz:'Palavra direta, sem visões, com forte imagística. A mais marcante: Deus esquadrinhando Jerusalém com lanternas para achar os homens “que estão assentados sobre as suas fezes” — a imagem do vinho que envelhece parado, sem ser transvasado, e apodrece. Retrato dos que dizem no coração: “o Senhor não faz bem nem faz mal”.',
+  mensagem:['O dia do Senhor é grande e terrível — não uma metáfora suave.','O maior pecado da geração é a indiferença: nem crentes, nem ateus — apáticos.','“Buscai ao Senhor... buscai a justiça, buscai a mansidão; porventura sereis escondidos no dia da ira” (2:3).','Deus canta sobre o seu povo: um dos textos mais afetuosos de toda a Bíblia (3:17).'],
+  cristo:'Sofonias 3:17 apresenta um Deus que está no meio do povo como “poderoso que salva” — literalmente o significado do nome Jesus, Deus salva, e a promessa do Emanuel, Deus conosco.',
+  hoje:'A morna indiferença religiosa é tratada pelos profetas com mais severidade do que a rebeldia aberta. Deus procura com lanternas exatamente os acomodados.',
+  versiculos:[{ref:'Sofonias 1:12',t:'Esquadrinharei a Jerusalém com lanternas.'},{ref:'Sofonias 2:3',t:'Buscai ao Senhor, vós todos os mansos da terra.'},{ref:'Sofonias 3:17',t:'Ele se deleitará em ti com alegria; calar-se-á por seu amor.'}],
+  curiosidade:'A profecia de Sofonias precede em poucos anos a descoberta do Livro da Lei no templo. É provável que a sua pregação tenha preparado o coração do jovem rei Josias para a reforma que viria.'
+},
+{
+  id:'ageu', nome:'Ageu', sig:'“festivo” (Chaggai)', era:'doze', modulo:'ageu',
+  periodo:'520 a.C.', onde:'Jerusalém, após o retorno do exílio', publico:'Zorobabel, Josué e o resto do povo', livro:'Ageu — 2 capítulos', reis:'Dario I da Pérsia', contemporaneos:'Zacarias',
+  resumo:'Quatro mensagens datadas com precisão que tiraram um povo da estagnação e reergueram o templo.',
+  modos:['palavra'],
+  epigrafe:{t:'Subi ao monte, e trazei madeira, e edificai a casa; e dela me agradarei, e serei glorificado.', ref:'Ageu 1:8'},
+  quem:'Profeta do pós-exílio, provavelmente idoso o bastante para ter visto o primeiro templo — o que daria sentido à pergunta de 2:3: “quem há entre vós que viu esta casa na sua primeira glória?”. Trabalhou lado a lado com Zacarias e é citado em Esdras 5:1 como um dos responsáveis pela retomada da obra.',
+  chamado:'Não registrado. O livro se abre com data exata: segundo ano de Dario, sexto mês, primeiro dia — e a palavra vem “por intermédio do profeta Ageu”.',
+  voz:'Ageu recebe quatro palavras em quatro datas distintas ao longo de apenas quatro meses. A revelação é objetiva, quase administrativa: diagnóstico (“considerai os vossos caminhos”), ordem (“subi ao monte, trazei madeira”), promessa (“eu sou convosco”) e confirmação (“farei de ti como um anel de selar”). Nenhuma visão, nenhum símbolo: só a palavra, e o resultado imediato — em 23 dias o povo estava trabalhando.',
+  mensagem:['Prioridade invertida esvazia tudo: casas apaineladas e a casa de Deus deserta.','“Considerai os vossos caminhos” — repetido quatro vezes, é o eixo do livro.','“Eu sou convosco, diz o Senhor” (1:13; 2:4) — a promessa que sustenta a obra.','A glória desta última casa será maior do que a da primeira (2:9).'],
+  cristo:'A promessa de que “o Desejado de todas as nações virá, e encherei esta casa de glória” (2:7) se cumpre quando Jesus entra no segundo templo — o edifício mais modesto que recebeu a maior glória, porque nele esteve o próprio Deus.',
+  hoje:'O “ainda não é tempo” é a máscara mais religiosa do adiamento. Deus não pede que você espere sentir vontade; pede que suba ao monte e traga madeira.',
+  versiculos:[{ref:'Ageu 1:6',t:'O que recebe salário, recebe-o num saquitel furado.'},{ref:'Ageu 1:13',t:'Eu sou convosco, diz o Senhor.'},{ref:'Ageu 2:9',t:'A glória desta última casa será maior do que a da primeira.'}],
+  curiosidade:'Ageu tem apenas 38 versículos e é o profeta com a maior taxa de resposta da Bíblia: pregou, e o povo obedeceu em menos de um mês.'
+},
+{
+  id:'zacarias', nome:'Zacarias', sig:'“o Senhor se lembrou” (Zekaryah)', era:'doze',
+  periodo:'520–518 a.C. (e depois)', onde:'Jerusalém', publico:'os repatriados de Judá', livro:'Zacarias — 14 capítulos', reis:'Dario I da Pérsia', contemporaneos:'Ageu, Zorobabel, Josué',
+  resumo:'Oito visões numa só noite e mais profecias messiânicas do que qualquer outro profeta, exceto Isaías.',
+  modos:['visao','anjo','palavra'],
+  epigrafe:{t:'Não por força nem por violência, mas sim pelo meu Espírito, diz o Senhor dos Exércitos.', ref:'Zacarias 4:6'},
+  quem:'Filho de Baraquias, filho de Ido — sacerdote e profeta, provavelmente jovem quando começou (2:4). Voltou do exílio e trabalhou com Ageu na reconstrução do templo, mas com um alcance muito maior: enquanto Ageu fala do canteiro de obras, Zacarias fala do Messias e do fim dos tempos.',
+  chamado:'“No oitavo mês, no segundo ano de Dario, veio a palavra do Senhor a Zacarias”, começando com um chamado ao arrependimento: “tornai-vos para mim, e eu me tornarei para vós”.',
+  voz:'Zacarias recebe oito visões noturnas em sequência — cavalos entre as murteiras, quatro chifres e quatro ferreiros, o homem com o cordel de medir, Josué com vestes sujas, o candelabro de ouro e as duas oliveiras, o rolo voante, a mulher dentro do efa, os quatro carros. E, diferentemente de quase todos os outros profetas, ele conversa com um anjo intérprete, que responde às suas perguntas: “que é isto, senhor meu?”. É o modelo apocalíptico que Daniel também usa e que o Apocalipse levaria ao extremo.',
+  mensagem:['A obra se faz pelo Espírito, não pela força — palavra dada a Zorobabel diante de uma montanha de dificuldades.','Deus tira as vestes sujas do sumo sacerdote e o veste de vestes finas: justificação em cena (3:1-5).','“Não desprezeis o dia das coisas pequenas” (4:10).','O Rei humilde entrará em Jerusalém montado num jumentinho (9:9).'],
+  cristo:'Nenhum livro dos Doze é tão messiânico: o Renovo (3:8; 6:12), o sacerdote-rei coroado (6:13), a entrada triunfal (9:9), as trinta moedas de prata lançadas ao oleiro (11:12-13), “olharão para mim, a quem traspassaram” (12:10) e “ferirei o pastor, e as ovelhas se dispersarão” — citado por Jesus na noite em que foi preso (Mt 26:31).',
+  hoje:'Quando a montanha diante da sua obra parece grande demais, a resposta não é mais esforço: “não por força, nem por violência, mas pelo meu Espírito”.',
+  versiculos:[{ref:'Zacarias 1:3',t:'Tornai-vos para mim, e eu me tornarei para vós.'},{ref:'Zacarias 4:6',t:'Não por força nem por violência, mas sim pelo meu Espírito.'},{ref:'Zacarias 9:9',t:'Eis que o teu rei virá a ti... humilde, e montado sobre um jumento.'}],
+  curiosidade:'Zacarias é o profeta mais citado nos relatos da paixão de Cristo. Detalhes escritos quase 500 anos antes — o preço de trinta moedas, o campo do oleiro, o lado traspassado — aparecem nos evangelhos como cumprimento literal.'
+},
+{
+  id:'malaquias', nome:'Malaquias', sig:'“meu mensageiro” (Malakhi)', era:'doze',
+  periodo:'c. 430 a.C.', onde:'Jerusalém', publico:'os sacerdotes e o povo pós-exílico', livro:'Malaquias — 4 capítulos', contemporaneos:'Neemias',
+  resumo:'A última voz do Antigo Testamento — depois dele, quatro séculos de silêncio.',
+  modos:['palavra'],
+  epigrafe:{t:'Eis que eu envio o meu mensageiro, que preparará o caminho diante de mim.', ref:'Malaquias 3:1'},
+  quem:'Nada se sabe de sua vida; o próprio nome significa “meu mensageiro”, o que levou alguns a pensarem que fosse um título. Profetizou cerca de um século depois de Ageu e Zacarias, quando o templo já estava de pé — e a religião, morna. Seus temas coincidem com as reformas de Neemias: casamentos mistos, dízimos negligenciados, sacerdotes desleixados.',
+  chamado:'Não registrado. O livro é chamado simplesmente “peso da palavra do Senhor contra Israel, por intermédio de Malaquias”.',
+  voz:'Malaquias inaugura um estilo: a disputa. Deus afirma algo, o povo contesta (“em que nos amaste?”, “em que te desprezamos?”, “em que te roubamos?”) e Deus responde. São seis rodadas desse debate. A revelação vem em forma de tribunal dialogado — o povo é levado a ouvir a própria descrença dita em voz alta.',
+  mensagem:['Ofertas de segunda classe revelam desprezo: “oferecei-o ao teu governador; porventura terá ele agrado em ti?” (1:8).','“Aborreço o repúdio”: Deus é testemunha do pacto conjugal da juventude (2:14-16).','“Trazei todos os dízimos... e provai-me nisto” — o único convite divino a provar a Deus (3:10).','Há um “livro de memórias” diante de Deus, com os nomes dos que o temem e falam dele uns com os outros (3:16).'],
+  cristo:'Malaquias 3:1 e 4:5-6 anunciam duas vindas: o mensageiro preparador (identificado por Jesus como João Batista, Mt 11:10) e o Senhor que virá subitamente ao seu templo. O Antigo Testamento fecha com a promessa do “Sol da justiça que traz salvação em suas asas” — e a primeira palavra do Novo Testamento retoma exatamente onde ele parou.',
+  hoje:'Deus não se ofende com perguntas sinceras, mas com a religiosidade que dá o pior de si e ainda se acha credora. Comece perguntando: o que eu tenho oferecido a Deus que eu não ofereceria ao meu chefe?',
+  versiculos:[{ref:'Malaquias 1:6',t:'Se eu sou pai, onde está a minha honra?'},{ref:'Malaquias 3:10',t:'Trazei todos os dízimos à casa do tesouro... e provai-me nisto.'},{ref:'Malaquias 3:16',t:'Então aqueles que temem ao Senhor falam cada um com o seu companheiro.'}],
+  curiosidade:'A última palavra do Antigo Testamento hebraico, em Malaquias 4:6, é “maldição” (herem). Os quatro séculos seguintes foram de silêncio profético — até que um anjo apareceu a um sacerdote chamado Zacarias, dentro do templo, citando justamente Malaquias.'
+},
+{
+  id:'zacariaspai', nome:'Zacarias, pai de João Batista', sig:'“o Senhor se lembrou” (Zekaryah)', era:'nt',
+  periodo:'c. 6–5 a.C.', onde:'santuário do templo, Jerusalém', publico:'Israel, na abertura do Novo Testamento', livro:'—  (Lucas 1)',
+  resumo:'Depois de quatro séculos de silêncio, a profecia voltou — dentro do templo, a um sacerdote que duvidou.',
+  modos:['anjo','espirito'],
+  epigrafe:{t:'Bendito o Senhor Deus de Israel, porque visitou e remiu o seu povo.', ref:'Lucas 1:68'},
+  quem:'Sacerdote da turma de Abias, casado com Isabel, também descendente de Arão. O casal era “justo diante de Deus, andando sem repreensão em todos os mandamentos” — e estéril, já em idade avançada. Tirado à sorte para queimar incenso, oficiava no lugar santo, provavelmente pela única vez na vida.',
+  chamado:'O anjo Gabriel apareceu à direita do altar do incenso. Zacarias “turbou-se e caiu temor sobre ele”, e a promessa de um filho lhe pareceu impossível: “como saberei isto?”. A incredulidade lhe custou nove meses de mudez — um profeta silenciado antes de profetizar.',
+  voz:'A revelação chega por um anjo nomeado, dentro do culto, no momento em que “toda a multidão do povo estava fora orando”. Meses depois, ao escrever o nome do filho na tabuinha, a língua se soltou e ele “ficou cheio do Espírito Santo, e profetizou” — o cântico chamado Benedictus, uma síntese de toda a esperança do Antigo Testamento.',
+  mensagem:['Deus se lembra das promessas antigas e da aliança jurada a Abraão (1:72-73).','Salvos “para que, libertos da mão de nossos inimigos, o servíssemos sem temor” (1:74).','O menino será “profeta do Altíssimo”, indo adiante para preparar os caminhos (1:76).'],
+  cristo:'O Benedictus anuncia “o oriente do alto” que visita os que jazem nas trevas e na sombra da morte — a primeira profecia registrada sobre Cristo na era do Novo Testamento, dita por um sacerdote que acabara de recuperar a voz.',
+  hoje:'Dúvida não cancela a promessa; às vezes só custa a voz por um tempo. E há orações antigas, que já se desistiu de fazer, que Deus não esqueceu.',
+  versiculos:[{ref:'Lucas 1:13',t:'Não temas, Zacarias, porque a tua oração foi ouvida.'},{ref:'Lucas 1:64',t:'E logo a boca se lhe abriu, e solta a língua; e falava, louvando a Deus.'},{ref:'Lucas 1:79',t:'Para alumiar aos que estão assentados em trevas e na sombra da morte.'}],
+  curiosidade:'A oração que o anjo diz ter sido “ouvida” provavelmente havia sido feita décadas antes. Deus a respondeu no momento em que a resposta serviria também ao seu plano maior.'
+},
+{
+  id:'joaobatista', nome:'João Batista', sig:'“o Senhor é gracioso” (Yochanan)', era:'nt',
+  periodo:'c. 5 a.C.–29 d.C.', onde:'deserto da Judeia e o rio Jordão', publico:'todo o Israel, incluindo Herodes', livro:'—  (os quatro evangelhos)',
+  resumo:'O maior entre os nascidos de mulher: o último profeta da antiga aliança e a voz que apontou o Cordeiro.',
+  modos:['espirito','visao','palavra'],
+  epigrafe:{t:'Eis o Cordeiro de Deus, que tira o pecado do mundo.', ref:'João 1:29'},
+  quem:'Filho único de Zacarias e Isabel, parente de Jesus, nazireu desde o ventre — “não beberá vinho nem bebida forte” — e “cheio do Espírito Santo já desde o ventre de sua mãe”. Viveu nos desertos até o dia da sua manifestação, vestido de pelos de camelo, com cinto de couro, comendo gafanhotos e mel silvestre: o figurino exato de Elias (2Rs 1:8). Foi preso por denunciar o casamento de Herodes e decapitado por causa de uma dança e de um juramento.',
+  chamado:'“Veio a palavra de Deus a João, filho de Zacarias, no deserto” — Lucas usa deliberadamente a mesma fórmula dos profetas do Antigo Testamento, e a data com seis referências políticas, como quem registra um acontecimento histórico verificável.',
+  voz:'João recebe a palavra no deserto e um sinal específico para reconhecer o Messias: “aquele sobre quem vires descer o Espírito, e sobre ele repousar, esse é”. Ele viu, e testificou. Sua pregação é a mais concreta dos evangelhos: ao povo, reparta a túnica; aos publicanos, não cobre além do estipulado; aos soldados, não extorquiam ninguém e contentem-se com o soldo. Na prisão, porém, vacilou e mandou perguntar: “és tu aquele que havia de vir?”. Jesus não o repreendeu — mandou-lhe as evidências e o elogiou publicamente.',
+  mensagem:['“Arrependei-vos, porque é chegado o reino dos céus.”','“Já está posto o machado à raiz das árvores” — fruto, não linhagem, é o que conta (Mt 3:9-10).','“É necessário que ele cresça e que eu diminua” (Jo 3:30).','O batismo de água aponta para o batismo “com o Espírito Santo e com fogo”.'],
+  cristo:'É o cumprimento de Isaías 40:3 e de Malaquias 3:1/4:5 — o mensageiro que prepara o caminho, o “Elias que havia de vir”. Foi o único profeta a apontar com o dedo: “eis o Cordeiro de Deus”. Jesus disse que entre os nascidos de mulher não houve maior — e que o menor no Reino é maior do que ele, porque João viu a promessa, mas nós vivemos o cumprimento.',
+  hoje:'Grandeza, na definição de Jesus, é apontar para outro e sair de cena. E até os maiores têm noites de dúvida — a resposta de Cristo à dúvida sincera não é repreensão, é evidência.',
+  versiculos:[{ref:'Lucas 3:2',t:'Veio a palavra de Deus a João, filho de Zacarias, no deserto.'},{ref:'João 1:23',t:'Eu sou a voz do que clama no deserto: Endireitai o caminho do Senhor.'},{ref:'Mateus 11:11',t:'Entre os nascidos de mulher não apareceu alguém maior do que João Batista.'}],
+  curiosidade:'João não fez um único milagre (Jo 10:41) — e foi chamado por Jesus de o maior dos profetas. O critério do Reino não é o espetacular, é o fiel.'
+},
+{
+  id:'simeao', nome:'Simeão', sig:'“aquele que ouve” (Shimon)', era:'nt',
+  periodo:'c. 4 a.C.', onde:'templo de Jerusalém', publico:'Maria, José e os presentes no templo', livro:'—  (Lucas 2:25-35)',
+  resumo:'Recebeu do Espírito a promessa de não morrer antes de ver o Cristo — e o segurou nos braços.',
+  modos:['espirito','palavra'],
+  epigrafe:{t:'Agora, Senhor, despedes em paz o teu servo, segundo a tua palavra; porque os meus olhos já viram a tua salvação.', ref:'Lucas 2:29-30'},
+  quem:'Homem “justo e temente a Deus, que esperava a consolação de Israel”, e sobre quem “estava o Espírito Santo”. Lucas não o chama de sacerdote nem de profeta de ofício: era um crente comum que vivia esperando.',
+  chamado:'Sem cena de chamado — mas com uma revelação pessoal: “fora-lhe revelado pelo Espírito Santo que ele não morreria antes de ter visto o Cristo do Senhor”. Uma promessa que sustentou, talvez por décadas, uma vida inteira de espera.',
+  voz:'A frase decisiva é “e pelo Espírito foi ao templo”. Não houve anjo, voz nem visão: houve uma direção interior num dia comum, que o levou ao lugar certo na hora exata em que um casal pobre entrava com um bebê e duas rolinhas. É o exemplo mais límpido do Novo Testamento sobre ser guiado pelo Espírito.',
+  mensagem:['Deus cumpre promessas pessoais — e o cumprimento cabe num instante depois de anos de espera.','A salvação é “luz para alumiar as nações” e não apenas glória de Israel (2:32).','A cruz já estava anunciada no berço: “uma espada traspassará a tua própria alma” (2:35).'],
+  cristo:'Simeão é o primeiro a declarar publicamente, no templo, que aquele menino é a salvação preparada “diante da face de todos os povos”. E o primeiro a anunciar a Maria o custo que isso teria.',
+  hoje:'Ser guiado pelo Espírito quase nunca é dramático. Muitas vezes é apenas ir ao lugar em que você deveria estar — e reconhecer o que Deus está fazendo ali.',
+  versiculos:[{ref:'Lucas 2:26',t:'E fora-lhe revelado pelo Espírito Santo que ele não morreria antes de ter visto o Cristo do Senhor.'},{ref:'Lucas 2:27',t:'E pelo Espírito foi ao templo.'},{ref:'Lucas 2:34',t:'Eis que este é posto para queda e elevação de muitos em Israel.'}],
+  curiosidade:'O cântico de Simeão, o Nunc Dimittis, é rezado até hoje como oração da noite em várias tradições cristãs — a oração de quem pode dormir em paz porque já viu a salvação.'
+},
+{
+  id:'ana', nome:'Ana, a profetisa', sig:'“graça” (Channah)', era:'nt',
+  periodo:'c. 4 a.C.', onde:'templo de Jerusalém', publico:'todos os que esperavam a redenção em Jerusalém', livro:'—  (Lucas 2:36-38)',
+  resumo:'Oitenta e quatro anos de viuvez, jejum e oração no templo — e a alegria de ser a primeira a anunciar.',
+  modos:['espirito','louvor'],
+  epigrafe:{t:'Falava dele a todos os que esperavam a redenção em Jerusalém.', ref:'Lucas 2:38'},
+  quem:'Filha de Fanuel, da tribo de Aser — uma das tribos do Norte, dispersas séculos antes, o que torna a sua presença ali notável. Casou-se jovem, ficou viúva após sete anos e viveu como viúva até os 84. “Não se afastava do templo, servindo a Deus em jejuns e orações, de noite e de dia.”',
+  chamado:'Não registrado. Lucas simplesmente a chama de profetisa — a única mulher assim designada no Novo Testamento — e descreve a sua vida de adoração contínua.',
+  voz:'Ana representa o modo de revelação mais persistente e menos espetacular: décadas de jejum e oração produzindo um discernimento tão afinado que ela reconhece o Messias num bebê comum. “Sobrevindo na mesma hora”, ela dá graças e começa a falar — e a sua profecia é essencialmente testemunho: falar dele a quem espera.',
+  mensagem:['A perseverança na adoração forma discernimento.','A dor não impede o serviço: uma viúva sem filhos tornou-se voz de esperança para toda uma cidade.','Profetizar, na sua forma mais simples, é falar de Cristo a quem espera.'],
+  cristo:'Ana e Simeão formam o par de testemunhas — um homem e uma mulher — exigido pela Lei para confirmar um testemunho (Dt 19:15). A chegada do Messias foi legalmente atestada no templo por dois idosos.',
+  hoje:'Anos de fidelidade escondida não são desperdício. Formam o tipo de pessoa capaz de reconhecer Deus quando ele passa disfarçado de coisa comum.',
+  versiculos:[{ref:'Lucas 2:37',t:'Não se afastava do templo, servindo a Deus em jejuns e orações, de noite e de dia.'},{ref:'Lucas 2:38',t:'E sobrevindo na mesma hora, dava graças a Deus.'},{ref:'1 Timóteo 5:5',t:'A que é verdadeiramente viúva... persevera de noite e de dia em rogos e orações.'}],
+  curiosidade:'Ana é a única pessoa no Novo Testamento explicitamente chamada de “profetisa” — e sua profecia registrada consiste inteiramente em falar de Jesus aos outros.'
+},
+{
+  id:'jesus', nome:'Jesus, o Profeta prometido', sig:'“o Senhor salva” (Yeshua)', era:'nt',
+  periodo:'c. 27–30 d.C. (ministério público)', onde:'Galileia, Judeia, Jerusalém', publico:'Israel e, por meio dele, o mundo', livro:'—  (os quatro evangelhos)',
+  resumo:'Não fala em nome de Deus: fala como Deus. Nele todos os profetas encontram o seu conteúdo.',
+  modos:['face','palavra','visao'],
+  epigrafe:{t:'Ouvistes que foi dito aos antigos... eu, porém, vos digo.', ref:'Mateus 5:21-22'},
+  quem:'O carpinteiro de Nazaré que o povo reconhecia como profeta — “um grande profeta se levantou entre nós” (Lc 7:16) — e que assumiu explicitamente esse papel: “não convém que morra um profeta fora de Jerusalém” (Lc 13:33). É o cumprimento de Deuteronômio 18:15, o profeta semelhante a Moisés, e ao mesmo tempo é infinitamente mais: sacerdote, rei e Filho.',
+  chamado:'No batismo, o Espírito desce como pomba e a voz do Pai declara: “este é o meu Filho amado”. Não é uma comissão dada a um servo, é o reconhecimento público de uma identidade que já existia — “antes que Abraão existisse, eu sou”.',
+  voz:'Aqui a mecânica da revelação muda de natureza. Todo profeta dizia “assim diz o Senhor”; Jesus diz “eu, porém, vos digo”. Ele descreve a sua fonte como visão contínua do Pai — “o Filho não pode fazer coisa alguma de si mesmo, senão o que vir fazer o Pai” (Jo 5:19) — e como palavra recebida: “falo do mundo o que dele tenho ouvido” (Jo 8:26). É o único que fala de Deus a partir de dentro de Deus, o que Números 12 chamaria de “boca a boca” elevado à máxima potência.',
+  mensagem:['O Reino de Deus chegou e exige arrependimento e fé.','A Lei interiorizada: a ira já é homicídio, o olhar já é adultério (Mt 5).','Profecias cumpridas e por cumprir: a destruição do templo (Mt 24:2), a própria morte e ressurreição, a negação de Pedro, a vinda do Espírito e a sua volta.','“O céu e a terra passarão, mas as minhas palavras não hão de passar” (Mt 24:35).'],
+  sinais:['Os milagres como “sinais” que revelam quem ele é (Jo 20:30-31).','A purificação do templo e a figueira seca — atos proféticos no estilo dos antigos profetas.'],
+  cristo:'“O testemunho de Jesus é o espírito de profecia” (Ap 19:10). Toda a linha que vai de Enoque a Malaquias converge nele; e no monte da transfiguração, quando Moisés e Elias aparecem, a voz do Pai encerra a questão: “este é o meu Filho amado; a ele ouvi”.',
+  hoje:'Se você quer saber se uma voz é de Deus, compare-a com a voz dele. A revelação definitiva já foi dada — não em um livro apenas, mas em uma pessoa.',
+  versiculos:[{ref:'João 5:19',t:'O Filho por si mesmo não pode fazer coisa alguma, senão o que vir fazer o Pai.'},{ref:'Hebreus 1:2',t:'Nestes últimos dias nos falou pelo Filho.'},{ref:'Lucas 24:44',t:'Era necessário que se cumprisse tudo o que de mim estava escrito na lei de Moisés, e nos profetas e nos salmos.'}],
+  curiosidade:'Jesus é o único profeta que anunciou a própria morte, marcou a data da própria ressurreição e cumpriu as duas coisas — e é o único a quem o Pai mandou expressamente ouvir.'
+},
+{
+  id:'agabo', nome:'Ágabo', sig:'“gafanhoto” ou “amar” (Hagabos)', era:'nt',
+  periodo:'c. 44–57 d.C.', onde:'Jerusalém, Antioquia e Cesareia', publico:'as primeiras igrejas', livro:'—  (Atos 11 e 21)',
+  resumo:'O profeta da igreja primitiva que anunciou uma fome e amarrou as próprias mãos com o cinto de Paulo.',
+  modos:['espirito','ato'],
+  epigrafe:{t:'Assim ligarão os judeus em Jerusalém o homem de quem é este cinto.', ref:'Atos 21:11'},
+  quem:'Profeta itinerante vindo de Jerusalém, mencionado duas vezes em Atos. Representa um ministério profético reconhecido e ativo na igreja do primeiro século, ao lado de apóstolos e mestres.',
+  chamado:'Não registrado. Lucas o apresenta simplesmente como um dos profetas que desciam de Jerusalém a Antioquia.',
+  voz:'Ágabo “significava, por espírito, que haveria uma grande fome em todo o mundo” — e ela veio, no tempo de Cláudio. Na segunda aparição, usa a mesma linguagem dos profetas antigos: toma o cinto de Paulo, amarra as próprias mãos e pés e diz “isto diz o Espírito Santo”. Ato simbólico puro, no melhor estilo de Ezequiel e Jeremias, agora dentro da igreja.',
+  mensagem:['A profecia neotestamentária pode incluir previsão — e ela é verificável.','O propósito é preparar, não paralisar: a igreja de Antioquia respondeu à profecia enviando socorro aos irmãos da Judeia.','Saber o custo antecipadamente não anula a obediência: Paulo ouviu, chorou com os irmãos e foi assim mesmo.'],
+  cristo:'A resposta de Paulo — “estou pronto não só a ser ligado, mas ainda a morrer em Jerusalém pelo nome do Senhor Jesus” — ecoa Lucas 9:51, quando Jesus “firmou o seu rosto” para ir a Jerusalém.',
+  hoje:'Uma palavra profética verdadeira informa; ela não decide por você. Os irmãos interpretaram o aviso como “não vá”; Paulo entendeu como “vá sabendo o preço”.',
+  versiculos:[{ref:'Atos 11:28',t:'E, levantando-se um deles, chamado Ágabo, dava a entender pelo Espírito, que haveria uma grande fome.'},{ref:'Atos 21:13',t:'Que fazeis vós, chorando e magoando-me o coração?'},{ref:'Atos 21:14',t:'E, como não podíamos persuadi-lo, nos aquietamos, dizendo: Faça-se a vontade do Senhor.'}],
+  curiosidade:'A profecia de Ágabo sobre a fome foi o gatilho da primeira coleta transcultural da história da igreja: gentios de Antioquia enviando ajuda a judeus da Judeia.'
+},
+{
+  id:'antioquia', nome:'Os profetas de Antioquia e Jerusalém', sig:'Barnabé, Simeão, Lúcio, Manaém, Judas e Silas', era:'nt',
+  periodo:'c. 46–50 d.C.', onde:'Antioquia da Síria e Jerusalém', publico:'as igrejas locais e a missão aos gentios', livro:'—  (Atos 13 e 15)',
+  resumo:'Ouviram o Espírito enquanto adoravam e jejuavam — e a missão mundial começou ali.',
+  modos:['espirito','louvor','palavra'],
+  epigrafe:{t:'Apartai-me a Barnabé e a Saulo para a obra a que os tenho chamado.', ref:'Atos 13:2'},
+  quem:'Um grupo notavelmente diverso na igreja de Antioquia: Barnabé, o levita cipriota; Simeão, chamado Níger; Lúcio de Cirene, no norte da África; Manaém, criado com Herodes, o tetrarca; e Saulo de Tarso. Em Jerusalém, Judas Barsabás e Silas — “também eles profetas” — foram enviados para confirmar as igrejas gentílicas.',
+  chamado:'Não há relato individual. O que Lucas registra é o contexto: “servindo eles ao Senhor, e jejuando, disse o Espírito Santo...”. A revelação decisiva veio no meio de um culto, não numa experiência privada.',
+  voz:'É o padrão neotestamentário da direção coletiva: adoração, jejum, escuta, confirmação da comunidade, imposição de mãos, envio. E, em Atos 15, a profecia aparece na sua função mais comum: Judas e Silas “exortaram e confirmaram os irmãos com muitas palavras” — edificação, exortação e consolação, exatamente como Paulo definiria depois.',
+  mensagem:['Direção estratégica costuma vir à igreja reunida, não ao indivíduo isolado.','O ministério profético confirma e fortalece — não apenas prevê.','A missão aos gentios nasceu de uma palavra profética obedecida.'],
+  cristo:'“Ide por todo o mundo” já havia sido dito pelo Ressuscitado; em Antioquia o Espírito apenas apontou quem, quando e por onde começar. A palavra profética serve à comissão já dada.',
+  hoje:'Se você busca direção, considere o método de Antioquia: sirva, jejue, ore com outros e espere. Deus fala com surpreendente frequência a comunidades que estão adorando.',
+  versiculos:[{ref:'Atos 13:2',t:'Servindo eles ao Senhor, e jejuando, disse o Espírito Santo.'},{ref:'Atos 15:32',t:'Depois Judas e Silas, que também eram profetas, exortaram e confirmaram os irmãos com muitas palavras.'},{ref:'1 Coríntios 14:3',t:'O que profetiza fala aos homens para edificação, exortação e consolação.'}],
+  curiosidade:'A lista de Atos 13:1 reúne um cipriota, um africano negro, um cireneu, um aristocrata criado na corte de Herodes e um ex-perseguidor fariseu. A primeira equipe profética da igreja gentílica era o oposto de homogênea.'
+},
+{
+  id:'filhasfilipe', nome:'As quatro filhas de Filipe', sig:'profetisas anônimas', era:'nt',
+  periodo:'c. 57 d.C.', onde:'Cesareia', publico:'a igreja local', livro:'—  (Atos 21:8-9)',
+  resumo:'Quatro mulheres jovens que profetizavam na casa de um evangelista — e o cumprimento visível de Joel.',
+  modos:['espirito'],
+  epigrafe:{t:'E tinha este quatro filhas virgens, que profetizavam.', ref:'Atos 21:9'},
+  quem:'Filhas de Filipe, um dos sete escolhidos em Atos 6 e depois chamado “o evangelista”, o mesmo que pregou em Samaria e batizou o eunuco etíope. Lucas as menciona de passagem, sem nomes e sem transcrever nenhuma de suas profecias — mas registra o fato como algo normal na igreja.',
+  chamado:'Não registrado.',
+  voz:'Nenhuma palavra delas foi preservada. O que ficou foi a existência delas: quatro mulheres exercendo o dom profético em uma casa cristã, mencionadas sem qualquer justificativa ou explicação — sinal de que aquilo já era comum na igreja do primeiro século.',
+  mensagem:['O derramamento do Espírito prometido por Joel incluiu explicitamente “as vossas filhas profetizarão”.','A profecia na igreja acontece na casa, na vida ordinária, e não apenas em grandes assembleias.'],
+  cristo:'São a evidência prática de que o Pentecostes cumpriu Joel 2:28-29 sem restrição de gênero, idade ou posição social — a igreja de Cristo como comunidade profética.',
+  hoje:'Não espere que Deus só fale por meio de quem tem título. A Bíblia registra quatro profetisas sem nome e um profeta de renome (Ágabo) atuando na mesma cidade e na mesma semana.',
+  versiculos:[{ref:'Atos 2:17',t:'Os vossos filhos e as vossas filhas profetizarão.'},{ref:'Atos 21:8-9',t:'Entrando em casa de Filipe, o evangelista... e tinha este quatro filhas virgens, que profetizavam.'},{ref:'1 Coríntios 11:5',t:'Mas toda a mulher que ora ou profetiza.'}],
+  curiosidade:'O historiador Eusébio registra que essas quatro irmãs se tornaram figuras conhecidas na igreja da Ásia Menor, citadas como testemunhas vivas da era apostólica.'
+},
+{
+  id:'joaopatmos', nome:'João, o vidente de Patmos', sig:'“o Senhor é gracioso” (Yochanan)', era:'nt',
+  periodo:'c. 95 d.C.', onde:'ilha de Patmos, no mar Egeu', publico:'as sete igrejas da Ásia — e a igreja de todos os tempos', livro:'Apocalipse — 22 capítulos',
+  resumo:'O último profeta bíblico: exilado numa ilha, foi arrebatado no Espírito e viu o fim da história.',
+  modos:['arrebatamento','visao','anjo','voz'],
+  epigrafe:{t:'Eu fui arrebatado no Espírito, no dia do Senhor, e ouvi detrás de mim uma grande voz, como de trombeta.', ref:'Apocalipse 1:10'},
+  quem:'O apóstolo, filho de Zebedeu, irmão de Tiago, o discípulo “a quem Jesus amava”. Já idoso, degredado em Patmos “por causa da palavra de Deus e pelo testemunho de Jesus Cristo”. Escreveu o último livro da Bíblia — e nele se apresenta não como apóstolo, mas como “vosso irmão e companheiro na aflição”.',
+  chamado:'“Escreve num livro o que vês, e envia-o às sete igrejas.” O chamado veio no exílio, num domingo, com a visão do Cristo glorificado — cabelos brancos como a lã, olhos como chama de fogo, voz como de muitas águas. João “caiu a seus pés como morto”, e a mão direita do Senhor o levantou: “não temas”.',
+  voz:'Apocalipse reúne praticamente todos os canais de revelação da Bíblia: arrebatamento no Espírito, voz audível, visões sucessivas, um anjo intérprete que explica os símbolos, cartas ditadas às igrejas e até a ordem de não escrever o que os sete trovões falaram. Como Ezequiel, João também come um livrinho — doce na boca, amargo no ventre: a palavra de Deus é doce de receber e amarga de carregar.',
+  mensagem:['Cristo caminha no meio dos candeeiros: conhece as obras, o cansaço e as falhas de cada igreja.','O Cordeiro que foi morto é digno de abrir o livro da história.','A perseverança dos santos: “aqui está a paciência dos santos” (14:12).','Tudo termina bem: novo céu, nova terra, e Deus enxugando toda lágrima (21:4).'],
+  cristo:'O livro se chama “Apocalipse de Jesus Cristo” — não sobre ele, mas dele. É o mesmo Jesus dos evangelhos visto agora em glória, e a única profecia bíblica que se encerra com uma promessa em primeira pessoa: “certamente cedo venho”.',
+  hoje:'Deus fala em ilhas de exílio. Se você está num lugar de isolamento forçado, saiba que a maior revelação do Novo Testamento nasceu exatamente aí.',
+  versiculos:[{ref:'Apocalipse 1:17',t:'Não temas; eu sou o primeiro e o último.'},{ref:'Apocalipse 10:10',t:'Na minha boca era doce como mel; mas, havendo-o comido, o meu ventre ficou amargo.'},{ref:'Apocalipse 22:20',t:'Certamente cedo venho. Amém; ora vem, Senhor Jesus.'}],
+  curiosidade:'O Apocalipse é o único livro da Bíblia que promete bênção a quem simplesmente o lê em voz alta e ouve (Ap 1:3) — e o único que termina com uma advertência solene contra acrescentar ou tirar qualquer palavra.'
+},
+];
+
 const MODULOS = {
   mateus5_7:{
     id:'mateus5_7', badge:'✦', titulo:'Sermão do Monte', referencia:'Mateus 5–7',
@@ -865,6 +1939,17 @@ const MODULOS = {
     tituloJulg:'Ageu — Considerai os Vossos Caminhos',
     epigrafe:{texto:'Subi ao monte, e trazei madeira, e edificai a casa; e dela me agradarei e serei glorificado, diz o Senhor.', ref:'Ag 1:8'},
     // Livro apenas de estudo — sem módulo de Julgamento (sem avaliar()).
+  },
+
+  // Módulo da seção Profetas: `grupo:'profetas'` faz a home NÃO listá-lo entre os Módulos;
+  // ele aparece como card de abertura da galeria de profetas.
+  profetismo:{
+    id:'profetismo', badge:'☍', titulo:'Panorama Profético', referencia:'Como Deus falava aos profetas',
+    resumo:'O que era um profeta, como Deus falava (visão, sonho, boca a boca), o chamado, o teste do verdadeiro e o preço da vocação.',
+    tipo:'livro', grupo:'profetas',
+    estudo:PROFETISMO,
+    tituloJulg:'Panorama Profético — Como Deus Falava aos Profetas',
+    epigrafe:{texto:'Certamente o Senhor Deus não fará coisa alguma, sem ter revelado o seu segredo aos seus servos, os profetas.', ref:'Am 3:7'},
   },
 };
 
@@ -1001,6 +2086,8 @@ function render(){
   if(view.name==='home') return renderHome(app);
   if(view.name==='modulo') return renderModulo(app, view.modId, view.tab||(MODULOS[view.modId].estudo?'estudo':'julgamento'));
   if(view.name==='secao') return renderSecao(app, view.modId, view.secId);
+  if(view.name==='profetas') return renderProfetas(app);
+  if(view.name==='profeta') return renderProfeta(app, view.pid);
   if(view.name==='quiz') return renderQuiz(app, view.modId);
 }
 
@@ -1008,7 +2095,7 @@ function render(){
 function renderHome(app){
   setHeader('BibliStudies','app de estudos bíblicos',false);
   const hero=el('div','hero');
-  hero.append(el('div','kicker','Estude a Palavra · ponto a ponto · v6'));
+  hero.append(el('div','kicker','Estude a Palavra · ponto a ponto · v7'));
   hero.append(el('h2','','Um app de estudos bíblicos com dois modos: estudar e julgar.'));
   hero.append(el('p','','Cada texto é um módulo. Abra o modo Estudo para percorrer a passagem verso a verso pelo método indutivo — Observar, Interpretar, Aplicar — ou o modo Julgamento, que modela a passagem como uma estrutura de decisão.'));
   app.append(hero);
@@ -1017,6 +2104,7 @@ function renderHome(app){
   const mods=el('div','mods');
   for(const id in MODULOS){
     const m=MODULOS[id];
+    if(m.grupo) continue;              // módulos de outra seção (ex.: Profetas) não entram aqui
     const card=el('button','modcard'); card.type='button';
     const row=el('div','top-row');
     row.append(el('div','badge',m.badge));
@@ -1040,6 +2128,48 @@ function renderHome(app){
     mods.append(card);
   }
   app.append(mods);
+
+  // ---- Seção Profetas ----
+  const pe=el('p','eyebrow','Profetas · Os mensageiros de Deus'); pe.style.marginTop='30px'; app.append(pe);
+  const psub=el('p',null,'Do primeiro ao último — incluindo os doze menores e os profetas do Novo Testamento. Quem eram, como foram chamados e, sobretudo, como ouviam a voz de Deus.');
+  psub.style.cssText='color:var(--muted); font-size:14px; margin:-4px 0 14px; max-width:60ch'; app.append(psub);
+
+  const pmods=el('div','mods');
+
+  // card 1 — o estudo do panorama (módulo profetismo)
+  const pm=MODULOS.profetismo;
+  const c1=el('button','modcard prof-card'); c1.type='button';
+  const r1=el('div','top-row'); r1.append(el('div','badge',pm.badge));
+  const i1=el('div',''); i1.style.flex='1'; i1.style.minWidth='0';
+  i1.append(el('div','ref',pm.referencia)); i1.append(el('h3','',pm.titulo)); i1.append(el('p','',pm.resumo));
+  r1.append(i1); c1.append(r1);
+  const f1=el('div','foot');
+  f1.append(tagEl('📖 Estudo · '+pm.estudo.secoes.length+' seções',true));
+  const pr1=store.progresso('profetismo');
+  const b1=el('div','progress'); const bi1=el('i'); bi1.style.width=pr1.pct+'%'; b1.append(bi1);
+  f1.append(b1); f1.append(el('span','pct',pr1.pct+'%'));
+  c1.append(f1);
+  c1.onclick=()=>go({name:'modulo',modId:'profetismo',tab:'estudo'});
+  pmods.append(c1);
+
+  // card 2 — a galeria de perfis
+  const gp=progressoProfetas();
+  const c2=el('button','modcard prof-card'); c2.type='button';
+  const r2=el('div','top-row'); r2.append(el('div','badge','✍'));
+  const i2=el('div',''); i2.style.flex='1'; i2.style.minWidth='0';
+  i2.append(el('div','ref','Galeria · de Enoque a João de Patmos'));
+  i2.append(el('h3','','Os Profetas, um a um'));
+  i2.append(el('p','','Perfil completo de cada profeta: quem era, o chamado, como ouvia a voz de Deus, a mensagem central, os atos proféticos e como aponta para Cristo.'));
+  r2.append(i2); c2.append(r2);
+  const f2=el('div','foot');
+  f2.append(tagEl('👤 '+PROFETAS.length+' perfis',true));
+  f2.append(tagEl('🕮 '+ERAS.length+' eras',false));
+  const b2=el('div','progress'); const bi2=el('i'); bi2.style.width=gp.pct+'%'; b2.append(bi2);
+  f2.append(b2); f2.append(el('span','pct',gp.pct+'%'));
+  c2.append(f2);
+  c2.onclick=()=>go({name:'profetas'});
+  pmods.append(c2);
+  app.append(pmods);
 
   // ---- Seção Carisma (seminário) ----
   const eb=el('p','eyebrow','Carisma · Seminário Teológico'); eb.style.marginTop='30px'; app.append(eb);
@@ -1154,7 +2284,9 @@ function renderSecao(app, modId, secId){
   // passos indutivos
   sec.append(stepEl('o','Observar','O que o texto diz?',s.observar));
   const inter=stepEl('i','Interpretar','O que significa?',s.interpretar);
-  if(s.original){ const o=el('div','original'); o.append(el('div','gl','No original (grego)')); o.append(el('div','w',s.original.palavra)); o.append(el('div','s',s.original.sentido)); inter.append(o); }
+  if(s.original){ const o=el('div','original');
+    const idioma=s.original.idioma || (/[֐-׿]/.test(s.original.palavra)?'hebraico':'grego');
+    o.append(el('div','gl','No original ('+idioma+')')); o.append(el('div','w',s.original.palavra)); o.append(el('div','s',s.original.sentido)); inter.append(o); }
   sec.append(inter);
   sec.append(stepEl('a','Aplicar','O que muda na minha vida?',s.aplicar));
 
@@ -1205,6 +2337,197 @@ function renderSecao(app, modId, secId){
 
   app.append(sec);
 }
+/* =====================================================================
+   PROFETAS — galeria e perfil
+   ===================================================================== */
+let fEra='todas', fModo='todos';
+
+function progressoProfetas(){
+  let d=0; PROFETAS.forEach(p=>{ if(store.done('profetas',p.id)) d++; });
+  return {done:d, total:PROFETAS.length, pct: PROFETAS.length?Math.round(d/PROFETAS.length*100):0};
+}
+function eraDe(id){ return ERAS.find(e=>e.id===id) || {id, nome:id, dt:'', desc:''}; }
+function profetasFiltrados(){
+  return PROFETAS.filter(p=>(fEra==='todas'||p.era===fEra) && (fModo==='todos'||(p.modos||[]).includes(fModo)));
+}
+function modoEl(chave){
+  const m=MODOS[chave]; if(!m) return el('span','modo',chave);
+  const s=el('span','modo '+m.cls, m.rotulo); s.title=m.desc; return s;
+}
+
+function renderProfetas(app){
+  setHeader('Profetas','de Enoque a João de Patmos',true);
+
+  const head=el('div','modhead');
+  head.append(el('div','ref',PROFETAS.length+' perfis · '+ERAS.length+' eras · do primeiro ao último'));
+  head.append(el('h2','','Os Profetas, um a um'));
+  head.append(el('p','','Cada perfil traz quem o profeta era, como foi chamado, de que modo ouvia a voz de Deus, a mensagem central, os atos proféticos, como aponta para Cristo e o que isso muda hoje. Comece pelo Panorama Profético se ainda não o leu — ele explica a mecânica da revelação que cada perfil pressupõe.'));
+  app.append(head);
+
+  const pr=progressoProfetas();
+  const bar=el('div','plan-bar');
+  bar.append(el('span','pct','Lidos'));
+  const pg=el('div','progress'); const pi=el('i'); pi.style.width=pr.pct+'%'; pg.append(pi); bar.append(pg);
+  bar.append(el('span','pct',pr.done+'/'+pr.total));
+  app.append(bar);
+
+  // filtro por era
+  app.append(el('div','flabel','Filtrar por era'));
+  const f1=el('div','filters');
+  const chipEra=(id,txt)=>{ const b=el('button','fchip'+(fEra===id?' on':''),txt); b.type='button';
+    b.onclick=()=>{ fEra=id; repaintProfetas(); }; return b; };
+  f1.append(chipEra('todas','Todas'));
+  ERAS.forEach(e=>{ const n=PROFETAS.filter(p=>p.era===e.id).length; f1.append(chipEra(e.id, e.nome+' ('+n+')')); });
+  app.append(f1);
+
+  // filtro por modo de revelação
+  app.append(el('div','flabel','Filtrar por como ouvia a voz de Deus'));
+  const f2=el('div','filters');
+  const chipModo=(id,txt)=>{ const b=el('button','fchip'+(fModo===id?' on':''),txt); b.type='button';
+    b.onclick=()=>{ fModo=id; repaintProfetas(); }; return b; };
+  f2.append(chipModo('todos','Todos os modos'));
+  for(const k in MODOS){ const n=PROFETAS.filter(p=>(p.modos||[]).includes(k)).length; if(!n) continue;
+    f2.append(chipModo(k, MODOS[k].rotulo+' ('+n+')')); }
+  app.append(f2);
+
+  const lista=profetasFiltrados();
+  if(!lista.length){ const v=el('p','verdict-empty','Nenhum profeta corresponde a esse filtro.'); v.style.marginTop='24px'; app.append(v); return; }
+
+  ERAS.forEach(e=>{
+    const doGrupo=lista.filter(p=>p.era===e.id);
+    if(!doGrupo.length) return;
+    const eh=el('div','era-h');
+    eh.append(el('h3','',e.nome));
+    eh.append(el('span','dt',e.dt));
+    eh.append(el('span','ln'));
+    eh.append(el('span','n',doGrupo.length+' perfis'));
+    app.append(eh);
+    app.append(el('p','era-desc',e.desc));
+    const grid=el('div','pgrid');
+    doGrupo.forEach(p=>{
+      const lido=store.done('profetas',p.id);
+      const card=el('button','pcard'+(lido?' lido':'')); card.type='button';
+      const t=el('div','pt');
+      t.append(el('h4','',p.nome));
+      t.append(el('span','per',p.periodo));
+      card.append(t);
+      card.append(el('div','sg',p.sig));
+      card.append(el('div','rs',p.resumo));
+      const ms=el('div','modos');
+      (p.modos||[]).forEach(k=>ms.append(modoEl(k)));
+      if(lido) ms.append(el('span','chk','✓ lido'));
+      card.append(ms);
+      card.onclick=()=>go({name:'profeta',pid:p.id});
+      grid.append(card);
+    });
+    app.append(grid);
+  });
+}
+function repaintProfetas(){ const app=$('#app'); app.innerHTML=''; renderProfetas(app); }
+
+function pStep(icone,kind,lab,titulo,conteudo){
+  const step=el('div','step');
+  const sh=el('div','sh');
+  const ic=el('div','ic '+kind); ic.textContent=icone; sh.append(ic);
+  const h=el('div',''); h.append(el('div','lab',lab)); h.append(el('h4','',titulo)); sh.append(h);
+  step.append(sh);
+  const sb=el('div','sb');
+  if(Array.isArray(conteudo)){ const ul=el('ul','bullets'); conteudo.forEach(x=>ul.append(el('li','',x))); sb.append(ul); }
+  else sb.append(el('p','',conteudo));
+  step.append(sb);
+  return step;
+}
+
+function renderProfeta(app, pid){
+  const idx=PROFETAS.findIndex(p=>p.id===pid);
+  const p=PROFETAS[idx];
+  const era=eraDe(p.era);
+  setHeader(p.nome, p.periodo, true);
+
+  const nav=el('div','sec-nav');
+  nav.append(el('span','','Perfil '+(idx+1)+' de '+PROFETAS.length));
+  nav.append(el('span','r',era.nome));
+  app.append(nav);
+
+  const head=el('div','pf-head');
+  head.append(el('div','sg',p.sig));
+  head.append(el('h2','',p.nome));
+  head.append(el('p','rs',p.resumo));
+  app.append(head);
+
+  // ficha
+  const mg=el('div','mgrid');
+  const cel=(k,v)=>{ if(!v) return; const c=el('div','cellm'); c.append(el('div','k',k)); c.append(el('div','v',v)); mg.append(c); };
+  cel('Período',p.periodo); cel('Onde',p.onde); cel('A quem falou',p.publico); cel('Livro',p.livro);
+  cel('Reis / contexto',p.reis); cel('Contemporâneos',p.contemporaneos);
+  app.append(mg);
+
+  // versículo-chave
+  const sc=el('div','scripture');
+  const v=el('span','v'); v.innerHTML='<span class="vn">'+p.epigrafe.ref+'</span>“'+p.epigrafe.t+'”'; sc.append(v);
+  app.append(sc);
+
+  // como ouvia — chips destacados
+  const mb=el('div','filters'); mb.style.margin='0 0 14px';
+  (p.modos||[]).forEach(k=>mb.append(modoEl(k)));
+  app.append(mb);
+
+  app.append(pStep('👤','o','Perfil','Quem era',p.quem));
+  app.append(pStep('📣','i','Chamado','Como Deus o chamou',p.chamado));
+  app.append(pStep('👂','a','Revelação','Como ouvia a voz de Deus',p.voz));
+  app.append(pStep('❖','i','Conteúdo','Mensagem central',p.mensagem));
+  if(p.sinais&&p.sinais.length) app.append(pStep('⚑','a','Sinais','Atos proféticos',p.sinais));
+  app.append(pStep('✝','o','Cristo','Como aponta para Cristo',p.cristo));
+  app.append(pStep('✔','a','Aplicação','Para a sua vida hoje',p.hoje));
+
+  // versículos-chave
+  if(p.versiculos&&p.versiculos.length){
+    const step=el('div','step');
+    const sh=el('div','sh'); const ic=el('div','ic i'); ic.textContent='✚'; sh.append(ic);
+    const h=el('div',''); h.append(el('div','lab','Escritura')); h.append(el('h4','','Versículos-chave')); sh.append(h);
+    step.append(sh);
+    const sb=el('div','sb'); const ul=el('ul','xrefs');
+    p.versiculos.forEach(r=>{ const li=el('li'); li.append(el('span','r',r.ref)); li.append(document.createTextNode('“'+r.t+'”')); ul.append(li); });
+    sb.append(ul); step.append(sb); app.append(step);
+  }
+
+  if(p.curiosidade){ const f=el('div','fact'); f.append(el('b','','Você sabia')); f.append(document.createTextNode(p.curiosidade)); app.append(f); }
+
+  // atalho para o módulo de estudo completo, quando existir
+  if(p.modulo && MODULOS[p.modulo]){
+    const lm=el('div','link-mod');
+    lm.append(el('span','em','📖'));
+    lm.append(document.createTextNode('Este profeta tem um estudo completo do livro, ponto a ponto.'));
+    const b=el('button','btn ghost sm'); b.type='button'; b.textContent='Abrir estudo de '+MODULOS[p.modulo].titulo;
+    b.onclick=()=>go({name:'modulo',modId:p.modulo,tab:'estudo'});
+    lm.append(b); app.append(lm);
+  }
+
+  // anotações
+  const ref=el('div','reflect');
+  ref.append(el('div','q','✍ O que a vida de '+p.nome+' ensina sobre ouvir e obedecer a Deus?'));
+  const ta=el('textarea'); ta.placeholder='Escreva sua reflexão... (salva automaticamente neste navegador)';
+  ta.value=store.nota('profetas',p.id);
+  const saved=el('div','saved','');
+  let tmr=null;
+  ta.oninput=()=>{ store.setNota('profetas',p.id,ta.value); saved.textContent='salvo ✓'; clearTimeout(tmr); tmr=setTimeout(()=>saved.textContent='',1400); };
+  ref.append(ta); ref.append(saved); app.append(ref);
+
+  // rodapé
+  const foot=el('div','sec-foot');
+  const lido=store.done('profetas',p.id);
+  const bDone=el('button','btn'+(lido?' done':'')); bDone.type='button';
+  bDone.textContent=lido?'✓ Estudado':'Marcar como estudado';
+  bDone.onclick=()=>{ store.setDone('profetas',p.id,!store.done('profetas',p.id)); go(view); };
+  foot.append(bDone);
+  const navb=el('div','navbtns');
+  if(idx>0){ const b=el('button','btn ghost sm'); b.type='button'; b.textContent='← '+PROFETAS[idx-1].nome; b.onclick=()=>go({name:'profeta',pid:PROFETAS[idx-1].id}); navb.append(b); }
+  if(idx<PROFETAS.length-1){ const b=el('button','btn sm'); b.type='button'; b.textContent=PROFETAS[idx+1].nome+' →'; b.onclick=()=>go({name:'profeta',pid:PROFETAS[idx+1].id}); navb.append(b); }
+  else { const b=el('button','btn ghost sm'); b.type='button'; b.textContent='Voltar à galeria'; b.onclick=()=>go({name:'profetas'}); navb.append(b); }
+  foot.append(navb);
+  app.append(foot);
+}
+
 function stepEl(kind,titulo,lab,texto){
   const step=el('div','step');
   const sh=el('div','sh');
@@ -1449,7 +2772,8 @@ function renderVerdict(){
 }
 function renderCompare(){
   syncPessoa(); $('#comparePanel').hidden=false; const grid=$('#cmpGrid'); grid.innerHTML='';
-  for(const id in MODULOS){ const m=MODULOS[id]; const r=m.avaliar(pessoa); const card=el('div','cmp');
+  for(const id in MODULOS){ const m=MODULOS[id]; if(!m.avaliar) continue;   // livros/estudos não entram na comparação
+    const r=m.avaliar(pessoa); const card=el('div','cmp');
     card.append(el('div','ct',m.referencia)); card.append(el('h4','',m.titulo));
     r.status.forEach(s=>{ const row=el('div','row'); row.append(el('span','',s.rotulo));
       const cls=s.classe==='good'?'v-good':s.classe==='bad'?'v-bad':s.classe==='warn'?'v-warn':'v-mut'; row.append(el('b',cls,s.valor)); card.append(row); });
@@ -1477,6 +2801,7 @@ $('#themeBtn').onclick=()=>{ const root=document.documentElement;
   root.setAttribute('data-theme',cur==='dark'?'light':'dark'); };
 $('#backBtn').onclick=()=>{
   if(view.name==='secao') return go({name:'modulo',modId:view.modId,tab:'estudo'});
+  if(view.name==='profeta') return go({name:'profetas'});
   if(view.name==='modulo') return go({name:'home'});
   go({name:'home'});
 };

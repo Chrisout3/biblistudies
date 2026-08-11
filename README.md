@@ -31,6 +31,7 @@ Arquivo único, sem instalação:
 |---|---|---|
 | **Sermão do Monte** (Mt 5–7) | ✅ 20 seções (Bem-aventuranças → as duas casas) | ✅ justiça do coração |
 | **Ageu** (livro completo) | ✅ 10 seções (todo o livro, cap. 1–2) | — (livro só de estudo) |
+| **Panorama Profético** | ✅ 14 seções (seção Profetas) | — (livro só de estudo) |
 | **Romanos 2** | em breve | ✅ justo / hipócrita |
 | **Tiago 2** | em breve | ✅ fé viva/morta |
 
@@ -44,10 +45,12 @@ As seções de estudo que tocam o motor (ira, olhar cobiçoso, frutos) têm um b
 ## Estrutura do código (`index.html`, dentro do `<script>`)
 
 1. **Motor de julgamento** — `ACOES`, `Pessoa`, `DECALOGO`, `violacoes()`.
-2. **`SERMAO`** — o conteúdo do estudo do Sermão do Monte (contexto + `secoes[]`).
-3. **`MODULOS`** — um objeto por texto: metadados, `estudo` (opcional) e `avaliar()`.
-4. **`store`** — progresso e notas via `localStorage`.
-5. **Render/navegação** — `home → modulo (abas) → secao`.
+2. **`SERMAO`** / **`AGEU`** — o conteúdo dos estudos (contexto + `secoes[]`).
+3. **`PROFETISMO`**, **`MODOS`**, **`ERAS`**, **`PROFETAS`** — a seção Profetas.
+4. **`MODULOS`** — um objeto por texto: metadados, `estudo` (opcional) e `avaliar()`.
+5. **`CARISMA`** — os quizzes do seminário.
+6. **`store`** — progresso e notas via `localStorage`.
+7. **Render/navegação** — `home → modulo (abas) → secao` e `home → profetas → profeta`.
 
 ## Adicionar uma SEÇÃO de estudo
 
@@ -88,6 +91,49 @@ MODULOS.galatas5 = {
 
 `classe` aceita `good | bad | warn | neutral`. Home, abas, comparação e cenários passam a
 incluir o módulo automaticamente. Precisa de uma ação nova? Adicione-a antes em `ACOES`.
+
+## Seção Profetas
+
+A home tem uma seção **Profetas · Os mensageiros de Deus**, com duas portas de entrada:
+
+1. **Panorama Profético** — módulo de estudo (`MODULOS.profetismo`, conteúdo em `PROFETISMO`)
+   com 14 seções indutivas sobre *o que era um profeta* e *como Deus falava*: nabi/roeh/hozeh,
+   Números 12:6-8 (visão, sonho, boca a boca), a fórmula "veio a palavra do Senhor", o chamado,
+   o teste do falso profeta, os atos simbólicos, o preço da vocação, as escolas dos profetas,
+   a voz mansa e delicada, 2 Pedro 1:21, de Moisés a Cristo e a profecia na igreja.
+2. **Galeria — Os Profetas, um a um** (`PROFETAS`): **54 perfis** em 8 eras (`ERAS`), de Enoque
+   a João de Patmos, incluindo os doze menores, os profetas anônimos e os do Novo Testamento.
+
+O módulo do panorama leva `grupo:'profetas'`, o que faz a home **não** listá-lo entre os Módulos
+(ele aparece como card da seção Profetas). Use o mesmo truque para agrupar módulos futuros.
+
+Cada perfil tem: ficha (período, onde, a quem falou, livro, reis, contemporâneos), versículo-chave,
+**os modos pelos quais ouvia a voz de Deus** (`MODOS` — palavra, visão, sonho, anjo, boca a boca,
+Espírito, voz audível, ato simbólico, arrebatamento, pela Escritura, no louvor), quem era, o chamado,
+como ouvia, mensagem central, atos proféticos, como aponta para Cristo, aplicação, versículos-chave
+e uma curiosidade. Progresso ("estudado") e anotações são salvos por perfil, como nas seções de estudo.
+
+A galeria tem filtro por **era** e por **modo de revelação** — dá para ver, por exemplo, todos os
+profetas que receberam a palavra por ato simbólico. Perfis podem apontar para um módulo de estudo
+completo com `modulo:'ageu'`.
+
+Para acrescentar um profeta, adicione um objeto ao array `PROFETAS`:
+
+```js
+{
+  id:'natan2', nome:'Nome', sig:'“significado” (transliteração)', era:'corte',
+  periodo:'c. 900 a.C.', onde:'lugar', publico:'a quem falou', livro:'— ou o livro',
+  reis:'opcional', contemporaneos:'opcional', modulo:'ageu',   // opcional
+  resumo:'Uma frase para o card.',
+  modos:['palavra','visao'],                                    // chaves de MODOS
+  epigrafe:{t:'Versículo-chave.', ref:'Livro 1:1'},
+  quem:'...', chamado:'...', voz:'Como ouvia a voz de Deus.',
+  mensagem:['bullet','bullet'], sinais:['opcional'],
+  cristo:'...', hoje:'...',
+  versiculos:[{ref:'Livro 1:1', t:'...'}],
+  curiosidade:'opcional'
+}
+```
 
 ## Aba Carisma (quizzes do seminário)
 
