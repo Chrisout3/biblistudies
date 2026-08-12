@@ -142,7 +142,11 @@ escolha gerados a partir das apostilas das aulas (PDFs em `carisma/`). Cada quiz
 explicação e referência a cada resposta, calcula a pontuação e salva a melhor no navegador.
 
 Já incluídos: **Autoridade do Crente** (Prof. Túlio Ramos), **Aliança de Sangue**
-(Profª Priscila Borba) e **Direção Espiritual** (Carisma Global).
+(Profª Priscila Borba), **Direção Espiritual** (Carisma Global) e **Cristo, Aquele que Cura**
+(Profª Audrey Lacerda — 8 aulas, banco de 42 questões, 10 por rodada).
+
+> A apostila de origem pode ser PDF ou `.docx`. Para extrair o texto de um `.docx`:
+> `python3 -c "import zipfile,re,html; x=zipfile.ZipFile(CAMINHO).read('word/document.xml').decode(); x=re.sub(r'</w:p>','\n',x); print(html.unescape(re.sub(r'<[^>]+>','',x)))"`
 
 **Perguntas aleatórias a cada rodada (sem IA, offline):** ao iniciar, o app monta uma
 rodada nova via `montarRodada()`, que (1) embaralha a ordem das perguntas, (2) embaralha
